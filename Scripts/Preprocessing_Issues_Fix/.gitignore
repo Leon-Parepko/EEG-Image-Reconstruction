@@ -1,0 +1,4 @@
+# Большие производные данные: пересобираются скриптами этой папки
+# (Preprocessed_Data/ больше не используется: результат пишется в Generated/Preprocessed_Fixed)
+Block_Timing_tmp/output*/
+ICA_tmp/output*/

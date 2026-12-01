@@ -1,0 +1,2 @@
+channel,band,n_stim_type=r & gender=m,n_stim_type=r & gender=f,mean_stim_type=r & gender=m,mean_stim_type=r & gender=f,delta_stim_type=r & gender=m_minus_stim_type=r & gender=f,t_stat,p_value,hedges_g,power,sig_alpha_0.05,sig_alpha_0.01,sig_and_power,clustered
+28,Beta,196,210,0.04731003465891183,0.11544653431822853,-0.0681364996593167,3.235718875264137,0.0012133682058590293,-0.7135727707805137,0.8275916275827007,True,True,True,True

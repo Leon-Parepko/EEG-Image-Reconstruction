@@ -5,6 +5,7 @@
 
 Datasets/Data
 Datasets/Target_Experiments_seq
+Datasets/mapping.csv
 Generated/Figures/Spectral_Analysis/Temp
 Generated/Spectrums/exec_morlets.npz
 Generated/Spectrums/exec_morlets
@@ -25,3 +26,41 @@ S_2_alpha_localization.png
 S_3_alpha_localization.png
 S_3_T_1.png
 topomap_30Hz.gif
+
+# Temporary: block-timing check by eye tracker (see Scripts/Preprocessing_Issues_Fix/Preprocessing_Issues.md, section 6)
+Scripts/Preprocessing_Issues_Fix/Block_Timing_tmp/output
+
+# Raw / derived data (too large or private; repo is public)
+Datasets/Data_Anonimized
+Generated/Cache
+Generated/Embeddings
+Generated/Preprocessed_Fixed
+Generated/Data_Pattern
+Generated/Data_Train(Exec_and_Rest)
+Generated/Background_Video
+Generated/Spectrums/*
+!Generated/Spectrums/Spectrum_Files_Description.md
+!Generated/Spectrums/psds_array_fft.npz
+!Generated/Spectrums/psds_array_morlet.npz
+!Generated/Spectrums/psds_array_stft.npz
+Scripts/Preprocessing_Issues_Fix/Block_Timing_tmp/output_anonimized
+Scripts/Anonymize.py
+
+# Heavy figures, presentations, model weights
+Generated/Figures/Spectral_Analysis/Execution/STFT_*.png
+Generated/Figures/Spectral_Analysis/Execution/Animations
+Generated/Figures/Spectral_Analysis/Rest
+Generated/Figures/Spectral_Analysis/Spectral_Clustering/Exec/*.html
+Supplementary/Presentations
+*.pth
+
+# Separate study, kept out of this repo
+codex-classification-test/
+
+# Training artifacts and scratch notebooks
+catboost_info/
+Notebooks/Modeling/results_storage.json
+Untitled*.ipynb
+*-Copy[0-9]*.ipynb
+Notebooks/Spectral_Analysis/Statistical_Differences/Test.ipynb
+Notebooks/Spectral_Analysis/Statistical_Differences/untitled.txt

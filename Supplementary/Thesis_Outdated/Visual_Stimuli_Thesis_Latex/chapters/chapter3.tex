@@ -1,0 +1,303 @@
+% How did you do it?” and “Why did you do it that way?
+
+% * Why did you use this technology/method?
+% * How does the theory relate to your implementation?
+% * What are your underlying assumptions?
+% * What did you neglect, and what simplifications have you made?
+% * What tools and methods did you use?
+% * Why use these tools and methods?
+
+
+
+
+
+
+
+
+\chapter{Methodology}
+\label{chap:met}
+% % обоснование сделать собственный протокол
+% Опираясь на всю изученную литературу и схожие эксперименты было замеченно, что как такового протокола проведения эксперимента with imagination problem на сегодняшний день нет, что возможно обуславлиестя малым колличеством статей на эту тему, как упоминалось раннее в Chapter~\ref{chap:lr}. Таким образом, есть некоторые работы, нацеленные на рекомендации по расстоянию до монитора, electrode number, stimula resolution, colorness и подобные for classification task experiments with natural images \cite{LR_9, LR_11}. Таким образом, было решено разработать собственный universal reusable дизайн для постановки собственного более качественного эксперимента опираясь на best practice методологии, исследованную литературу, тестовые запуски, и выводы к которым пришли сами. Разработанную методологию can be used as a эталонный complete guideline для друих исследователей of how to make an EEG experiments with imagening simple visual images. Чтобы рассмотреть в подробностях весь процесс, сначала будет опиcан дизайн и структура целевого эксперимента в общих концепциях и понятиях, включая stimulus sequence (Section~\ref{sec:Experiment_Design}), далее рассмотрятся все типы stimulation material делая упор на размеры, цвет, и свойства конкретных стимулов (Section~\ref{sec:Stimulation_Material}), далее про выборку испытуемых ограничения и фиксацию переменных связанных с этим (Section~\ref{sec:Subjects}), далее про ПО для записи EEG, eyetracker, показа стимулов (Section~\ref{sec:Software}), and finally about the phisical experimental setup with всеми нюансами расстановки (Section~\ref{sec:Setup}).
+Based on an extensive review of the literature and related experiments, it has been observed that there is currently no standardized protocol for conducting experiments involving the imagination of visual stimuli using EEG, as highlighted in Chapter~\ref{chap:lr}. This gap may be attributed to the limited number of studies addressing this specific topic. Existing research provides some recommendations for experimental parameters, such as the distance to the monitor, the number of electrodes, stimulus resolution, and color properties, primarily for classification tasks involving natural images \cite{LR_9, LR_11}. However, these recommendations are often tailored to specific contexts and lack a unified framework. Consequently, a novel, universal, and reusable experimental design was developed to facilitate a high-quality experiment. This design builds upon best practices from the literature, insights from pilot studies, and conclusions drawn from our own analyses. The proposed methodology serves as a comprehensive guideline for other researchers aiming to conduct EEG experiments involving the imagination of simple visual stimuli. To elucidate the entire process, this chapter first outlines the design and structure of the target experiment in general concepts and terms, including the stimulus sequence (Section~\ref{sec:Experiment_Design}). Subsequently, it details the types of stimulation materials, emphasizing their size, color, and specific properties (Section~\ref{sec:Stimulation_Material}). This is followed by a discussion on the selection of participants, associated constraints, and control of related variables (Section~\ref{sec:Subjects}). The software used for EEG recording, eye-tracking, and stimulus presentation is then described (Section~\ref{sec:Software}). Finally, the physical experimental setup, including all nuances of equipment arrangement, is addressed (Section~\ref{sec:Setup}).
+
+
+
+\section{Experiment Design}
+\label{sec:Experiment_Design}
+
+% % Коротко про идею 
+% Как основной concept of the experiment можно описать как показываем человеку разные stimulation material, он должен их запомнить а далее в зависимости от поданной команды в произвольном порядке представлять их с открытыми глазами, а в это время пишется EEG как целевой сигнал и eyetracker как вспомогательный, который в дальнейшем будет использоваться для чистки EEG и attention analysis. Мы разделили два вида tasks: Random and geometric pattern imagination. Предпологается, что оснлвную часть зависимостей получится достать while subject imagening geometrical patterns, and increase pixelwize resolution from random patterns, где subject сам будет вычлинять значимые фрагменты. Все показанные паттерны уникальны в пределах одной сессии, максимизируя разнообразие и resulting in set of six geometric and three random patterns showed per session. Более того, в силу сложность получить горантированно абсолютно стабильный EEG отклик, каждый испытуемый записывается two times with the intersession interval 48 hours +-6 hour deviation (Fig.~\ref{fig:Methedology_Experiment_seq} \textbf{E}).
+The primary concept of the experiment involves presenting participants with various visual stimulation materials, which they are required to memorize. Subsequently, based on specific commands, participants imagine these stimuli in a randomized order with their eyes open while EEG signals are recorded as the primary data source and an eye-tracker is used as an auxiliary tool for data cleaning and attention analysis. The experimental tasks are divided into two categories: imagination of geometric patterns and random patterns. It is hypothesized that the majority of neural dependencies can be extracted during the imagination of geometric patterns, while random patterns allows increasing pixel-wise resolution, enabling participants to independently identify salient features. All patterns presented within a single session are unique, maximizing stimulus diversity and resulting in a set of six geometric and three random patterns displayed per session. To account for the inherent variability in EEG responses and ensure robust data collection, each participant undergoes two recording sessions with an intersession interval of 48 hours, with a permissible deviation of $\pm$6 hours (Fig.~\ref{fig:Methedology_Experiment_seq} \textbf{E}).
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figs/Fig1_Methedology.png}
+\caption{Structure of the target experimental sequence with timing specifications, excluding the preparation procedure, where \textit{s.} denotes the duration. The figure illustrates the overall experimental structure (\textbf{A}), the embedded pattern task block structure (\textbf{B}), the task sub-block structure (\textbf{C}), and the execution sub-block structure (\textbf{D}). The limitations of intersession periods with the time window session planned for a single subject \textbf{E}.}
+\label{fig:Methedology_Experiment_seq}
+\end{figure}
+
+% % Почему с открытыми глазами
+% Тут распиши, почему именно с открытыми глазами,обоснуй и докажи почему именно так, как дополнение скажи, что в похожем исследовании с открытыми глазами представляет, у них так же \cite{LR_14}
+Conducting the experiment with participants' eyes open is a deliberate design choice grounded in both theoretical and practical considerations. Imagining visual stimuli with eyes open minimizes interference from spontaneous visual imagery that may occur in a closed-eyes condition, where the absence of external visual input can lead to residual afterimages or uncontrolled mental visualizations \cite{Met_8}. Furthermore, maintaining an open-eyes condition allows for the use of a fixation point, which stabilizes gaze and facilitates eye-tracking data collection to monitor attention and ensure task compliance. A similar open-eyes paradigm was successfully employed in \cite{LR_14}, which demonstrated that imagining visual stimuli with eyes open produces reliable EEG signals for decoding mental imagery, supporting the validity of this approach.
+
+% % Последовательность эксперимента
+% Как только эксперимент начинается, программа \cite{Git-EEG-Exp-Script} синхронно запускает запись EEG и показ визуальных стимулов согласно последовательности shown in the Fig.~\ref{fig:Methedology_Experiment_seq}. В начале показывается 30 секунд rest block с белым гаусовским шумом, за это время экспериментаторы проверяют корректность показываемого изображения, записи EEG, и Eyetracker, а так же записывается refference, который в дальнейшем будет использоваться для чистки данных. В случае любых неисправностей, эксперимент незамедлительно останавливается в ожидании корректировок. Если на этом этапе все хорошо, начинается первый блок с целевым заданием. В одной сессии испытуемый проходит three sequential task blocks (two with geometric patterns imagination and one with random pattern imagination) сменяющиеся rest blocks длительностью 300 секунд (Fig.~\ref{fig:Methedology_Experiment_seq} \textbf{A}) which was inspired by \cite{LR_1}. Каждый pattern task block имеет одинаковую структуру (Fig.~\ref{fig:Methedology_Experiment_seq} \textbf{B}), где отличаются только показанные geometrical or random паттерны, которые нужно будет представлять испытуемому. Pattern task block starts from the task sub-block where subject should remember three showed patterns and make a mental relation with three corresponding commands, как показано на Fig.~\ref{fig:Methedology_Experiment_seq} \textbf{C}. Далее идет непродолжительный rest блок длинной 15 секунд, требуемый чтоб subject был готов и сбросить потенциал (тут опиши сам для чего сбрасывать чтоб остаточные изображения не оставались итд, найди еще ссылку сюда). Теперь начинается сессия из seven execution sub-blocks имеющих одинаковую структуру (Fig.~\ref{fig:Methedology_Experiment_seq} \textbf{D}). В них испытуемый должен будет по увиденной комманде (showed for 3 seconds) представлять соответствующий паттерн from task subblock на протяжении 15 секунд с открытыми глазами смотря на точку фиксации, после чего будет короткий rest период длительностью 10 секунд, for reset as discussed before. В дальнейшем, именно эти 15 second execution period will be a target data epoches used for the reconstruction. Таким образом за одну сессию получается 21 target trials which is doubled per subject becouse каждый испытуемый проходит по two sessions, resultin in 42 trials per subject. Note that in the last execution sub-block of each pattern task block the 10 секунд rest отсутствует, поскольку далее идет long 300 секунд rest, или конец эксперимента. Так же стоит отметить, что corresponding seven commands for execution sub-blocks are sampled uniform distributed randomly ensuring each pattern out of three, showed in task sub-block, will be imagined during execution. 
+Once the experiment begins, the custom-developed software \cite{Git-EEG-Exp-Script} synchronously initiates EEG recording and the presentation of visual stimuli according to the Fig.~\ref{fig:Methedology_Experiment_seq}. The experiment commences with a 30 sec. rest block displaying white Gaussian noise, during which experimenters verify the correct display of images, EEG recording, and eye-tracker functionality. This initial block also serves as a reference period for subsequent data cleaning. Any technical issues detected at this stage prompt an immediate pause in the experiment until corrections are made. If all systems function correctly, the first task block begins. Each session comprises three sequential task blocks (Fig.~\ref{fig:Methedology_Experiment_seq} \textbf{A}), where first two involves geometric pattern imagination and last one involves random pattern imagination. Between each task block a 300 sec. rest block is added, inspired by \cite{LR_1}. Each pattern task block follows a consistent structure (Fig.~\ref{fig:Methedology_Experiment_seq} \textbf{B}), differing only in the specific geometric or random patterns presented for imagination. 
+
+The pattern task block begins with a task sub-block Fig.~\ref{fig:Methedology_Experiment_seq} \textbf{C}, during which participants memorize three displayed patterns and establish a mental association with three corresponding commands. One is followed by a brief 15 sec. rest block, which allows participants to prepare and reset their mental state, minimizing the influence of residual visual imagery from the preceding stimuli. This reset period is critical to prevent the persistence of afterimages, which could contaminate subsequent imagery tasks. The task block then proceeds to a sequence of seven execution sub-blocks, each with an identical structure illustrated in Fig.~\ref{fig:Methedology_Experiment_seq} \textbf{D}. In each execution sub-block, participants view a command (displayed for 3 sec.) and imagine the corresponding pattern from the task sub-block for 15 sec. This is followed by a 10 sec. rest period to reset the mental state, as discussed earlier. These 15 sec. execution periods constitute the target data epochs used for subsequent reconstruction analyses. 
+
+In total, each session yields 21 target trials (three task blocks, each containing seven execution sub-blocks). Since each participant completes two sessions, this results in 42 trials per participant. Notably, the final execution sub-block in each pattern task block omits the 10 sec. rest period, as it is followed by either a longer 300 sec. rest block or the conclusion of the experiment. Additionally, the seven commands within each pattern task block are sampled from a uniform random distribution, ensuring that each of the three patterns presented in the task sub-block is imagined an equal number of times during the execution phase.
+
+
+
+\section{Stimulation Material}
+\label{sec:Stimulation_Material}
+
+% % Общее (цвета, размеры, время, spatial resolution)
+% Идя от общего к частному сначала стоит обсудить все general parameters, а далее рассмотреть все типы of stimulation material отдельно. Speaking about color scheme для того чтобы subject мог максимально четко раздеять все показанные стимулы, все они показывались на нейтрально сером фоне RGB(80, 80, 80). (здесь опиши все свойства этого особенного серого цвета, то что он почти равноудален от всех цветов составляет красного 50\% синего 50\% зеленого 50\%, что делает все остальные цвета максимально различимыми на его фоне. Дополнительно, в отличии от pure wight or black он уменьшает влияние глазных артефактов (моргание, микросаккады) не активирует зрительную кору без необходимости, и дает максимальный контроль над контрастностью). Стоит отметить что один из ключевых параметров показанного стимула это время его присутствия на экране. Изначально все тайминги были выбранны базируясь на уже имеющихся максимально схожих с данным исследованиями и обзорами, а в дальнейшем были оптимизированны на тестовых прогонах. Так, all timings for execution Sub-Block and long 300 seconds rest were taken from \cite{LR_1} and looks optimal during test прогоны, однако in \cite{LR_11} рекомендованная длительность short rest составила от 0.5 до 3 seconds, чего в текущем эксперименте было крайне недостаточно по отзывам test subjects. The tasks Sub-block timings where initially estimated as 60 seconds showing pattern block and 5 seconds for corresponding command block, but after жалобы на слишком долгое время показа паттерна, последний был сокращен до 30 secods и command block was extended to 10 seconds. Тем не менее в in \cite{LR_11} рекомендованная длительность стимула составила от 1 до 3 seconds, что на практике оказалось крайне мало, возможно связанно с тем, что у нас задача связанна еще и с запоминанием. Для чистоты эксперимента нужно было determine and зафиксировать размер показываемых стимулов с помощью обхективных метрик. В схожих экспериментах чато упоминают Spatial Resolution (SR) in mm/pixel \cite{LR_6} и field of view (FOV) in angel degrees or radians \cite{LR_2}. Так SR применяется зачастую когда требуется отобразить корректно natural images, поскольку показывает how detailed the physical object dimension can be represented by a pixel of the image, например объект размером меньше миллиметра не будет виден при SR 0.9mm/pixel. Alternatively, аn FOV is more general и показывает (расскажи про это и что он подходит для искусственных изображений). Очевидно для текущего эксперимента выбрали human FOV $\theta$ в radians (can be easyaly converted to degrees via Equation~\ref{eq:Rad_to_Degree}), рассчитываемый пo Equation~\ref{eq:FOV} где $h$ это размер стороны квадрата со стимулом, $d$ это расстояние до монитора, подробнее про монитор и отношение к его разрешению описано в Section~\ref{sec:Setup}.
+
+% \begin{equation}
+%     \label{eq:FOV}
+%     \theta = 2 \arctan\left(\frac{h}{2d}\right)\\
+% \end{equation}
+
+% \begin{equation}
+%     \label{eq:Rad_to_Degree}
+%     \alpha = \theta \times \left( \frac{180}{\pi} \right)
+% \end{equation}
+
+
+% Почему именно серый #808080
+The stimulation materials were presented on a neutral gray background with RGB values of (128, 128, 128). This specific shade of gray was chosen for its unique properties in visual perception experiments. It is approximately equidistant from the primary colors in the RGB color space, being 50\% red, 50\% green, and 50\% blue, which ensures that all other colors are maximally distinguishable when presented against this background \cite{Met_9}. This property enhances the clarity of the visual stimuli, which is critical for ensuring consistent participant responses across trials. Additionally, the neutral gray background minimizes the influence of ocular artifacts, such as blinking and micro-saccades, which can contaminate EEG recordings \cite{Met_10}. Unlike pure white or black backgrounds, this gray does not unnecessarily activate the visual cortex, thereby reducing potential confounds in the EEG data. Furthermore, it allows for precise control over the contrast of the stimuli, which is essential for maintaining consistency in visual perception tasks.
+
+% Как выбирали тайминги
+The timing parameters for the experiment were initially derived from existing literature on similar studies and subsequently optimized through pilot testing. The durations of the execution sub-blocks (Fig.~\ref{fig:Methedology_Experiment_seq} \textbf{D}) and the long 300 sec. rest periods were adopted from \cite{LR_1}, as they proved effective in maintaining participant engagement and allowing for adequate recovery between tasks. Moreover, the recommended short rest durations of 0.5 to 3 sec. from \cite{LR_11} were found to be insufficient, going against current methodology 10 sec. short rest. Specifically, test subjects reported that 3 sec. rest durations did not allow sufficient time to reset their mental state, leading to carryover effects from previous stimuli. Alternatively, the task sub-block (Fig.~\ref{fig:Methedology_Experiment_seq} \textbf{C}) timings were completely refined; initially set at 60 sec. for pattern presentation and 5 sec. for command presentation, these were adjusted to 30 sec. and 10 sec., respectively, following complaints about the prolonged pattern display. Once again, in comparison, the stimulus presentation durations recommended in~\cite{LR_11} (1 to 3 sec.) were found to be too brief for the current experiment, likely due to the additional cognitive demand of memorizing the patterns.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figs/Fig2_Methedology.png}
+\caption{Illustration of the visual stimulation protocol and experimental setup used in current study. Complete set of geometric stimuli, categorized by visual semantic features where checkmarks indicate the presence of each feature in the corresponding stimulus (\textbf{A}). Examples of randomized stimuli generated with specific seeds (\textbf{B}). Graphical representation of the command block with three distinct states (\textbf{C}). Example of a fixation dot presented during imagining (\textbf{D}). A Gaussian noise image shown during rest periods (\textbf{E}). Schematic depiction of the experimental setup, including the participant's distance from the display (500 mm) and FOV angle of stimulus presentation (approximately 6.8°); stimulus size is approximately 60×60 mm (\textbf{F}). Example of the green ghosting stimulus used to evaluate visual afterimage effects, along with a color scale illustrating the exact HEX codes (\textbf{G}). EEG electrode placement montage 10-20 applied during the experiment, with color-coded brain regions corresponding to cortical lobes (frontal, parietal, occipital, and temporal) (\textbf{H}).}
+\label{fig:Methedology_Stimuli_and_Setup}
+\end{figure}
+
+% Как выбирали размеры SR или FOV
+To ensure consistency and objectivity in the experiment, the size of the displayed stimuli was determined using standardized metrics. In visual experiments, two common metrics are Spatial Resolution (SR) and Field of View (FOV). SR, typically measured in mm/pixel, is particularly relevant for natural images as it indicates the smallest object size that can be discerned. For example, with an SR of 1 mm/pixel, objects smaller than 1 mm would not be visible~\cite{LR_6}. On the other hand, FOV, measured in angular degrees or radians, provides a more general measure of the visual angle subtended by the stimulus, which is especially suitable for artificial or abstract stimuli like those used in \cite{LR_2}. FOV is particularly advantageous for artificial images because it accounts for the angular extent of the stimulus as perceived by the human visual system, making it ideal for controlling the presentation of geometric and random patterns. For this experiment, the human FOV was calculated in radians using the formula:
+
+\begin{equation}
+    \label{eq:FOV}
+    \theta = 2 \arctan\left(\frac{h}{2d}\right)
+\end{equation}
+where \( h \) is the size of the stimulus square side, and \( d \) is the distance to the monitor. This FOV can be converted to degrees using:
+\begin{equation}
+    \label{eq:Rad_to_Degree}
+    \alpha = \theta \times \left( \frac{180}{\pi} \right)
+\end{equation}
+
+From the general to the specific, it is now appropriate to examine each type of stimulation material individually:
+\begin{enumerate}
+    % % Про паттерны
+    % % * Why did you use this technology/method?
+    % % * What are your underlying assumptions?
+    % % * What did you neglect, and what simplifications have you made?
+    % \item \textbf{Pattern} - it is decided to use simple ones 6x6 square black and wight geometrical or random patterns. Опираясь на fmri based работу \cite{LR_2} было решено упростить их подход и снизить разрешение паттерна с 10x10 на 6x6, поскольку предполагается, что задачи реконструкции с помощью EEG гораздо труднее реконструкции из FMRI и будет испытывать lack of spatial resolution \cite{Met_5}. Более того, решено использовать только simple geometrical shapes, neglecting letters, which comes from an assumption, that letters are consist of a simple geometrial shapes and may be interpreted differently by people with разным уровнем знания и понимания english language, в частности, разница четко видна в гамма диапозоне для MEG \cite{Met_1}. To capture большинство, разнообразия natural patterns, старались выбрать максимально semmantically different patterns пересекающиеся по смыслам. Среди них line like patterns, central symetry, crosseckted, thick, etc. многие из которых (например линии) гарантированно тригерят visual cortex (Orientation-specific neurons) известным способом \cite{Met_2}. In contrast, random patterns сделаны как каждый пиксель из 6x6 становится черным или белым из uniform distribution. Полный set of 13 geometrical and three random pattern examples are presented in Fig.~\ref{fig:Methedology_Stimuli_and_Setup} \textbf{A} and \textbf{B}.
+    \item \textbf{Patterns}
+
+    The experiment utilized simple square black and white geometrical or random patterns as stimuli. This choice was informed by fMRI-based studie \cite{LR_2}, which used 10x10 tile patterns. However, in current research the grid was downsampled to 6x6. This modification was motivated by the assumption that reconstruction tasks using EEG are substantially more challenging than those based on fMRI and are likely to suffer from a lack of spatial resolution \cite{Met_5}. Also the decision to use only simple geometrical shapes, excluding letters, was based on another assumption that letters are composed of basic geometrical elements and may be interpreted differently across individuals with varying levels of familiarity with the English language. Differences in interpretation can lead to variations in neural responses, particularly in the gamma frequency band, as observed in MEG \cite{Met_1}.
+
+    To capture a wide range of natural patterns, the geometrical patterns were selected to be semantically diverse, including line-like patterns, centrally symmetric shapes, cross-sections, and thick structures. Specifically, line-like patterns are known to trigger the visual cortex in a predictable manner through orientation-specific neurons~\cite{Met_2}, making it effective for eliciting robust visual cortex responses. In contrast, random patterns were generated by assigning each pixel in the 6x6 grid a black or white color based on a uniform distribution, ensuring maximal variability. A complete set of 13 geometrical and three random pattern examples is presented in Fig.~\ref{fig:Methedology_Stimuli_and_Setup} \textbf{A} and \textbf{B}.
+  
+    % % Про фиксацию
+    % \item \textbf{Fixation} - точка фиксации присутствует во всех блоках за исключением rest и pattern. Она необходима для (тут распиши зачем именно она нужны для EEG, что минимизирует движение глаз, и все прочее, сам найди эту информацию и добавь, зачем нужна точка фиксации). Более того, она очень важна во время imagination process, так как subject представляет паттерны с открытими глазами. В нашем случае, она представляет из себя белый круг 10 милиметров в диаметре (1.14 degrees FOV) (Fig.~\ref{fig:Methedology_Stimuli_and_Setup} \textbf{D}), что подтверждается многими методологиями.
+    \item \textbf{Fixation}
+
+    A fixation point was included in all blocks except for the rest and pattern blocks. The fixation point is essential for minimizing eye movements, which can introduce artifacts into EEG recordings. Eye movements, such as saccades and blinks, generate large electrical potentials that can obscure the neural signals of interest, particularly in frontal EEG channels. Maintaining a steady gaze is especially crucial during the imagination phase, where participants are required to imagine patterns with their eyes open. The fixation point in this study is a white circle with a diameter of 10 mm, corresponding to a FOV of 1.14 degrees, as shown in Fig.~\ref{fig:Methedology_Stimuli_and_Setup} \textbf{D}. This design is consistent with many established methodologies in visual and EEG research, where fixation points are used to stabilize gaze and enhance the quality of EEG data \cite{Met_10}.
+
+    % % Про commands
+    % \item \textbf{Command} - As for the command block, основная задача - чтоб subject четко понял, какой паттерн во время последующего execution block ему представлять. Дополнительно, здесь важно опирировать универсальными и независимыми от numerical and lingual concepts. Pavel et al \cite{LR_1} предложил интересное решение для показа команд, в виде точки фиксации и three triangilar-like figures around it. В зависимости от того, какой треугольник загарится - это будет командой to subject какой corresponding паттерн представлять во время последующего execution block. В данной работе было решено использовать этот метод с небольшими доработками и физическим размером 80x80 milimeters (9.14 degrees FOV) (Fig.~\ref{fig:Methedology_Stimuli_and_Setup} \textbf{C}). In contrast to overall experiment stimulas command figure colored green. Это позволяет улучшить subject внимание, уменьшает вероятность subject случайно пропустить целевой для данного исследования execution stage, and позволяет easyly, буквально рефлекторно отличать command stage producing Event-Related Potential p300 \cite{Met_6}. 
+    
+    % % Трудности выбора цвета :)
+    % Однако в ходе тестовых испытаний, которые не попали в контрольную группу, от subject поступила жалоба на сильный gosting \cite{Met_7} after command block, что мешало представлять паттерн во время execution. Чтобы минимизировать данный феномен, было исследованно влияние трех оттенков зеленого на продолжительность гостинга. Четырем испытуемым в разных условиях (разные мониторы, расстояние, освещенность итд.) был показан three line pattern with fixation point on a gray background (Fig.~\ref{fig:Methedology_Stimuli_and_Setup} \textbf{G}) в течении 10 seconds (верхняя оценка), далее оставалась только точка фиксации и sebject говорил, стоп, когда гостинг пропадал по его ощущениям и засекалось время, эксперимент проводился для трех оттенков зеленого. В результате, несмотря на разные условия, на Table~\ref{table:Ghosting_Dration} четко видна зависимость более короткого гостинга у менее насыщенного оттенка. Опираясь на эти данные для целевого эксперимента был выбран зеленый RGB(70, 163, 70) с самым коротким гостингом.
+    \item \textbf{Commands}
+
+    The command blocks were designed to clearly indicate to the participant which pattern to imagine during the subsequent execution phase. To ensure universality and independence from numerical or linguistic concepts, a visual cue system was employed, inspired by~\cite{LR_1}. This system consists of a fixation point surrounded by three triangular-like figures. The illumination of one of these figures serves as the command to imagine the corresponding pattern. In this study, the command figures were modified slightly and sized at 80x80 mm, corresponding to 9.14 degrees FOV, as illustrated in Fig.~\ref{fig:Methedology_Stimuli_and_Setup} \textbf{C}. Unlike the overall experiment grayscale stimuli, the command figures were colored green (RGB (70, 163, 70)) to enhance participant attention and to distinctly separate the command stage from other phases, also producing Event-Related Potential P300 \cite{Met_6}.
+
+    However, during pilot testing, participants reported experiencing a ghosting effect after the command block, which interfered with their ability to imagine the patterns during the execution phase. The ghosting effect refers to the persistence of a visual stimulus after its removal, which can disrupt subsequent visual tasks~\cite{Met_7}. To mitigate this, three shades of green were tested for their impact on the duration of the ghosting effect. Four participants were shown a three-line pattern with a fixation point on a gray background (Fig.~\ref{fig:Methedology_Stimuli_and_Setup} \textbf{G}) for 10 sec., after which they reported when the ghosting dissipated. The results, presented in Table~\ref{table:Ghosting_Dration}, indicated that less saturated shades of green resulted in shorter ghosting durations. Based on these findings, the green color RGB(70, 163, 70) was selected for the command figures due to its minimal ghosting effect.
+
+    \begin{table}[!ht]
+    \centering
+    \caption{Ghosting Duration Depending on Color}
+    \label{table:Ghosting_Dration}
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        Subject & RGB color & HEX color & Ghosting Time \\
+        \hline
+        & (0, 255, 0) & \#00FF00 & 12.0 \\
+        S\_1 & (20, 163, 20) & \#14A314 & 9.0 \\
+        & (70, 163, 70) & \#46A346 & \underline{8.7} \\
+        \hline
+        & (0, 255, 0) & \#00FF00 & 7.7 \\
+        S\_2 & (20, 163, 20) & \#14A314 & 7.1 \\
+        & (70, 163, 70) & \#46A346 & \underline{5.2} \\
+        \hline
+        & (0, 255, 0) & \#00FF00 & 8.5 \\
+        S\_3 & (20, 163, 20) & \#14A314 & 7.9 \\
+        & (70, 163, 70) & \#46A346 & \underline{6.8} \\
+        \hline
+        & (0, 255, 0) & \#00FF00 & 12.4 \\
+        S\_4 & (20, 163, 20) & \#14A314 & \underline{9.4} \\
+        & (70, 163, 70) & \#46A346 & 10 \\
+        \hline
+    \end{tabular}
+    \end{table}
+
+    % % Про rest
+    % \item \textbf{Rest} - (Тут опиши про то, что rest block - это гаусовский шум, что это частая практика для сброса активности и найди сам информацию для этого [...]. Распиши. Пример шума: (Fig.~\ref{fig:Methedology_Stimuli_and_Setup} \textbf{E}) Каждый раз генерируется рандомно каждый раз разный сид (подробнее в Section~\ref{sec:Software}) черный и белый пиксель семплируется из какого распределения, выпиши формулу и ссылку на статью [...].)
+    \item \textbf{Rest}
+
+    During rest blocks, participants were presented with Gaussian noise on the screen. This is a common practice in EEG experiments to provide a neutral visual stimulus that does not specifically activate the visual cortex, allowing the brain to return to a baseline state. Gaussian noise is particularly effective because it creates a uniform, non-stimulating visual field that prevents habituation and maintains a consistent level of neural activity without eliciting specific visual processing. Each rest block featured uniquely generated Gaussian noise, ensuring that the visual input was different each time to avoid adaptation effects. The noise was composed of black and white pixels sampled from a normal distribution, defined by the probability density function:
+    \begin{equation}
+        \label{eq:Normal_PDF}
+        f(x) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}
+    \end{equation}
+    where \( \mu \) is the mean (set to zero for equal probability of black and white pixels), and \( \sigma \) is the standard deviation, adjusted to control the noise intensity. The specific generation method, including the random seed used to ensure uniqueness, is detailed in Section~\ref{sec:Software}. An example of the rest stimulus is shown in Fig.~\ref{fig:Methedology_Stimuli_and_Setup} \textbf{E}.
+    
+\end{enumerate}
+
+
+
+\section{Subjects}
+\label{sec:Subjects}
+% % Subintro про триалы
+% Согласно исследованию Pisarchik et al \cite{LR_11} оптимальным является от 100 до 500 триалов per experiment. Так для текущего эксперимента понадобится всего 11 subjects по верхней оценке или three по нижней. Тем не менее, было решено сделать небольшой overkill по этому параметру и набрать ... subjects, поскольку эксперимент в упомянутой раннее работе Pisarchik et al отличается от imagening task и предположительно больше нацелен на когнитивную нежели визуальную нагрузку.
+According to Pisarchik et al.~\cite{LR_11}, an optimal number of trials per experiment ranges from 100 to 500. For the current experiment, this translates to a requirement of approximately 11 subjects for the upper estimate or three for the lower estimate, given the 42 trials per subject described in Section~\ref{sec:Experiment_Design}. However, to ensure robustness and account for potential variability, it was decided to recruit 16 subjects. This decision was motivated by the fact that the experiment in Pisarchik et al.~\cite{LR_11} primarily focused on cognitive rather than visual tasks, differing from the cognitive and imagery-based task in this study, which may require a larger sample to capture sufficient neural variability.
+
+% % Как инструктировали
+% Перед каждым экспериментом, каждого испытуемого инструктировали о ходе самого эксперимента на тестовом примере. Так же дополнительно проводилось инструктирование о (распиши про поведение при записи ээг, что нельзя двигаться и прочее). 
+Prior to each experimental session, all participants were thoroughly briefed on the experimental procedure using a test example to familiarize them with the tasks. Additionally, participants received specific instructions regarding behavior during EEG recordings to minimize artifacts. These instructions included maintaining a still posture, avoiding unnecessary head or body movements, and focusing on the fixation point during relevant blocks. Participants were also advised to report any discomfort or distractions immediately to ensure data quality and their well-being.
+
+% % Что фиксируем
+% % * How does the theory relate to your implementation?
+% Для чистоты эксперимента старались зафиксировать как можно больше параметров включая выборку испытуемых. Перед всей серией экспериментов, каждый испытуемый письменно подтвердил отсутствие у себя противопоказаний к эксперименту, включающие Неврологические и психические заболевания, Сердечно-сосудистые заболевания, Зрительные нарушения (only normal or corrected to normal), и прочие, которые были подробно перечисленны в соответствующей форме \cite{Experiment-Contradictions}. Более того, дополнительно перед каждой сессией собирлись дополнительне данные телеметрии испытуемого, такие как температура (безконтактным пирометром в диапозоне 35.7°C – 37.0°C), уровень удобства, жалобы на головную боль или другие раздрожители. В случаеесли хотябы один из параметров был неудовлетворительным, эксперимент незамедлительно останавливался. Speaking about age, взрослые в возрасте 18–35 лет часто являются предпочтительной группой из-за стабильности нейронных ответов, минимального количества артефактов, и минимального влияния возрастных изменений in cognitive and visual tasks \cite{Met_3, Met_4}. Так, возраст испытуемых был выбран в еще более узком и стабильном диапозоне от 20 до 32 лет, with mean ... and std ... что подтверждается похожим EEG исследованием \cite{LR_1}. Пропорция male to female biological sex составила ... что гораздо ближе к естественной пропорции 50/50 чем во всех сторонних исследованиях упомянутыми раннее в Chapter~\ref{chap:lr} решая данную проблему диспропорции выборки by byological sex. Несмотря на то, что дизайн эксперимента предполагает участие crosslingual subjects, в контрольную группу попали только native russian speaker subjects, что позволило сделать эксперимент more roboust.
+To ensure experimental purity, several parameters related to participant selection were controlled. Before the experiment, each participant provided written confirmation of the absence of contraindications, including neurological or psychiatric disorders, cardiovascular conditions, and visual impairments (only normal or corrected-to-normal vision was permitted), as detailed in the consent form~\cite{Experiment-Contradictions}. Additionally, prior to each session, telemetry data were collected, including body temperature (measured with a non-contact pyrometer within the range of 35.7°C to 37.0°C), comfort level, and any complaints of headaches or other irritants. If any parameter was unsatisfactory, the experiment was immediately halted until resolved. Regarding participant demographics, adults aged 18–35 years are often preferred in EEG studies due to the stability of their neural responses, reduced artifacts, and minimal influence of age-related changes in cognitive and visual processing~\cite{Met_3, Met_4}. In this study, a narrower and more stable age range of 20–32 years was selected, consistent with similar EEG research~\cite{LR_1}. The proportion of male to female biological sex was tended, closely approximating a natural 50/50 distribution, addressing the issue of sex imbalance observed in previous studies cited in Chapter~\ref{chap:lr}. Although the experimental design accommodates cross-lingual participants, only native Russian speakers were included in the control group to enhance the robustness of the experiment.
+
+% % Что не фиксируем
+% % * What did you neglect, and what simplifications have you made?
+% % * What are your underlying assumptions?
+% Несмотря на все усилия, зафиксировать абсолютно все переменные в эксперименте невозможно, по этому мы допускаем небольшрй дрейф в выборке испытуемых в нескольких моментах. Так например handness человека записывалась как отдельный параметр но не ограничивается, более того, данная информация будет использоваться для последующей обработки в Chapter~\ref{chap:impl}. Помимо этого, в выборке не фиксировалась human race and nationality, предположительно, эти факторы могут повлиять на результаты EEG.
+Despite efforts to control as many variables as possible, certain factors were not fixed due to practical constraints. For instance, handedness was recorded as a separate parameter but not restricted, as it may influence neural responses and will be considered during data analysis in Chapter~\ref{chap:impl}. Additionally, human race and nationality were not controlled, as these factors may potentially affect EEG results, but were deemed secondary to the primary objectives of the study. These assumptions and simplifications were made to balance experimental feasibility with the need for robust data collection.
+
+
+
+\section{Software}
+\label{sec:Software}
+% % * What tools and methods did you use?
+% % * Why use these tools and methods?
+% % Про распределения паттернов и работу софта
+% Для того чтобы синхронизировать запись сигналов EEG, eyetracking, показ визуальных стимулов, и гибкой работы с изменением и подстройки дизайна было созданно собственное програмное обеспечение \cite{Git-EEG-Exp-Script}. Структура каждого эксперимента генерируется автоматически (с выбором некоторых таймингов) в схематическом виде в виде файла с последовательностью блоков. Software ensures that each experiment session contains only unique geometric and random patterns sampled from uniform distribution. Когда данный файл сгенерирован, его можно использовать собственно для показа стимулов, и синхронной записи EEG и eyetracker. Стоит отметить, что перед тем как запускать эксперимен, software render and buffers all the images to minimize the lattency between showing stimulus. Помимо этого данные EEG тоже буфферизируются что позволяет записывать почти без потери семплов.
+To synchronize the recording of EEG signals, eye-tracking data, and the presentation of visual stimuli, as well as to enable flexible adjustment of the experimental design, custom software was developed~\cite{Git-EEG-Exp-Script}. This software automatically generates the structure of each experimental session, including the selection of specific timings, in the form of a schematic file outlining the sequence of blocks. The software ensures that each session contains only unique geometric and random patterns, sampled from a uniform distribution to maximize stimulus diversity. Once generated, this file is used to control the presentation of stimuli and to synchronize EEG and eye-tracker recordings. To minimize latency between stimulus presentations, the software pre-renders and buffers all images prior to the start of the experiment. Additionally, EEG data are buffered to enable near-lossless recording of samples, ensuring high data fidelity throughout the experiment.
+
+
+
+\section{Setup}
+\label{sec:Setup}
+% % Про расстановку и комнату
+% Эксперимент проводился в комнате с влажностью от 30\% до 60\% и температурой between 18°С and 24°С в пределах нормы. Уровень освещенности в среднем варировался в диапозоне от ... до ... как компромисный вариант поскольку эксперимент сопряжен как с визаальными стимулами, так и частично с когнитивной нагрузкой в виде представления последних. Так же перед каждым экспериментом, проверялось присутствуют ли посторонниие шумы, fliking lights or any other раздражитель который мог бы повлиять на ждод эксперимента. Каждый испытуемый был расположен в комфортабельном кресле отрегулированным по высоте ... фиксация головы ... Монитор был расположен на уровне глаз при дистанции 500мм что немного больше рекомедованных 300-400mm \cite{LR_11} but seems to be optimal учитывая его размер ... покрывает ... градусов FOV ... что было комфортно испытуемым during тестовые прогоны. Приблизитьельная расстановка сетапа нарисована на Fig.~\ref{fig:Methedology_Stimuli_and_Setup} \textbf{F}.
+The experiment was conducted in a controlled environment with humidity ranging from 30\% to 60\% and temperature maintained between 18°C and 24°C, adhering to standard conditions for EEG studies. The ambient artificial lighting was maintained within a controlled range of 70 to 200 lux. to ensure consistent experimental conditions. Curtains were drawn, or windows were entirely absent, to minimize the influence of external daylight and temporal variations. This setup effectively balance between the requirements for visual stimuli presentation and the cognitive demands of the imagery task. Prior to each session, the experimental room was inspected to ensure the absence of extraneous noises, flickering lights, or other potential irritants that could interfere with the experiment's progress. Participants were seated in a comfortable, height-adjustable chair. The monitor was positioned at eye level at a distance of 500 mm, slightly greater than the recommended 300–400 mm~\cite{LR_11}, but found to be optimal during pilot testing for current monitor setup. This configuration was reported as comfortable by participants. A schematic of the experimental setup is depicted in Fig.~\ref{fig:Methedology_Stimuli_and_Setup} \textbf{F}.
+ 
+
+% % EEG
+% Запись EEG производилась на actiCHamp ... 64 channels with sampling rate 1000hz со стандартной схемой монтажа 10-20 (Fig.~\ref{fig:Methedology_Stimuli_and_Setup} \textbf{H}) средний минимальный и максимальный импеданс: ... Было выбранно имено 64 электрода как overkill поскольку еще не до конца исследованно, какие именно участки мозга и какой локализации будут нести в себе целевую информацию для обучения моделей. Тем не менее in \cite{LR_9} the recomended number of electrodes is increased to nine, the effect of increasing the electrode to improve the classification accuracy is not significant
+EEG recordings were performed using the actiCHamp system with 64 channels at a sampling rate of 1000 Hz, employing the standard 10-20 electrode placement system (Fig.~\ref{fig:Methedology_Stimuli_and_Setup} \textbf{H}). The choice of 64 electrodes was made to ensure comprehensive coverage, as the specific brain regions and their localization contributing to the target information for model training are not yet fully understood. Although~\cite{LR_9} suggests that increasing the number of electrodes beyond nine does not significantly improve classification accuracy, the higher electrode count was selected as a precautionary measure to capture potential spatial variations in neural activity relevant to visual imagery tasks. The average minimum and maximum impedance values were in range between 20 and 40 kOmh., that considered sufficient level for active electrode system~\cite{Met_11}.
+
+% Eyetracker
+% Использовался айтрекер Eyelink 1000 plus отслеживающий точку фиксации для правого глаза, от детекции обоих зрачков решено было отказаться в пользу устойчивости системы. Калибровка проводилась перед экспериментом, в процессе проверялось лишь успешное сохранение захвата зрачка. Назначение сбора данных айтрек это чистка глазодвигательных артефактов? и перепроверка того, что респондент действительно концентрировался на мониторе.
+The Eyelink 1000 Plus eye tracker was utilized to monitor the fixation point of the participant's right eye. To ensure system stability, tracking was restricted to the right eye only, with simultaneous detection of both pupils intentionally omitted. A calibration procedure was performed prior to the initiation of the experiment to ensure precise tracking accuracy. Throughout the experimental session, periodic verifications were conducted to confirm the consistent and successful capture of the pupil. The collection of eye-tracking data served two primary purposes: firstly, to enable the removal of ocular movement artifacts from the EEG signal, and secondly, to validate that the participant maintained consistent focus on the monitor throughout the duration of the experiment.
+
+% LCD
+The stimuli were displayed on an LCD monitor Samsung LS24E391HLO/RU with physical dimensions of 521×292 mm. covering 55° × 33° degrees FOV and a resolution of 1920×1080 pixels, compared to the recommended in~\cite{LR_9} between 800×600 and 1024×768. This resolution was chosen to ensure adequate visual clarity for the 6x6 pixel patterns while maintaining compatibility with the experimental design's FOV requirements.
+
+
+% Возможные улучшения
+Several enhancements could further improve the experimental setup. Incorporating electromyography (EMG) recordings could aid in cleaning EEG data by identifying and filtering muscle-related artifacts~\cite{Met_12}, such as those caused by jaw clenching or facial movements, which often overlap with EEG frequency bands and can obscure neural signals. EMG electrodes placed on relevant muscle groups (e.g., masseter or neck muscles) would allow for the detection and removal of these artifacts during preprocessing, enhancing the signal-to-noise ratio. Additionally, achieving stable lighting within a narrower range, ideally using dim, diffuse illumination, could further reduce artifacts. Diffuse lighting minimizes glare and visual distractions, which is particularly beneficial for cognitive tasks, as it reduces unintended activation of the visual cortex~\cite{Met_14}. An OLED monitor could also be considered for future experiments, as OLED displays offer superior contrast ratios and faster response times compared to LCDs, potentially reducing visual latency and improving stimulus presentation precision~\cite{Met_13}, especially for dynamic or high-contrast patterns. Finally, the initial protocol included a vision screening procedure using the Landolt C chart to assess participants' visual acuity. Unfortunately, due to time constraints, this procedure was not implemented, though it is recommended for future studies. Such screening could reveal dependencies between visual acuity and EEG responses, potentially improving the interpretation of results.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% \begin{center}
+% \rotatebox{90}{
+% \resizebox{\textheight}{!}{  % растягиваем по высоте страницы
+% \begin{tabular}{|>{\raggedright\arraybackslash}p{4cm}|*{14}{>{\centering\arraybackslash}p{2cm}|}}
+% \hline
+% Line-Based & & & & & & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+% \hline
+% Figure-Based & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & & & & & & & \checkmark & \checkmark \\
+% \hline
+% Closed & \checkmark  & & \checkmark & \checkmark & \checkmark & & & & & & & & \\
+% \hline
+% Crossed & & & & & & & & & & & & \checkmark & \checkmark \\
+% \hline
+% Central Symmetry  & \checkmark & \checkmark & \checkmark & & & & & & & & & \checkmark & \checkmark \\
+% \hline
+% Thin & & & \checkmark & & & & & & \checkmark & \checkmark & \checkmark & & \checkmark \\
+% \hline
+% \end{tabular}
+% }
+% }
+% \end{center}
+
+% Referencing other chapters \ref{chap:lr}, \ref{chap:met}, \ref{chap:impl}, \ref{chap:eval} and \ref{chap:conclusion}
+% \begin{longtable}{c|c}
+% \caption[This is the title I want to appear in the List of Tables]{Simulation Parameters} \label{table:thisimulation_params} \\
+% \hline
+% A & B  \\
+% \hline
+% \endfirsthead
+% \multicolumn{2}{@{}l}{} \\
+% \hline
+% A & B \\
+% \hline
+% \endhead
+% \hline
+%  \textbf{Parameter} & \textbf{Value}\\
+%  \hline
+%  Number of vehicles & $|\mathcal{V}|$\\
+%  \hline
+%  Number of RSUs & $|\mathcal{U}|$\\
+%  \hline
+%  RSU coverage radius & 150 m\\
+%  \hline
+%  V2V communication radius & 30 m\\
+%  \hline
+%  Smart vehicle antenna height & 1.5 m\\
+%  \hline
+%  RSU antenna height & 25 m\\
+%  \hline
+%  Smart vehicle maximum speed & $v_{max}$ m/s\\
+%  \hline
+%  Smart vehicle minimum speed & $v_{min}$ m/s\\
+%  \hline
+%  Common smart vehicle cache capacities & $[50, 100, 150, 200, 250]$ mb\\
+%  \hline
+%  Common RSU cache capacities & $[5000,1000,1500,2000,2500]$ mb\\
+%  \hline
+%  Common backhaul rates & $[75, 100, 150]$ mb/s\\
+%  \hline
+% \end{longtable}
+
+
+% \ldots

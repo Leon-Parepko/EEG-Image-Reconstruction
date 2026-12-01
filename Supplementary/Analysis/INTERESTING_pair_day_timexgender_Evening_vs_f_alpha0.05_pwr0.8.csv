@@ -1,0 +1,2 @@
+channel,band,n_Evening,n_f,mean_Evening,mean_f,delta_Evening_minus_f,t_stat,p_value,hedges_g,power,sig_alpha_0.05,sig_alpha_0.01,sig_and_power,clustered
+28,Beta,441,630,0.046408224474984994,0.10502547307146916,-0.058617248596484164,3.677767762216796,0.0002352840315378219,-0.7750907121346889,0.8531221711884909,True,True,True,True

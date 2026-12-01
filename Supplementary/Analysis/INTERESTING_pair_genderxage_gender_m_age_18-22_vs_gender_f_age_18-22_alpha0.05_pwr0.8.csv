@@ -1,0 +1,2 @@
+channel,band,n_gender=m & age=18-22,n_gender=f & age=18-22,mean_gender=m & age=18-22,mean_gender=f & age=18-22,delta_gender=m & age=18-22_minus_gender=f & age=18-22,t_stat,p_value,hedges_g,power,sig_alpha_0.05,sig_alpha_0.01,sig_and_power,clustered
+28,Beta,483,462,0.04521953164142847,0.09083768992696874,-0.045618158285540264,3.138157147781074,0.001700137004953898,-0.7473951813684762,0.8388769103169267,True,True,True,True

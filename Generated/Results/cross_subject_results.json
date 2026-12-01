@@ -1,0 +1,2188 @@
+{
+    "models": {
+        "1": "Model_1",
+        "2": "Model_2",
+        "3": "Model_3",
+        "4": "Model_4",
+        "5": "Model_5"
+    },
+    "metrics": [
+        "accuracy",
+        "precision",
+        "recall",
+        "f1"
+    ],
+    "data_size": 434,
+    "results": {
+        "1": [
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 1,
+                "accuracy": 0.023809523809523808,
+                "precision": 0.19047619047619047,
+                "recall": 0.023809523809523808,
+                "f1": 0.042328042328042326
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 1,
+                "accuracy": 0.07142857142857142,
+                "precision": 0.1320861678004535,
+                "recall": 0.07142857142857142,
+                "f1": 0.07745098039215687
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 1,
+                "accuracy": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 1,
+                "accuracy": 0.023809523809523808,
+                "precision": 0.002976190476190476,
+                "recall": 0.023809523809523808,
+                "f1": 0.005291005291005291
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 1,
+                "accuracy": 0.14285714285714285,
+                "precision": 0.06887755102040816,
+                "recall": 0.14285714285714285,
+                "f1": 0.08835978835978835
+            },
+            {
+                "test_subject_id": 7,
+                "subjects_in_validation": 1,
+                "accuracy": 0.11904761904761904,
+                "precision": 0.03199741435035553,
+                "recall": 0.11904761904761904,
+                "f1": 0.050324675324675314
+            },
+            {
+                "test_subject_id": 8,
+                "subjects_in_validation": 1,
+                "accuracy": 0.11904761904761904,
+                "precision": 0.09569597069597069,
+                "recall": 0.11904761904761904,
+                "f1": 0.10437710437710439
+            },
+            {
+                "test_subject_id": 10,
+                "subjects_in_validation": 1,
+                "accuracy": 0.023809523809523808,
+                "precision": 0.031746031746031744,
+                "recall": 0.023809523809523808,
+                "f1": 0.027210884353741496
+            },
+            {
+                "test_subject_id": 12,
+                "subjects_in_validation": 1,
+                "accuracy": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 1,
+                "accuracy": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 1,
+                "accuracy": 0.023809523809523808,
+                "precision": 0.01488095238095238,
+                "recall": 0.023809523809523808,
+                "f1": 0.018315018315018316
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.03571428571428571,
+                "precision": 0.013133030990173846,
+                "recall": 0.03571428571428571,
+                "f1": 0.018853695324283562
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.03571428571428571,
+                "precision": 0.11172161172161173,
+                "recall": 0.03571428571428571,
+                "f1": 0.041907874260815436
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.011904761904761904,
+                "precision": 0.002125850340136054,
+                "recall": 0.011904761904761904,
+                "f1": 0.0036075036075036075
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.09284168212739641,
+                "recall": 0.047619047619047616,
+                "f1": 0.03582451499118165
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.02585649644473174,
+                "recall": 0.047619047619047616,
+                "f1": 0.032525510204081634
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.09523809523809523,
+                "precision": 0.13294423830138116,
+                "recall": 0.09523809523809523,
+                "f1": 0.07123404917522565
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.08095238095238096,
+                "recall": 0.047619047619047616,
+                "f1": 0.049319727891156455
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.012987012987012988,
+                "precision": 0.008658008658008658,
+                "recall": 0.012987012987012988,
+                "f1": 0.01038961038961039
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 2,
+                "accuracy": 0.015873015873015872,
+                "precision": 0.06349206349206349,
+                "recall": 0.015873015873015872,
+                "f1": 0.025396825396825397
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.03169934640522876,
+                "recall": 0.047619047619047616,
+                "f1": 0.03534080298786181
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.08692365835222979,
+                "recall": 0.05952380952380952,
+                "f1": 0.052316147904383194
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.026629072681704263,
+                "recall": 0.047619047619047616,
+                "f1": 0.032661782661782664
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.09523809523809523,
+                "precision": 0.04639295889295889,
+                "recall": 0.09523809523809523,
+                "f1": 0.05407392172098054
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 2,
+                "accuracy": 0.11904761904761904,
+                "precision": 0.053479933914716525,
+                "recall": 0.11904761904761904,
+                "f1": 0.071488003803672
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 2,
+                "accuracy": 0.03571428571428571,
+                "precision": 0.02663690476190476,
+                "recall": 0.03571428571428571,
+                "f1": 0.029802767789037808
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.035762288786482334,
+                "recall": 0.05952380952380952,
+                "f1": 0.039151324865610584
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 2,
+                "accuracy": 0.025974025974025976,
+                "precision": 0.014285714285714287,
+                "recall": 0.025974025974025976,
+                "f1": 0.01753801753801754
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 2,
+                "accuracy": 0.07936507936507936,
+                "precision": 0.12207105064247921,
+                "recall": 0.07936507936507936,
+                "f1": 0.07925368978000556
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.019489247311827957,
+                "recall": 0.05952380952380952,
+                "f1": 0.02835692835692836
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.07878151260504201,
+                "recall": 0.047619047619047616,
+                "f1": 0.05137844611528821
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.08333333333333333,
+                "precision": 0.05379422165136451,
+                "recall": 0.08333333333333333,
+                "f1": 0.06100994416211807
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.08333333333333333,
+                "precision": 0.031746031746031744,
+                "recall": 0.08333333333333333,
+                "f1": 0.04578754578754579
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.03571428571428571,
+                "precision": 0.02619047619047619,
+                "recall": 0.03571428571428571,
+                "f1": 0.030219780219780223
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.0798611111111111,
+                "recall": 0.047619047619047616,
+                "f1": 0.04059165472208951
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.025974025974025976,
+                "precision": 0.012987012987012988,
+                "recall": 0.025974025974025976,
+                "f1": 0.017316017316017316
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 2,
+                "accuracy": 0.015873015873015872,
+                "precision": 0.007469654528478057,
+                "recall": 0.015873015873015872,
+                "f1": 0.010158730158730159
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 2,
+                "accuracy": 0.03571428571428571,
+                "precision": 0.02142857142857143,
+                "recall": 0.03571428571428571,
+                "f1": 0.026785714285714284
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.13095238095238096,
+                "precision": 0.10838211460132643,
+                "recall": 0.13095238095238096,
+                "f1": 0.10306269001921177
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.013914656771799629,
+                "recall": 0.047619047619047616,
+                "f1": 0.021443059982613734
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.06097105508870214,
+                "recall": 0.05952380952380952,
+                "f1": 0.04667482276177929
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.03571428571428571,
+                "precision": 0.0314484126984127,
+                "recall": 0.03571428571428571,
+                "f1": 0.027379053694843163
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.03896103896103896,
+                "precision": 0.11075591075591075,
+                "recall": 0.03896103896103896,
+                "f1": 0.03291372370319739
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.015873015873015872,
+                "precision": 0.0009337068160597572,
+                "recall": 0.015873015873015872,
+                "f1": 0.001763668430335097
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.023809523809523808,
+                "precision": 0.0291005291005291,
+                "recall": 0.023809523809523808,
+                "f1": 0.02619047619047619
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.09523809523809523,
+                "precision": 0.1998307656395892,
+                "recall": 0.09523809523809523,
+                "f1": 0.06796157059314954
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.08333333333333333,
+                "precision": 0.08500130821559393,
+                "recall": 0.08333333333333333,
+                "f1": 0.08011099176512711
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.03181818181818182,
+                "recall": 0.05952380952380952,
+                "f1": 0.040343915343915335
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.07792207792207792,
+                "precision": 0.05208548065690924,
+                "recall": 0.07792207792207792,
+                "f1": 0.05648652422845971
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 2,
+                "accuracy": 0.031746031746031744,
+                "precision": 0.01562106324011086,
+                "recall": 0.031746031746031744,
+                "f1": 0.020861678004535148
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 2,
+                "accuracy": 0.08333333333333333,
+                "precision": 0.09965728715728715,
+                "recall": 0.08333333333333333,
+                "f1": 0.06388395978751177
+            },
+            {
+                "test_subject_id": 7,
+                "subjects_in_validation": 2,
+                "accuracy": 0.13095238095238096,
+                "precision": 0.1354230097836236,
+                "recall": 0.13095238095238096,
+                "f1": 0.10306740878169449
+            },
+            {
+                "test_subject_id": 7,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.04328779328779329,
+                "recall": 0.05952380952380952,
+                "f1": 0.030824829931972792
+            },
+            {
+                "test_subject_id": 7,
+                "subjects_in_validation": 2,
+                "accuracy": 0.07792207792207792,
+                "precision": 0.03862371394838927,
+                "recall": 0.07792207792207792,
+                "f1": 0.05117314433385359
+            }
+        ],
+        "2": [
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 1,
+                "accuracy": 0.023809523809523808,
+                "precision": 0.09523809523809523,
+                "recall": 0.023809523809523808,
+                "f1": 0.0380952380952381
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 1,
+                "accuracy": 0.07142857142857142,
+                "precision": 0.11792836792836793,
+                "recall": 0.07142857142857142,
+                "f1": 0.07215608465608465
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 1,
+                "accuracy": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 1,
+                "accuracy": 0.09523809523809523,
+                "precision": 0.0979591836734694,
+                "recall": 0.09523809523809523,
+                "f1": 0.08892284186401833
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 1,
+                "accuracy": 0.09523809523809523,
+                "precision": 0.015607199817726134,
+                "recall": 0.09523809523809523,
+                "f1": 0.026806526806526804
+            },
+            {
+                "test_subject_id": 7,
+                "subjects_in_validation": 1,
+                "accuracy": 0.09523809523809523,
+                "precision": 0.03663003663003663,
+                "recall": 0.09523809523809523,
+                "f1": 0.052910052910052914
+            },
+            {
+                "test_subject_id": 8,
+                "subjects_in_validation": 1,
+                "accuracy": 0.14285714285714285,
+                "precision": 0.10437710437710439,
+                "recall": 0.14285714285714285,
+                "f1": 0.11972789115646258
+            },
+            {
+                "test_subject_id": 10,
+                "subjects_in_validation": 1,
+                "accuracy": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+            },
+            {
+                "test_subject_id": 12,
+                "subjects_in_validation": 1,
+                "accuracy": 0.2,
+                "precision": 0.22619047619047616,
+                "recall": 0.2,
+                "f1": 0.19684601113172542
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 1,
+                "accuracy": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 1,
+                "accuracy": 0.14285714285714285,
+                "precision": 0.11904761904761904,
+                "recall": 0.14285714285714285,
+                "f1": 0.11410018552875696
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.07142857142857142,
+                "precision": 0.07539682539682539,
+                "recall": 0.07142857142857142,
+                "f1": 0.05982676224611709
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.07083333333333333,
+                "recall": 0.05952380952380952,
+                "f1": 0.05252715121136173
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.10714285714285714,
+                "precision": 0.17054988662131518,
+                "recall": 0.10714285714285714,
+                "f1": 0.11769839618809871
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.09523809523809523,
+                "precision": 0.0651360544217687,
+                "recall": 0.09523809523809523,
+                "f1": 0.07728545963840082
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.10313644688644688,
+                "recall": 0.05952380952380952,
+                "f1": 0.06518440709617179
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.09523809523809523,
+                "precision": 0.0690544608648057,
+                "recall": 0.09523809523809523,
+                "f1": 0.06905993166497369
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.03571428571428571,
+                "precision": 0.08928571428571429,
+                "recall": 0.03571428571428571,
+                "f1": 0.03918105703819989
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.07792207792207792,
+                "precision": 0.15584415584415584,
+                "recall": 0.07792207792207792,
+                "f1": 0.0816017316017316
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 2,
+                "accuracy": 0.015873015873015872,
+                "precision": 0.09523809523809523,
+                "recall": 0.015873015873015872,
+                "f1": 0.027210884353741496
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 2,
+                "accuracy": 0.11904761904761904,
+                "precision": 0.12308201058201058,
+                "recall": 0.11904761904761904,
+                "f1": 0.10475337088240314
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.023809523809523808,
+                "precision": 0.06349206349206349,
+                "recall": 0.023809523809523808,
+                "f1": 0.03418803418803419
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.0800976800976801,
+                "recall": 0.047619047619047616,
+                "f1": 0.04551783499151919
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.09523809523809523,
+                "precision": 0.08779761904761904,
+                "recall": 0.09523809523809523,
+                "f1": 0.0631216931216931
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 2,
+                "accuracy": 0.08333333333333333,
+                "precision": 0.044697366125937554,
+                "recall": 0.08333333333333333,
+                "f1": 0.0533999024711099
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 2,
+                "accuracy": 0.08333333333333333,
+                "precision": 0.07156084656084656,
+                "recall": 0.08333333333333333,
+                "f1": 0.07197444368497
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 2,
+                "accuracy": 0.08333333333333333,
+                "precision": 0.05306449502878074,
+                "recall": 0.08333333333333333,
+                "f1": 0.05739458176432966
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 2,
+                "accuracy": 0.03896103896103896,
+                "precision": 0.1339712918660287,
+                "recall": 0.03896103896103896,
+                "f1": 0.049276437847866415
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 2,
+                "accuracy": 0.06349206349206349,
+                "precision": 0.1092214663643235,
+                "recall": 0.06349206349206349,
+                "f1": 0.056623931623931624
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 2,
+                "accuracy": 0.08333333333333333,
+                "precision": 0.10119047619047619,
+                "recall": 0.08333333333333333,
+                "f1": 0.07571105365223012
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.07142857142857142,
+                "precision": 0.19084249084249083,
+                "recall": 0.07142857142857142,
+                "f1": 0.05718537414965986
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.08333333333333333,
+                "precision": 0.04373860788334472,
+                "recall": 0.08333333333333333,
+                "f1": 0.05591168091168092
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.03647486772486773,
+                "recall": 0.047619047619047616,
+                "f1": 0.038594385122470036
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.049319727891156455,
+                "recall": 0.05952380952380952,
+                "f1": 0.05380952380952381
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.028966073608930748,
+                "recall": 0.05952380952380952,
+                "f1": 0.037503232287066875
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.025974025974025976,
+                "precision": 0.012987012987012988,
+                "recall": 0.025974025974025976,
+                "f1": 0.017316017316017316
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 2,
+                "accuracy": 0.015873015873015872,
+                "precision": 0.014109347442680775,
+                "recall": 0.015873015873015872,
+                "f1": 0.014939309056956115
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 2,
+                "accuracy": 0.10714285714285714,
+                "precision": 0.06785714285714285,
+                "recall": 0.10714285714285714,
+                "f1": 0.07937895437895437
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.15476190476190477,
+                "precision": 0.16671347832062117,
+                "recall": 0.15476190476190477,
+                "f1": 0.15390673813385003
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.11904761904761904,
+                "precision": 0.10095119933829612,
+                "recall": 0.11904761904761904,
+                "f1": 0.09956828885400315
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.13095238095238096,
+                "precision": 0.15799319727891156,
+                "recall": 0.13095238095238096,
+                "f1": 0.13182977869510376
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.07142857142857142,
+                "precision": 0.13106060606060607,
+                "recall": 0.07142857142857142,
+                "f1": 0.09024943310657596
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05194805194805195,
+                "precision": 0.05062049062049062,
+                "recall": 0.05194805194805195,
+                "f1": 0.044545090763578155
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.103505291005291,
+                "recall": 0.047619047619047616,
+                "f1": 0.04960814735250825
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.11904761904761904,
+                "precision": 0.07869189342403628,
+                "recall": 0.11904761904761904,
+                "f1": 0.08940947014992422
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.0684286473760158,
+                "recall": 0.05952380952380952,
+                "f1": 0.03987428304655195
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.10714285714285714,
+                "precision": 0.11151960784313725,
+                "recall": 0.10714285714285714,
+                "f1": 0.07599026232566605
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.07142857142857142,
+                "precision": 0.11994047619047618,
+                "recall": 0.07142857142857142,
+                "f1": 0.05836259234876746
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.09090909090909091,
+                "precision": 0.05714285714285715,
+                "recall": 0.09090909090909091,
+                "f1": 0.06537906537906538
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.010822510822510822,
+                "recall": 0.047619047619047616,
+                "f1": 0.017636684303350973
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 2,
+                "accuracy": 0.11904761904761904,
+                "precision": 0.10832470669427191,
+                "recall": 0.11904761904761904,
+                "f1": 0.08894027428510187
+            },
+            {
+                "test_subject_id": 7,
+                "subjects_in_validation": 2,
+                "accuracy": 0.14285714285714285,
+                "precision": 0.13642072213500786,
+                "recall": 0.14285714285714285,
+                "f1": 0.13158135454445283
+            },
+            {
+                "test_subject_id": 7,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.0521978021978022,
+                "recall": 0.047619047619047616,
+                "f1": 0.03942652329749104
+            },
+            {
+                "test_subject_id": 7,
+                "subjects_in_validation": 2,
+                "accuracy": 0.14285714285714285,
+                "precision": 0.1968769325912183,
+                "recall": 0.14285714285714285,
+                "f1": 0.13408294447255484
+            }
+        ],
+        "3": [
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 1,
+                "accuracy": 0.023809523809523808,
+                "precision": 0.09523809523809523,
+                "recall": 0.023809523809523808,
+                "f1": 0.0380952380952381
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 1,
+                "accuracy": 0.07142857142857142,
+                "precision": 0.11792836792836793,
+                "recall": 0.07142857142857142,
+                "f1": 0.07215608465608465
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 1,
+                "accuracy": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 1,
+                "accuracy": 0.07142857142857142,
+                "precision": 0.07653061224489796,
+                "recall": 0.07142857142857142,
+                "f1": 0.06554621848739497
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 1,
+                "accuracy": 0.09523809523809523,
+                "precision": 0.016233766233766236,
+                "recall": 0.09523809523809523,
+                "f1": 0.027734170591313445
+            },
+            {
+                "test_subject_id": 7,
+                "subjects_in_validation": 1,
+                "accuracy": 0.11904761904761904,
+                "precision": 0.06043956043956043,
+                "recall": 0.11904761904761904,
+                "f1": 0.07671957671957672
+            },
+            {
+                "test_subject_id": 8,
+                "subjects_in_validation": 1,
+                "accuracy": 0.14285714285714285,
+                "precision": 0.1076839826839827,
+                "recall": 0.14285714285714285,
+                "f1": 0.12234432234432235
+            },
+            {
+                "test_subject_id": 10,
+                "subjects_in_validation": 1,
+                "accuracy": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+            },
+            {
+                "test_subject_id": 12,
+                "subjects_in_validation": 1,
+                "accuracy": 0.17142857142857143,
+                "precision": 0.19081632653061226,
+                "recall": 0.17142857142857143,
+                "f1": 0.1639455782312925
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 1,
+                "accuracy": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 1,
+                "accuracy": 0.14285714285714285,
+                "precision": 0.12235449735449737,
+                "recall": 0.14285714285714285,
+                "f1": 0.11671661671661673
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.07142857142857142,
+                "precision": 0.07539682539682539,
+                "recall": 0.07142857142857142,
+                "f1": 0.05982676224611709
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.055555555555555546,
+                "recall": 0.047619047619047616,
+                "f1": 0.04325396825396825
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.10714285714285714,
+                "precision": 0.14464285714285716,
+                "recall": 0.10714285714285714,
+                "f1": 0.10613807245386192
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.09523809523809523,
+                "precision": 0.06735588972431078,
+                "recall": 0.09523809523809523,
+                "f1": 0.07864357864357865
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.10313644688644688,
+                "recall": 0.05952380952380952,
+                "f1": 0.06518440709617179
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.09523809523809523,
+                "precision": 0.06925243215565796,
+                "recall": 0.09523809523809523,
+                "f1": 0.06978458049886622
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.03571428571428571,
+                "precision": 0.08928571428571429,
+                "recall": 0.03571428571428571,
+                "f1": 0.03918105703819989
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.07792207792207792,
+                "precision": 0.15275200989486704,
+                "recall": 0.07792207792207792,
+                "f1": 0.08002174476828854
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 2,
+                "accuracy": 0.031746031746031744,
+                "precision": 0.12698412698412698,
+                "recall": 0.031746031746031744,
+                "f1": 0.050793650793650794
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 2,
+                "accuracy": 0.11904761904761904,
+                "precision": 0.12308201058201058,
+                "recall": 0.11904761904761904,
+                "f1": 0.10475337088240314
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.023809523809523808,
+                "precision": 0.06349206349206349,
+                "recall": 0.023809523809523808,
+                "f1": 0.03418803418803419
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.07961309523809523,
+                "recall": 0.047619047619047616,
+                "f1": 0.04522823622202504
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.09523809523809523,
+                "precision": 0.0882034632034632,
+                "recall": 0.09523809523809523,
+                "f1": 0.06375661375661375
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 2,
+                "accuracy": 0.08333333333333333,
+                "precision": 0.044368825618825616,
+                "recall": 0.08333333333333333,
+                "f1": 0.0537810637075343
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 2,
+                "accuracy": 0.08333333333333333,
+                "precision": 0.07149943310657596,
+                "recall": 0.08333333333333333,
+                "f1": 0.07009637188208617
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 2,
+                "accuracy": 0.08333333333333333,
+                "precision": 0.05702184720041862,
+                "recall": 0.08333333333333333,
+                "f1": 0.05901214798273621
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 2,
+                "accuracy": 0.03896103896103896,
+                "precision": 0.1339712918660287,
+                "recall": 0.03896103896103896,
+                "f1": 0.049276437847866415
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 2,
+                "accuracy": 0.06349206349206349,
+                "precision": 0.0791559487211661,
+                "recall": 0.06349206349206349,
+                "f1": 0.0539504690765195
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 2,
+                "accuracy": 0.08333333333333333,
+                "precision": 0.09013605442176871,
+                "recall": 0.08333333333333333,
+                "f1": 0.07288941217512647
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.16703296703296702,
+                "recall": 0.05952380952380952,
+                "f1": 0.041312358276643986
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.07142857142857142,
+                "precision": 0.037698412698412696,
+                "recall": 0.07142857142857142,
+                "f1": 0.049006444683136405
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.03648008911166806,
+                "recall": 0.047619047619047616,
+                "f1": 0.03910934744268078
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.049319727891156455,
+                "recall": 0.05952380952380952,
+                "f1": 0.05380952380952381
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.028966073608930748,
+                "recall": 0.05952380952380952,
+                "f1": 0.037503232287066875
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.012987012987012988,
+                "precision": 0.006493506493506494,
+                "recall": 0.012987012987012988,
+                "f1": 0.008658008658008658
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 2,
+                "accuracy": 0.015873015873015872,
+                "precision": 0.012698412698412698,
+                "recall": 0.015873015873015872,
+                "f1": 0.014109347442680775
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 2,
+                "accuracy": 0.09523809523809523,
+                "precision": 0.06234217171717171,
+                "recall": 0.09523809523809523,
+                "f1": 0.07313664596273292
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.14285714285714285,
+                "precision": 0.16814316635745208,
+                "recall": 0.14285714285714285,
+                "f1": 0.14548443758970075
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.11904761904761904,
+                "precision": 0.10137362637362637,
+                "recall": 0.11904761904761904,
+                "f1": 0.10002456892700795
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.13095238095238096,
+                "precision": 0.15799319727891156,
+                "recall": 0.13095238095238096,
+                "f1": 0.13182977869510376
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.07142857142857142,
+                "precision": 0.10674741924741925,
+                "recall": 0.07142857142857142,
+                "f1": 0.07945537189234668
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05194805194805195,
+                "precision": 0.05062049062049062,
+                "recall": 0.05194805194805195,
+                "f1": 0.044545090763578155
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.031746031746031744,
+                "precision": 0.018849206349206348,
+                "recall": 0.031746031746031744,
+                "f1": 0.020885547201336677
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.11904761904761904,
+                "precision": 0.07654087275936014,
+                "recall": 0.11904761904761904,
+                "f1": 0.08793760194136134
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.06940267335004177,
+                "recall": 0.05952380952380952,
+                "f1": 0.041051677081088846
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.10714285714285714,
+                "precision": 0.11151960784313725,
+                "recall": 0.10714285714285714,
+                "f1": 0.07599026232566605
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.08333333333333333,
+                "precision": 0.12345679012345678,
+                "recall": 0.08333333333333333,
+                "f1": 0.06356292517006804
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.1038961038961039,
+                "precision": 0.0843814080656186,
+                "recall": 0.1038961038961039,
+                "f1": 0.08184116635244455
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.010822510822510822,
+                "recall": 0.047619047619047616,
+                "f1": 0.017636684303350973
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 2,
+                "accuracy": 0.10714285714285714,
+                "precision": 0.0912619126904841,
+                "recall": 0.10714285714285714,
+                "f1": 0.0750455684666211
+            },
+            {
+                "test_subject_id": 7,
+                "subjects_in_validation": 2,
+                "accuracy": 0.14285714285714285,
+                "precision": 0.13642072213500786,
+                "recall": 0.14285714285714285,
+                "f1": 0.13158135454445283
+            },
+            {
+                "test_subject_id": 7,
+                "subjects_in_validation": 2,
+                "accuracy": 0.07142857142857142,
+                "precision": 0.07298752834467119,
+                "recall": 0.07142857142857142,
+                "f1": 0.06423258958755916
+            },
+            {
+                "test_subject_id": 7,
+                "subjects_in_validation": 2,
+                "accuracy": 0.14285714285714285,
+                "precision": 0.1817848817848818,
+                "recall": 0.14285714285714285,
+                "f1": 0.13115538705600818
+            }
+        ],
+        "4": [
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 1,
+                "accuracy": 0.023809523809523808,
+                "precision": 0.19047619047619047,
+                "recall": 0.023809523809523808,
+                "f1": 0.042328042328042326
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 1,
+                "accuracy": 0.07142857142857142,
+                "precision": 0.13174603174603175,
+                "recall": 0.07142857142857142,
+                "f1": 0.07698412698412699
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 1,
+                "accuracy": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 1,
+                "accuracy": 0.023809523809523808,
+                "precision": 0.0026455026455026454,
+                "recall": 0.023809523809523808,
+                "f1": 0.004761904761904762
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 1,
+                "accuracy": 0.14285714285714285,
+                "precision": 0.06906651549508692,
+                "recall": 0.14285714285714285,
+                "f1": 0.08787878787878789
+            },
+            {
+                "test_subject_id": 7,
+                "subjects_in_validation": 1,
+                "accuracy": 0.11904761904761904,
+                "precision": 0.032525510204081634,
+                "recall": 0.11904761904761904,
+                "f1": 0.05082032813125249
+            },
+            {
+                "test_subject_id": 8,
+                "subjects_in_validation": 1,
+                "accuracy": 0.14285714285714285,
+                "precision": 0.10561660561660562,
+                "recall": 0.14285714285714285,
+                "f1": 0.12121212121212123
+            },
+            {
+                "test_subject_id": 10,
+                "subjects_in_validation": 1,
+                "accuracy": 0.023809523809523808,
+                "precision": 0.031746031746031744,
+                "recall": 0.023809523809523808,
+                "f1": 0.027210884353741496
+            },
+            {
+                "test_subject_id": 12,
+                "subjects_in_validation": 1,
+                "accuracy": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 1,
+                "accuracy": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 1,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.023809523809523808,
+                "recall": 0.047619047619047616,
+                "f1": 0.031746031746031744
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.023809523809523808,
+                "precision": 0.009034863945578231,
+                "recall": 0.023809523809523808,
+                "f1": 0.012417407154249258
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.03571428571428571,
+                "precision": 0.11529304029304029,
+                "recall": 0.03571428571428571,
+                "f1": 0.04292828242408074
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.011904761904761904,
+                "precision": 0.0022893772893772895,
+                "recall": 0.011904761904761904,
+                "f1": 0.0038402457757296467
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.18339002267573695,
+                "recall": 0.05952380952380952,
+                "f1": 0.04664224664224664
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.03168498168498169,
+                "recall": 0.05952380952380952,
+                "f1": 0.039148351648351655
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.10714285714285714,
+                "precision": 0.1377551020408163,
+                "recall": 0.10714285714285714,
+                "f1": 0.07799337172402188
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.06666666666666668,
+                "recall": 0.047619047619047616,
+                "f1": 0.047218887555022
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.012987012987012988,
+                "precision": 0.008658008658008658,
+                "recall": 0.012987012987012988,
+                "f1": 0.01038961038961039
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 2,
+                "accuracy": 0.015873015873015872,
+                "precision": 0.06349206349206349,
+                "recall": 0.015873015873015872,
+                "f1": 0.025396825396825397
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.031514550264550266,
+                "recall": 0.047619047619047616,
+                "f1": 0.03535207186322805
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.046097883597883596,
+                "recall": 0.05952380952380952,
+                "f1": 0.046581460867175156
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.030844155844155844,
+                "recall": 0.05952380952380952,
+                "f1": 0.03806710090332985
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.07142857142857142,
+                "precision": 0.020687645687645688,
+                "recall": 0.07142857142857142,
+                "f1": 0.031969353397924824
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 2,
+                "accuracy": 0.13095238095238096,
+                "precision": 0.05653846958194783,
+                "recall": 0.13095238095238096,
+                "f1": 0.07664033355277595
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 2,
+                "accuracy": 0.03571428571428571,
+                "precision": 0.02976190476190476,
+                "recall": 0.03571428571428571,
+                "f1": 0.031746031746031744
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.035785147392290245,
+                "recall": 0.05952380952380952,
+                "f1": 0.03875661375661375
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 2,
+                "accuracy": 0.025974025974025976,
+                "precision": 0.014285714285714287,
+                "recall": 0.025974025974025976,
+                "f1": 0.01753801753801754
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.052910052910052914,
+                "recall": 0.047619047619047616,
+                "f1": 0.04119425547996976
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.014754398826979471,
+                "recall": 0.047619047619047616,
+                "f1": 0.021288687955354622
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.07878151260504201,
+                "recall": 0.047619047619047616,
+                "f1": 0.05137844611528821
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.09523809523809523,
+                "precision": 0.08904416839199449,
+                "recall": 0.09523809523809523,
+                "f1": 0.07655597326649959
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.10714285714285714,
+                "precision": 0.03994360902255639,
+                "recall": 0.10714285714285714,
+                "f1": 0.05789241622574956
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.03571428571428571,
+                "precision": 0.02619047619047619,
+                "recall": 0.03571428571428571,
+                "f1": 0.030219780219780223
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.058531746031746025,
+                "recall": 0.047619047619047616,
+                "f1": 0.03969374310989218
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.025974025974025976,
+                "precision": 0.012987012987012988,
+                "recall": 0.025974025974025976,
+                "f1": 0.017316017316017316
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 2,
+                "accuracy": 0.015873015873015872,
+                "precision": 0.007936507936507936,
+                "recall": 0.015873015873015872,
+                "f1": 0.010582010582010581
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 2,
+                "accuracy": 0.03571428571428571,
+                "precision": 0.02142857142857143,
+                "recall": 0.03571428571428571,
+                "f1": 0.026785714285714284
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.11904761904761904,
+                "precision": 0.1171616082330368,
+                "recall": 0.11904761904761904,
+                "f1": 0.09377466655143606
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.014652014652014652,
+                "recall": 0.047619047619047616,
+                "f1": 0.022321428571428572
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.07783613445378151,
+                "recall": 0.05952380952380952,
+                "f1": 0.04835085549371264
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.03540903540903541,
+                "recall": 0.047619047619047616,
+                "f1": 0.03635620915032679
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.025974025974025976,
+                "precision": 0.007359307359307359,
+                "recall": 0.025974025974025976,
+                "f1": 0.01028138528138528
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.015873015873015872,
+                "precision": 0.0008818342151675485,
+                "recall": 0.015873015873015872,
+                "f1": 0.001670843776106934
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.023809523809523808,
+                "precision": 0.0291005291005291,
+                "recall": 0.023809523809523808,
+                "f1": 0.02619047619047619
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.10714285714285714,
+                "precision": 0.2055321384268753,
+                "recall": 0.10714285714285714,
+                "f1": 0.07385611464558833
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.10714285714285714,
+                "precision": 0.13104636591478697,
+                "recall": 0.10714285714285714,
+                "f1": 0.0907076367905861
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.03051948051948052,
+                "recall": 0.05952380952380952,
+                "f1": 0.03929349517584811
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.07792207792207792,
+                "precision": 0.0565624851339137,
+                "recall": 0.07792207792207792,
+                "f1": 0.05870795870795871
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.03237591332829428,
+                "recall": 0.047619047619047616,
+                "f1": 0.037842712842712845
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 2,
+                "accuracy": 0.07142857142857142,
+                "precision": 0.031724228152799586,
+                "recall": 0.07142857142857142,
+                "f1": 0.04134199134199134
+            },
+            {
+                "test_subject_id": 7,
+                "subjects_in_validation": 2,
+                "accuracy": 0.13095238095238096,
+                "precision": 0.1361111111111111,
+                "recall": 0.13095238095238096,
+                "f1": 0.10369444220375898
+            },
+            {
+                "test_subject_id": 7,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.04272959183673469,
+                "recall": 0.05952380952380952,
+                "f1": 0.0299953314659197
+            },
+            {
+                "test_subject_id": 7,
+                "subjects_in_validation": 2,
+                "accuracy": 0.07792207792207792,
+                "precision": 0.03862371394838927,
+                "recall": 0.07792207792207792,
+                "f1": 0.05117314433385359
+            }
+        ],
+        "5": [
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 1,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.05357142857142857,
+                "recall": 0.047619047619047616,
+                "f1": 0.0489795918367347
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 1,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.007619047619047619,
+                "recall": 0.047619047619047616,
+                "f1": 0.013136288998357963
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 1,
+                "accuracy": 0.09523809523809523,
+                "precision": 0.10119047619047619,
+                "recall": 0.09523809523809523,
+                "f1": 0.09788359788359788
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 1,
+                "accuracy": 0.09523809523809523,
+                "precision": 0.1597222222222222,
+                "recall": 0.09523809523809523,
+                "f1": 0.06740878169449598
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 1,
+                "accuracy": 0.16666666666666666,
+                "precision": 0.12764550264550265,
+                "recall": 0.16666666666666666,
+                "f1": 0.143285286142429
+            },
+            {
+                "test_subject_id": 7,
+                "subjects_in_validation": 1,
+                "accuracy": 0.023809523809523808,
+                "precision": 0.0015873015873015873,
+                "recall": 0.023809523809523808,
+                "f1": 0.002976190476190476
+            },
+            {
+                "test_subject_id": 8,
+                "subjects_in_validation": 1,
+                "accuracy": 0.09523809523809523,
+                "precision": 0.24404761904761904,
+                "recall": 0.09523809523809523,
+                "f1": 0.13359788359788358
+            },
+            {
+                "test_subject_id": 10,
+                "subjects_in_validation": 1,
+                "accuracy": 0.09523809523809523,
+                "precision": 0.059307359307359316,
+                "recall": 0.09523809523809523,
+                "f1": 0.06587301587301587
+            },
+            {
+                "test_subject_id": 12,
+                "subjects_in_validation": 1,
+                "accuracy": 0.14285714285714285,
+                "precision": 0.09785714285714285,
+                "recall": 0.14285714285714285,
+                "f1": 0.09803529803529804
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 1,
+                "accuracy": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 1,
+                "accuracy": 0.16666666666666666,
+                "precision": 0.12797619047619047,
+                "recall": 0.16666666666666666,
+                "f1": 0.13256373256373258
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.023877164502164504,
+                "recall": 0.047619047619047616,
+                "f1": 0.029489045193629233
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.08333333333333333,
+                "precision": 0.08313710099424385,
+                "recall": 0.08333333333333333,
+                "f1": 0.0816326530612245
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.09272714833059661,
+                "recall": 0.05952380952380952,
+                "f1": 0.06475538780105343
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.13095238095238096,
+                "precision": 0.09221401204159825,
+                "recall": 0.13095238095238096,
+                "f1": 0.09865132099351369
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.03571428571428571,
+                "precision": 0.018022893022893022,
+                "recall": 0.03571428571428571,
+                "f1": 0.022060339287230044
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.06222866639533305,
+                "recall": 0.05952380952380952,
+                "f1": 0.04622071050642479
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.0328042328042328,
+                "recall": 0.05952380952380952,
+                "f1": 0.039653679653679656
+            },
+            {
+                "test_subject_id": 1,
+                "subjects_in_validation": 2,
+                "accuracy": 0.11688311688311688,
+                "precision": 0.1065517115937284,
+                "recall": 0.11688311688311688,
+                "f1": 0.09957618139436321
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.03647014361300075,
+                "recall": 0.047619047619047616,
+                "f1": 0.03471713471713472
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 2,
+                "accuracy": 0.11904761904761904,
+                "precision": 0.1262671735360811,
+                "recall": 0.11904761904761904,
+                "f1": 0.1046225513616818
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.10714285714285714,
+                "precision": 0.07325720256754739,
+                "recall": 0.10714285714285714,
+                "f1": 0.07650253083689616
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.08333333333333333,
+                "precision": 0.030175264550264553,
+                "recall": 0.08333333333333333,
+                "f1": 0.04427897285040142
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.11904761904761904,
+                "precision": 0.10677946392232107,
+                "recall": 0.11904761904761904,
+                "f1": 0.0975140056022409
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 2,
+                "accuracy": 0.03571428571428571,
+                "precision": 0.007703081232492998,
+                "recall": 0.03571428571428571,
+                "f1": 0.012576312576312577
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.03493107769423559,
+                "recall": 0.047619047619047616,
+                "f1": 0.04028486394557823
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.08315416467590381,
+                "recall": 0.05952380952380952,
+                "f1": 0.045781016369251665
+            },
+            {
+                "test_subject_id": 2,
+                "subjects_in_validation": 2,
+                "accuracy": 0.09090909090909091,
+                "precision": 0.07560296846011132,
+                "recall": 0.09090909090909091,
+                "f1": 0.0735930735930736
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 2,
+                "accuracy": 0.047619047619047616,
+                "precision": 0.00934515220229506,
+                "recall": 0.047619047619047616,
+                "f1": 0.015408892601875057
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 2,
+                "accuracy": 0.13095238095238096,
+                "precision": 0.10511849261849263,
+                "recall": 0.13095238095238096,
+                "f1": 0.10670658126798478
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.09523809523809523,
+                "precision": 0.13435374149659862,
+                "recall": 0.09523809523809523,
+                "f1": 0.10869236583522297
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.15476190476190477,
+                "precision": 0.15463602517173947,
+                "recall": 0.15476190476190477,
+                "f1": 0.14423409714763097
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.07142857142857142,
+                "precision": 0.06923400673400673,
+                "recall": 0.07142857142857142,
+                "f1": 0.060748058088483624
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.08333333333333333,
+                "precision": 0.12276392038296799,
+                "recall": 0.08333333333333333,
+                "f1": 0.07642116675730122
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.10714285714285714,
+                "precision": 0.11360544217687074,
+                "recall": 0.10714285714285714,
+                "f1": 0.10297773884730405
+            },
+            {
+                "test_subject_id": 3,
+                "subjects_in_validation": 2,
+                "accuracy": 0.11688311688311688,
+                "precision": 0.07956653735874515,
+                "recall": 0.11688311688311688,
+                "f1": 0.08982502091745788
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 2,
+                "accuracy": 0.1111111111111111,
+                "precision": 0.09788359788359788,
+                "recall": 0.1111111111111111,
+                "f1": 0.09932659932659933
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 2,
+                "accuracy": 0.13095238095238096,
+                "precision": 0.09582824582824583,
+                "recall": 0.13095238095238096,
+                "f1": 0.10541950113378684
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.14285714285714285,
+                "precision": 0.1762138188608777,
+                "recall": 0.14285714285714285,
+                "f1": 0.1090430324176454
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.03571428571428571,
+                "precision": 0.0030395136778115497,
+                "recall": 0.03571428571428571,
+                "f1": 0.0056022408963585435
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.13095238095238096,
+                "precision": 0.1730141551570123,
+                "recall": 0.13095238095238096,
+                "f1": 0.13901607651607653
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.08333333333333333,
+                "precision": 0.11319840290428526,
+                "recall": 0.08333333333333333,
+                "f1": 0.078244671994672
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.12987012987012986,
+                "precision": 0.16948389955908755,
+                "recall": 0.12987012987012986,
+                "f1": 0.11606018042108267
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.06349206349206349,
+                "precision": 0.1724867724867725,
+                "recall": 0.06349206349206349,
+                "f1": 0.05016328700539227
+            },
+            {
+                "test_subject_id": 4,
+                "subjects_in_validation": 2,
+                "accuracy": 0.08333333333333333,
+                "precision": 0.13039294665234516,
+                "recall": 0.08333333333333333,
+                "f1": 0.07346364186700322
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.10714285714285714,
+                "precision": 0.10314900153609831,
+                "recall": 0.10714285714285714,
+                "f1": 0.09974747474747475
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.11904761904761904,
+                "precision": 0.10347093382807669,
+                "recall": 0.11904761904761904,
+                "f1": 0.10251527511589431
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.13095238095238096,
+                "precision": 0.1091090282266753,
+                "recall": 0.13095238095238096,
+                "f1": 0.08256164125729344
+            },
+            {
+                "test_subject_id": 5,
+                "subjects_in_validation": 2,
+                "accuracy": 0.18181818181818182,
+                "precision": 0.1657109124641592,
+                "recall": 0.18181818181818182,
+                "f1": 0.15464102996570528
+            },
+            {
+                "test_subject_id": 14,
+                "subjects_in_validation": 2,
+                "accuracy": 0.14285714285714285,
+                "precision": 0.08067329495900924,
+                "recall": 0.14285714285714285,
+                "f1": 0.10094681147312726
+            },
+            {
+                "test_subject_id": 15,
+                "subjects_in_validation": 2,
+                "accuracy": 0.13095238095238096,
+                "precision": 0.20762774806892453,
+                "recall": 0.13095238095238096,
+                "f1": 0.09940026677522591
+            },
+            {
+                "test_subject_id": 7,
+                "subjects_in_validation": 2,
+                "accuracy": 0.05952380952380952,
+                "precision": 0.19122023809523808,
+                "recall": 0.05952380952380952,
+                "f1": 0.07759103641456583
+            },
+            {
+                "test_subject_id": 7,
+                "subjects_in_validation": 2,
+                "accuracy": 0.07142857142857142,
+                "precision": 0.06724884311091207,
+                "recall": 0.07142857142857142,
+                "f1": 0.05712632275132275
+            },
+            {
+                "test_subject_id": 7,
+                "subjects_in_validation": 2,
+                "accuracy": 0.09090909090909091,
+                "precision": 0.13432168876419745,
+                "recall": 0.09090909090909091,
+                "f1": 0.08926397586939172
+            }
+        ]
+    }
+}

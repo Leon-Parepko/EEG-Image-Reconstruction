@@ -1,0 +1,38 @@
+\chapter{Evaluation and Discussion}
+\label{chap:eval}
+\section{Evaluation and Discussion}
+
+% Какая была проделана работа, что сделали (какие мы молодцы)
+% В ходе работы был создан первый в мире dataset involving imagination tasks, artificial patterns and grayscale stimuli at same time, отработана методология проведения подобного эксперимента, а также получены первые результаты касающиеся спектрального анализа и методов классификации паттернов между собой. Кроме того были получены хорошие результаты для определения task type. Тем не менее есть вещи, касающиеся данной работы, которые в дальнейшем необходимо будет завершить или протестировать.
+In the course of this research, we have successfully developed the world’s first dataset that uniquely integrates imagination tasks, artificial patterns, and grayscale stimuli within a single framework. This effort has not only established a robust methodology for conducting such experiments but also produced initial findings related to spectral analysis and the classification of patterns. Furthermore, we achieved promising results in identifying task types. Nevertheless, several aspects of this work remain incomplete or warrant further investigation in subsequent studies.
+
+% Что планировали сделать но не успели/сделаем/улучшим в полной работе:
+% Во-первых, необходимо продолжить запись датасета и расширить его. Наличие более крупного датасета позволи точнее решить задачу anomaly detection, тем самым отчистить датасет лучше. Также увеличение объема данных позволит использовать более требовательные к количеству данных методы, к приемеру, энкодеры на основе нейронных сетей
+Firstly, it is essential to continue expanding the dataset. A more extensive dataset would enhance the precision of anomaly detection, thereby improving the overall quality of the data. Moreover, an increased data volume would enable the application of more data-intensive techniques, such as neural network-based encoders, which offer potential for extracting finer and more complex features.
+
+% Необходимо также провести кластеризацию по данным целевых сэмплов в рамках спектрального анализа, в том числе чтобы попытаться найти причины возникающей спутанности двух конкретных классов. 
+Additionally, clustering analysis based on target samples within the spectral analysis framework should be pursued. Such an approach could shed light on the underlying causes of the observed confusion between specific classes, thereby providing deeper insights into the dataset’s structure.
+
+% Другие потенциальные улучшения касаются методики предобработки данных и методов классификации и реконструкции.
+% Так, может помочь продвинутое извлечение признаков, либо с помощью использования продвинутых статистических техник, либо обучением нейросетевого энкодера. Кроме того, другие подходы к построению классификатора также могут оказаться эффективными, в частности использование трансформерной архитектуры или свёрточной архитектуры. Для реконструкции же хотелось бы протестировать локальные декодеры, спайковые нейронные сети (SNN) и Kolmogorov-Arnold Networks (KAN). 
+Other prospective enhancements relate to data preprocessing methodologies, as well as classification and reconstruction techniques. Advanced feature extraction—whether through sophisticated statistical methods or the training of neural network encoders—could substantially elevate performance. Furthermore, exploring alternative classifier architectures, such as transformer-based or convolutional models, may prove effective. For reconstruction tasks, it would be valuable to investigate the use of local decoders, spiking neural networks (SNNs), and Kolmogorov-Arnold Networks (KANs).
+
+% Требует доработок и методика предоставления данных: вместо тестирования фиксированного набора random state нужно переделать пайплайн тестирования под полноценную кроссвалидацию, чтобы постараться минимизировать влияние различных test и train сетов. Другим потенциальным исправлением, которое, возможно, позволит получить первые результаты на реконструкции, является специфичный оверсемплинг наших данных, находящий такое сочетание повторений тренировочных данных, которое позволит сделать вероятность появления каждого из 36 пикселей равновероятным, тем самым убрав bias предсказания наиболее похожей на все встреченные в датасете фигуры.
+The methodology for data presentation also requires refinement. Transitioning from testing a fixed set of random states to implementing a comprehensive cross-validation pipeline would reduce the influence of variable test and train splits. Another potential improvement involves a targeted oversampling strategy, designed to equalize the occurrence probability of each of the 36 pixels. This could mitigate biases toward predicting the most frequently represented figures in the dataset.
+
+% * до-записать датасет 
+% * Кластеризация по execution блокам (так-то готова, но в дипломе про нее решили не расписывать)
+% * Advanced feature engineering (поможет как для классификации, так и для реконструкции)
+% * Попробовать разные другие модели классификации тип transformer based
+% * Кроссвалидация 
+% * "умный" оверсемплинг датасета, чтоб получились равновероятные пиксели
+% * Модели реконструкции на локальных декодерах
+% * Экзотические модели для реконструкции типа SNN и KAN 
+
+% Насколько полезна данная работа, что область Imagination задачь очень плохо изучена, а мы ее так развиваем, помогаем другим ученым итд
+% Область работы с imagination данными на данный момент слабо развита, что даёт обширное пространство для исследований. Данная работа создаёт хорошую основу для дальнейшего развития imagination области of neuroscience, давая первую версию датасета и базовый анализ полученных результатов. Также данная работа является своеобразным proof of concept, давая понять что работа с imagination tasks, artificial patterns and grayscale stimuli одновременно возможна и позволяет получать результаты. 
+The domain of imagination data analysis remains largely uncharted, presenting a broad arena for future exploration. This study lays a strong foundation for advancing the neuroscience of imagination by providing an initial dataset and a baseline analysis of the obtained results. It also serves as a proof of concept, demonstrating the feasibility and potential of simultaneously addressing imagination tasks, artificial patterns, and grayscale stimuli.
+
+% А вот в будущем у всех будут нейроинтерфейсы, сможем читать мысли в виде картинок, если сейчас решим это :). Кринж конечно, но в discussion такое любят писать
+% Решение всех описанных в работе проблем позволит продвинуть развитие нейронаук, а также даст подсказку к пониманию того, как конкретно человек осознаёт и различает разные виды изображений между собой. Выявление различий между очень схожими по своей природе искусственными паттернами, минимально различающимся в деталях, вероятно, не является эволюционным механизмом и является исключительно действием сознания и абстрактного мышления. Впрочем, последнее утверждение требует проверки и дальнейшего исследования.
+Addressing the challenges identified in this work will significantly advance the field of neuroscience and offer valuable insights into how humans perceive and distinguish between different types of images. The ability to differentiate highly similar artificial patterns, which vary only in subtle details, is unlikely to be an evolutionary mechanism; rather, it likely emerges from conscious thought and abstract reasoning. However, this hypothesis requires further validation and exploration in future research.

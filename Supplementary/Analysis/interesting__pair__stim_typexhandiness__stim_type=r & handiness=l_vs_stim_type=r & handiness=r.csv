@@ -1,0 +1,2 @@
+channel,band,n_stim_type=r & handiness=l,n_stim_type=r & handiness=r,mean_stim_type=r & handiness=l,mean_stim_type=r & handiness=r,delta_stim_type=r & handiness=l_minus_stim_type=r & handiness=r,t_stat,p_value,hedges_g,power,sig_alpha_0.05,sig_alpha_0.01,sig_and_power,clustered
+17,Beta,49,357,0.5019628099945127,0.07942586336597922,0.42253694662853347,-2.207498360957654,0.02727926137947706,1.1630421920451772,0.9985421539091264,True,False,True,True

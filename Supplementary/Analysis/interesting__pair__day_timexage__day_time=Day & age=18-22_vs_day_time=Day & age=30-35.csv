@@ -1,0 +1,2 @@
+channel,band,n_day_time=Day & age=18-22,n_day_time=Day & age=30-35,mean_day_time=Day & age=18-22,mean_day_time=Day & age=30-35,delta_day_time=Day & age=18-22_minus_day_time=Day & age=30-35,t_stat,p_value,hedges_g,power,sig_alpha_0.05,sig_alpha_0.01,sig_and_power,clustered
+61,Beta,357,84,0.047956516882743785,0.10623120645149828,-0.05827468956875449,3.9700576380558568,7.185524724393494e-05,-2.311043459976999,0.878306766039135,True,True,True,True

@@ -1,0 +1,151 @@
+\chapter{Introduction}
+\label{chap:intro}
+% Однако перед тем как углубляться в детали, стоит упомянуть, что все последующие выводы базируется на предположении что the brain activity evoked during presentation of visual stimuli is present during imagination of the stimuli, что подтверждается статьей \cite{LR_14}
+
+% ... возможно процитировать некоторые моменты
+The prospect of translating an internal visual experience into an external, shareable image has long inspired both clinicians and computer scientists. Recent progress in machine learning and the proliferation of affordable high-density electroencephalography (EEG) equipment have brought this prospect within reach, opening a path toward next-generation brain–computer interfaces (BCIs) for diagnosis, communication, and creative expression.
+
+Among the major noninvasive neuroimaging techniques, EEG is uniquely attractive for real-time applications: it captures neuronal dynamics at millisecond resolution, is portable, inexpensive, and compatible with everyday settings. Its principal drawback, the coarse spatial resolution that results from volume conduction, is typically considered prohibitive for pixel-level reconstruction, which is why most image reconstruction studies rely on functional magnetic resonance imaging or, more rarely, magnetoencephalography. However, the temporal precision of EEG promises access to fast perceptual and cognitive processes that would otherwise be blurred by slower hemodynamic signals.
+
+A systematic survey of publicly available EEG datasets confirms a striking imbalance in the field: 87.5 \% of datasets target overt image-viewing tasks, whereas only 12.5 \% address pure imagination, and none provide the combination of imagination, artificial patterns, and rigorous experimental control required for mechanistic studies. The methodological choices mirror the same asymmetry. Approximately 85 \% of the published decoders project brain activity into a semantic latent space borrowed from a vision–language model such as CLIP, while genuinely local-based approaches (pixel or patch-wise) account for just 15 \%, almost all built for fMRI. These semantic pipelines excel at producing photorealistic images, yet they inherit the biases of the alignment encoder and offer limited interpretability.
+
+This work addresses both gaps. We introduce a tightly controlled EEG dataset in which 16 participants imagine simple grayscale geometric and random patterns over two sessions (42 trials per participant) while eye movements are concurrently recorded to facilitate artifact rejection. Building on spectral evidence that imagination modulates occipital alpha rhythms—and, in some subjects, high-beta activity—predominantly over the right hemisphere, we pose the following hypothesis:
+
+\begin{quote}
+The spatio-spectral signatures recorded by scalp EEG during the imagination of low-level black-and-white patterns encode sufficient information to reconstruct those patterns at the pixel level using a transparent, local-based model.
+\end{quote}
+
+To test the hypothesis we (i) design an open, reproducible protocol for eyes-open visual imagery, (ii) prepare the corresponding EEG–eye-tracking dataset, (iii) develop an interpretable pipeline that first removes ocular artifacts via eye-tracker-guided ICA, then transforms the signal into frequency–channel features and finally performs classification and direct pixel regression without external semantic embedding, analyse which frequencies drive pattern classification (iv) accuracy, perform different types of classifications (v) with good results and try to reconstruct patterns (vi) pixelwise.
+
+However, prior to a detailed discussion, it should be emphasized that all subsequent inferences rely on the premise that the neural activity elicited by visual stimulus presentation persists during mental imagery of the same stimuli—a claim substantiated by \cite{LR_14}.
+
+\section{Contributions}
+\label{sec:contributions}
+
+\begin{enumerate}
+    \item \textbf{Dataset} - the first ever publicly available (in the next iteration) complete EEG corpus that couples visual-imagery trials with controlled artificial stimuly, eye tracking and session replication.
+    % DID Возможно немного адаптировать (Хорошие результаты классификации и попытка реконструкции)
+    \item \textbf{Method} - a fully local-based reconstruction framework whose inner workings can be traced to individual electrodes and frequency bands.
+    \item \textbf{Empirical insight} - evidence that split alpha peaks and right-occipital dominance are informative markers of imagined shape content.
+    \item \textbf{Open resources} - experiment protocol, scripts, and modeling code released under an open-source license to accelerate comparative research.
+\end{enumerate}
+
+\section{Paper structure}
+\label{sec:paper_structure}
+
+% DID Возможно тут стоит не по пунктам, а монолитным текстом со ссылками на главы.
+
+Section~\ref{chap:lr} surveys related literature and motivates the experimental design.
+Protocol, hardware and data acquisition described in Section~\ref{chap:met}. Section~\ref{chap:impl} details preprocessing, feature extraction and the model architectures with results of applying them; 
+As summarization of previous section~\ref{chap:eval} reports quantitative and qualitative results together with an ablation study. Finally, Section~\ref{chap:conclusion} concludes with limitations and avenues for future work.
+
+% \chaptermark{Optional running chapter heading}
+% \section{Spacing \& Type}
+% \label{sec:section}
+
+% This is a section. This is a citation without brackets. and this is one with brackets \cite{A}. Multiple \cite{A,B,C} Here's a reference to a subsection: \ref{sec:subsection}. Citation of an online article \cite{D}. Citation of an online proceeding \cite{F}. The body of the text and abstract must be double-spaced except for footnotes or long quotations. Fonts such as Times Roman, Bookman, New Century Schoolbook, Garamond, Palatine, and Courier are acceptable and commonly found on most computers. The same type must be used throughout the body of the text. The font size must be 10 point or larger and footnotes\footnote{This is a footnote.} must be two sizes smaller than the text\footnote{This is another footnote.} but no smaller than eight points. Chapter, section, or other headings should be of a consistent font and size throughout the ETD, as should labels for illustrations, charts, and figures.
+
+% \subsection{Creating a Subsection}
+% \label{sec:subsection}
+
+% \subsubsection{Creating a Subsubsection}
+% \subsubsection{Creating a Subsubsection}
+% \subsubsection{Creating a Subsubsection}
+
+% \paragraph{This is a heading level below subsubsection}
+
+% And this is a quote: 
+% %
+% \begin{quote}
+% \blindtext
+% \end{quote}
+
+% \begin{figure}[hbt]
+% \centering
+% \includegraphics[]{figs/images.png}
+% \caption{One kernel at $x_s$ (\emph{dotted kernel}) or two kernels at
+% $x_i$ and $x_j$ (\textit{left and right}) lead to the same summed estimate
+% at $x_s$. This shows a figure consisting of different types of
+% lines. Elements of the figure described in the caption should be set in
+% italics, in parentheses, as shown in this sample caption.}
+% \label{fig:example}
+% \end{figure}
+
+% This is a table:
+% % currsize is not set in the long table environment, so we need to set it before we set it up.
+% \makeatletter
+% \let\@currsize\normalsize
+% \makeatother
+
+% % tabular environments are set to be single-spaced in the  thesis class,  but long tables do not use tabular
+% % to get around this, set the spacing to single spacing at the start of the long table environment, and set it back to double-spacing at the end of it
+
+% \begin{longtable}{c|c|c}
+% \caption[This is the title I want to appear in the List of Tables]{This Is a Table Example} \label{tab:pfams} \\
+% \hline
+% A & B & C \\
+% \hline
+% \endfirsthead
+% \multicolumn{3}{@{}l}{} \\
+% \hline
+% A & B & C\\
+% \hline
+% \endhead
+% a1 & b1 & c1 \\
+% a2 & b2 & c2\\
+% a3 & b3 & c3\\
+% a4 & b4 & c4\\
+% \hline
+% \end{longtable}
+
+% The package ``upgreek'' allows us to use non-italicized lower-case greek letters. See for yourself: $\upbeta$, $\bm\upbeta$, $\beta$, $\bm\beta$. Next is a numbered equation:
+% \begin{align}
+% \label{eq:name}
+% \|\bm{X}\|_{2,1}={\underbrace{\sum_{j=1}^nf_j(\bm{X})}_{\text{convex}}}=\sum_{j=1}^n\|\bm{X}_{.,j}\|_2
+% \end{align}
+% The reference to equation (\ref{eq:name}) is clickable. 
+% \section[Theorems, Corollaries, Lemmas, Proofs, Remarks, Definitions and Examples]{Theorems, Corollaries, Lemmas, Proofs, Remarks, Definitions,and Examples}
+
+% \begin{theorem}
+% \label{thm:onlytheorem}
+% \blindtext
+% \end{theorem}
+
+% \begin{proof}
+% I'm a (very short) proof.
+% \end{proof}
+
+% \begin{lemma}
+% I'm a lemma.
+% \end{lemma}
+
+% \begin{corollary}
+% I include a reference to Thm. \ref{thm:onlytheorem}.
+% \end{corollary}
+
+% \begin{proposition}
+% I'm a proposition.
+% \end{proposition}
+
+% \begin{remark}
+% I'm a remark. 
+% \end{remark}
+
+% \begin{definition}
+% I'm a definition. I'm a definition. I'm a definition. I'm a definition. I'm a definition. I'm a definition. I'm a definition. I'm a definition. I'm a definition. I'm a definition. I'm a definition. 
+% \end{definition}
+
+% \begin{example}
+% I'm an example.
+% \end{example}
+
+
+% \section[Optional table of contents heading]{Section with\\ linebreaks in\\the
+% name}
+
+
+% \Blindtext[2]
+
+
+
+

@@ -6,19 +6,19 @@ This directory contains precomputed spectral representations of EEG data, stored
 
 ## Summary Table
 
-| File | N Samples | Shape | Freq. range | Freq. resolution | Sample length | Time resolution |
-|------|-----------|-------|-------------|------------------|----------------|-----------------|
-| `exec_and_rest_fft.npz` | ...TODO... | (63, 381) | 2–40 Hz | 0.1 Hz | 20.5 s | — |
-| `exec_and_rest_morlets.npz` | ...TODO... | (63, 195, 411) or (63, 195, 310) | 2–40 Hz | 0.2 Hz | 20.5 s | 50 ms |
-| `exec_fft.npz` | ...TODO... | (63, 381) | 2–40 Hz | 0.1 Hz | 16 s | — |
-| `exec_morlets.npz` | ...TODO... | (63, 195, 321) or (63, 195, 310) | 2–40 Hz | 0.2 Hz | 16 s | 50 ms |
-| `psds_array_fft.npz` | ...TODO... | (63, 381) | 2–40 Hz | 0.1 Hz | Full experiment | — |
-| `psds_array_morlet.npz` | ...TODO... | (63, 80) | 2–40 Hz | 0.5 Hz | Full experiment | — |
-| `pattern_fft.npz` | ...TODO... | (63, 381) | 2–40 Hz | 0.1 Hz | 26 s | — |
-| `pattern_morlets.npz` | ...TODO... | (63, 195, 520) | 2–40 Hz | 0.2 Hz | 26 s | 50 ms |
+| File | N Samples | Phase | Shape | Freq. range | Freq. resolution | Sample length | Time resolution |
+|------|-----------|------------|-------|-------------|------------------|----------------|-----------------|
+| `exec_and_rest_fft.npz` | 1260 | No | (63, 381) | 2–40 Hz | 0.1 Hz | 20.5 s | — |
+| `exec_and_rest_morlets.npz` | 1260 | Yes | (63, 195, 411) or (63, 195, 310) | 2–40 Hz | 0.2 Hz | 20.5 s | 50 ms |
+| `exec_fft.npz` | 1260 | No | (63, 381) | 2–40 Hz | 0.1 Hz | 16 s | — |
+| `exec_morlets.npz` | 1260 | Yes | (63, 195, 321) or (63, 195, 310) | 2–40 Hz | 0.2 Hz | 16 s | 50 ms |
+| `psds_array_fft.npz` | 60 | No | (63, 381) | 2–40 Hz | 0.1 Hz | Full experiment | — |
+| `psds_array_morlet.npz` | 60 | No | (63, 80) | 2–40 Hz | 0.5 Hz | Full experiment | — |
+| `pattern_fft.npz` | 540 | No | (63, 381) | 2–40 Hz | 0.1 Hz | 26 s | — |
+| `pattern_morlets.npz` | 540 | Yes | (63, 195, 520) | 2–40 Hz | 0.2 Hz | 26 s | 50 ms |
 ---
 
-**Note:** For FFT files, time resolution is absent due to the limitations of the method.
+**Note:** For FFT files, time resolution and phase component are absent due to the limitations of the `Welch method`.
 
 ---
 
@@ -28,7 +28,7 @@ This directory contains precomputed spectral representations of EEG data, stored
 
 - **Spectrum shape:** `(63, 381)`  
   - 63: number of electrodes  
-  - 381: number of frequency bins  
+  - 381: number of frequency bins
 - **Sample duration:** 20.5 s (target block + following rest)
 
 Suitable for frequency-only analysis when both execution and the immediate post-execution rest are included in each segment.

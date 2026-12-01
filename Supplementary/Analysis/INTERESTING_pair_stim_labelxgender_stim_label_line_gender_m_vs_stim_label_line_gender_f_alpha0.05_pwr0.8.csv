@@ -1,0 +1,3 @@
+channel,band,n_stim_label=line & gender=m,n_stim_label=line & gender=f,mean_stim_label=line & gender=m,mean_stim_label=line & gender=f,delta_stim_label=line & gender=m_minus_stim_label=line & gender=f,t_stat,p_value,hedges_g,power,sig_alpha_0.05,sig_alpha_0.01,sig_and_power,clustered
+34,Beta,191,238,0.036283442528713544,0.07210590414890719,-0.035822461620193646,3.645021710851399,0.000267369229296755,-0.7105422102945842,0.8763656513982208,True,True,True,True
+28,Beta,191,238,0.04330687612997295,0.10003484096847659,-0.05672796483850364,3.5004126525159873,0.00046453844852946863,-1.006108070126285,0.8949417590466161,True,True,True,True

@@ -1,0 +1,442 @@
+% In this chapter, you should detail the implementation performed, as well as the results of
+% applying the system implementation to a case study or an experiment undertaken.
+% Describe the following:
+% • For thesis type 1:
+% ● Test suites implemented and documented.
+% ● Faults also documented and cataloged.
+% ● The system performance compared to those other systems
+% ● described in Section 3.5 or with benchmark metrics.
+% • For thesis type 2:
+% ● Results presented in a manner that makes explicit their relationship to the research
+% question.
+% ● Certain estimate of error or reliability, and a comparison to those other systems
+% described in Section 3.5 or with benchmark metrics.
+% 3.7.2. Structure
+% In short, this chapter should answer the following general question:
+% ● What did you find? or How did it work?
+% You chapter should answer the following specific questions:
+% ● Did you build it?
+% ● How can you test it?
+% ● How did you test it?
+% ● Why did you test it this way?
+
+
+
+
+
+
+
+
+
+
+
+
+
+\chapter{Implementation}
+\label{chap:impl}
+
+\section{Dataset Collection and Description}
+% Про subjects и телеметрию
+% The collected dataset contains 16 subjects каждый из которых кроме subject 14 были записаны по two trials resulting in 31 total trials. Далее в тексте при упоминании конкретных испытуемых будут использованы сокращения S and T for instance first trial of subject one will be reduced to S1 T1. Subjects where separated equally by eight male and eight female. The mean age is 21 years and a standard deviation of 4 years.
+The collected dataset comprises recordings from 16 subjects. With the exception of Subject 14, each participant completed 2 separate trials, resulting in a total of 31 trials. Throughout this text, specific subjects and trials will be referenced using the abbreviations \textbf{S} (Subject) and \textbf{T} (Trial); for instance, the first trial of Subject one is denoted as \textbf{S1 T1}. The subject pool was balanced by gender, consisting of 8 male and 8 female participants. The mean age of the participants was 21 years, with a standard deviation of 4 years.
+
+% Про типы данных и интерфейс использования
+% Все собранные данные EEG (обработанны с согласно \ref{sec:Preprocessing}), eyetracking, и телеметрии были сагрегированны в единный датасет, free accessed по запросу. Так все семплы EEG и Eyetracking хранятся в отдельных файлах и могут быть считанны с помошью MNE \cite{Imp_6} python интерфейса. Сырые и preprocessed EEG samples содержат названия каналов, частоту дискретизации, параметры монтажа электродов, пример таких типичных семплов illustrated on the Fig.~\ref{fig:Implementation_Preprocessing} \textbf{A}. Eyetracker samples содержат mono channeled относительное положение зрачка/взгляда, диаметр зрачка, и бинарные сигналы наличия или отсутствия саккад and blinks, пример такого типичного семпла illustrated on the Fig.~\ref{fig:Implementation_Preprocessing} \textbf{B}.
+All collected EEG data (preprocessed as described in Section~\ref{sec:Preprocessing}), eye-tracking recordings, and telemetry measurements were aggregated into a single dataset, which is freely available upon request. Each EEG and eye-tracking sample is stored in its own file and may be loaded via the MNE Python interface \cite{Imp_6}. Both raw and preprocessed EEG samples include channel labels, sampling frequency, and electrode-montage parameters; a representative EEG sample is shown in Fig.~\ref{fig:Implementation_Preprocessing} \textbf{A}. Eye-tracker recordings comprise a single-channel time series of relative gaze or pupil position, pupil diameter, and binary flags indicating the presence of saccades or blinks; a typical eye-tracking sample is illustrated in Fig.~\ref{fig:Implementation_Preprocessing} \textbf{B}.
+
+
+
+% Тренировочный корпус
+% Для удобной работы только с целевыми данными, в частности для обучения моделей, the complete dataset was cropped to training corpa. Таким образом в тренировочный корпус вошли все синхронизированные execution sub-blocks (Section~\ref{sec:Experiment_Design}) surraunded with +-0.5 seconds because (опиши коротко, зачем брать +-0.5 секунд вокруг стимула). Для этого был разработан universal python interface available in \cite{Git-EEG-Image-Reconstruction}, позволяющий в удобном виде получить не только семплы EEG and eyetracking, но и labels and patterns expectedly imagined by subject. Так суммарно доступно 651 семплов EEG и eyetracking, каждый длительностью 16 seconds, из них 434 samples where gemetric and 217 samples random pattern imagination. For geometric samples, class balance is at mean 33 examples per class and std 5 examples, with minimum 24 and maximum 41 examples. Тренеровочный корпус так же опубликован отдельно и free accessed по запросу. 
+All data were then organized into a dedicated training corpus to streamline model development. Specifically, the complete dataset was cropped to include only the synchronized execution sub-blocks (Section~\ref{sec:Experiment_Design}), each surrounded by a ±0.5 sec. window to capture both pre- and post-stimulus EEG dynamics. This procedure was automated via a universal Python interface (available in \cite{Git-EEG-Image-Reconstruction}), which provides seamless access not only to EEG and eye-tracking samples but also to the corresponding labels and the patterns the subject was instructed to imagine. In total, the training corpus comprises 651 EEG and eye-tracking samples, 434 geometric-pattern and 217 random-pattern, each 16 sec. long. For the geometric samples, class balance averages 33 examples per class, ranging from 24 to 41, and standard deviation of 5 examples. The training corpus is published separately and is freely accessible upon request too.
+
+
+
+\section{Preprocessing}
+\label{sec:Preprocessing}
+% Sample inconsistancy
+% Перед применением основного пайплайна предобработки EEG, требуется решить sample inconsistency вызванное некоторыми проблемами. Так, малая часть семплов могла потеряться (опиши почему это происходит с точки зрения оборудования), и это регистрируется во время записи. Чтобы восстановить эти семплы была использована интерполяция (опиши что нельзя делать resample, потому что если так сделать, то синхронизация целевых событий с EEG может нарушиться). Еще одна проблема, что несмотря на усилия по минимизации задержек отображения стимула, они всеравно присутствуют. Для того чтобы синхронизировать временные метки с ожидаемым временем, было засечено реальное время исполнения всего эксперимента конкретно на тестовом стенде. Реальный duration составил 1560 seconds in contrast to expected 1548 seconds. Исходя из этого, задержка каждого блока составила 143 мс что за весь эксперимент дает внушительные 12 секунд. Each block length then was downsampled to target length considering данную поправку.
+Before applying the main EEG preprocessing pipeline, it was necessary to address sample inconsistency arising from hardware-related issues. A small portion of samples may be lost during acquisition due to buffer overflows or momentary signal dropouts in the recording device; these gaps are logged in the raw data stream. To recover missing segments, interpolation was applied across affected channels, since resampling is not feasible, altering the sampling grid would disrupt the precise alignment between target event timestamps and EEG recordings.
+
+Another challenge stems from unavoidable delays in stimulus presentation despite efforts to minimize system latencies. To align recorded timestamps with the intended schedule, the actual runtime of the entire experiment was measured on the test setup and found to be 1560 sec., compared to the expected 1548 sec. This discrepancy corresponds to an average delay of 143 ms. per block, accumulating to 12 sec. over the full session. Accordingly, each block’s duration was adjusted (downsampled) to the target length by incorporating this correction factor.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figs/Fig1_Results.png}
+\caption{Insights into data preprocessing with illustrative examples. Synchronized 10 sec. EEG activity samples from subject \textbf{S11 T1}, before and after the preprocessing pipeline. The preprocessed sample is measured in microvolts ($\mu$V) (\textbf{A}). А random 10-second sample of eyetracker data from \textbf{S8 T1} (\textbf{B}). EOG x and y represent the gaze point position in arbitrary units, EOG Pupil denotes the pupil diameter in millimeters (mm), and EOG Blink and Saccade are binary signals indicating the presence or absence of blinks or saccades, respectively. An example of a 6 sec. sample showing an ICA component associated with blinking and another component that does not correlate with blinking (\textbf{C}).}
+\label{fig:Implementation_Preprocessing}
+\end{figure}
+
+% Базовый пропроцессинг
+% Данные ЭЭГ как никакие другие требуют к себе тчательной обработки включающей artefact removal. Итак, первоначально EEG was scaled from raw 24 bit values to ппонятные человеку микровольты (μV) using Equation~\ref{eq:Bit_To_MicroV}. Далее average refferencing was used to (опиши для чего нужен). Далее были применены high-pass and low-pass фильтры на базе Finite Impulse Response (FIR) algorithm выделяя только целевые частоты in range 1 hz and 40 hz. (Опиши тут, что именно они фильтруют и что это частая практика [тут проведи исследование и найди самую подходящую цитату]). Так же стоит отметить что ECG и мышечные артефакты не были отфильтрованы, поскольку на нашем сетапе не выразились столь явно, хотя проявления последних могут быть уже ослаблены применением low-pass фильтра~\cite{Imp_8}.
+EEG data demand meticulous treatment to remove non-neural artifacts. First, raw 24-bit recordings were converted into microvolts (μV) via Equation~\ref{eq:Bit_To_MicroV}. Next, an average reference was applied to subtract the mean potential across all channels from each electrode, reducing common mode noise and ensuring balanced spatial weighting for source analyses. Subsequently, finite-impulse-response (FIR) band-pass filtering between 1 Hz and 40 Hz was performed. The high-pass filter eliminated slow drifts and galvanic skin responses, while the low-pass filter attenuated high-frequency environmental noise. Both filters employed linear-phase designs to preserve temporal alignment of EEG features. Although electrocardiogram (ECG) and muscle artifacts were not explicitly removed, due to their minimal presence in our recordings. However the 40 Hz. low-pass cutoff further may partially suppressed residual muscle high-frequency artifacts~\cite{Imp_8}.
+
+% Defining the equation for converting raw EEG to microvolts
+\begin{equation}
+\label{eq:Bit_To_MicroV}
+V_{\text{out}} = \frac{\text{raw} \cdot V_{\text{ref}} \cdot 10^6}{2^{23} \cdot \text{gain}}
+\end{equation}
+
+In the upper equation raw EEG signal scaled by \(V_{\text{ref}}\) the ADC reference voltage (±400 mV. for current setup), and the gain value set to 6.25 db. according to the ActiCHamp specs.
+
+% Глазные артефакты
+% Саккады и моргания это не стационарные и более сложные по структуре артефакты EEG проявляющиеся по большей степени на фронтальных электродах. Для чистки был применен автоматическое удаление соответствующих компонент из independent component analysis (ICA) с помощью данных eyetracking. После ICA разложения на 20 компонент была высчитанна линейная корреляция пирсона каждого из них с сигналом марганий и саккадов из eyetracker (сигнал выглядет как бинарная маска длинной как EEG сигнал наличия или отсутствия этих событий) Все компоненты имеющиее статистически значимый порог корреляции ($\mu + 2\sigma$) с сигналоами eyetracking были удалены, и далее сигнал EEG был восстановлен. Типичный пример одной из таких компонент в сравнении с non-eye correlated componet is illustrated in Fig.~\ref{fig:Implementation_Preprocessing} \textbf{C}.
+Saccades and blinks represent non-stationary, complex artifacts that predominantly affect frontal EEG channels. To remove these interferences, we performed automated exclusion of corresponding independent components using eyetracking data. Specifically, after decomposing each EEG recording into 20 components via independent component analysis (ICA), we computed the Pearson correlation between each component’s time series and the binary saccade/blink mask provided by the eye tracker. Any component exhibiting a correlation above the significance threshold ($\mu + 2\sigma$) was deemed ocular-related and discarded. The cleaned EEG signal was then reconstructed from the remaining components. A representative eye artifact component alongside a non-ocular component is illustrated in Fig.~\ref{fig:Implementation_Preprocessing} \textbf{C}. 
+
+% Результат препроцессинга
+% Таким образом сигнал после preprocessing стал центрирован по оси, без явных blink artefacts, менее шумный in high frequency bandwidth, что четко видно в сравнении Fig.~\ref{fig:Implementation_Preprocessing} \textbf{A}. Более того such events as alpha waveforms became clearly recognized even from the visual inspection.
+After preprocessing, the EEG signals becomes centered by the mean value across all channels, free of overt blink artifacts, and exhibited reduced high-frequency noise, as evidenced by comparison in Fig.~\ref{fig:Implementation_Preprocessing} \textbf{A}. Moreover, characteristic neural rhythms, such as alpha bandwidth oscillations, became readily discernible even by visual inspection.  
+
+
+
+\section{Spectral Analysis}
+\label{sec:Spectral_Analysis}
+% Subintro 
+% Данный блок нацелен на изучение и интерпретацию спектральной составляющих сигнала как по общим характеристикам так и в частных проявлениях. Постараемся выделить специфические паттерны сопутствующие стимулам, anomaly and outlier detection, найти закономерности and insights которые помогут в feature engeneering and modeling Sections~\ref{sec:Feature_Engineering} \ref{sec:Modeling}. Ожидается, что находки дадут понимание о разделимости данных и перспективах классификации и реконструкции. Для этого, сначала будут детально рассмотренны и кластеризованы спектры полных экспериментов by trials (Subsection~\ref{subsec:General_Characteristics}). Далее ...
+This section focuses on the examination and interpretation of the spectral components of the EEG signal, encompassing both their general characteristics and specific manifestations. The objective is to identify specific patterns associated with the stimuli, conduct anomaly and outlier detection, and uncover patterns and insights that will inform the feature engineering and modeling processes detailed in Sections~\ref{sec:Classification} and~\ref{sec:Reconstruction}, respectively. These findings are anticipated to offer insights into the separability of the data and the potential for classification and reconstruction. To achieve this, will be conducted a detailed examination and clustering of the spectra from complete experiments, organized by trials. % Subsequently ...
+
+% Анализ по всему эксперименту
+% Для начала рассмотрим усредненные по времени спектры каждого trial для всех блоков исключая contaminated bad blocks (30 sec first rest and 300 sec rest) как наиболее репрезентативные. Firstly, to capture the generalized activity neglecting time component the fast fourie transforms (FFT) based spectrums where calculated. In contrast to wavelets, FFT has perfect frequency resolution \cite{Imp_1} which seems to be an obvious choice для предварительного анализа. Соответственно с помощью welch метода \cite{Imp_7} были выделены частоты от 2Hz до 40Hz включительно с чатотным разрешением 0.1Hz. Усредненный by trials спектр показывает общую картину достаточно стандартную для EEG base experiments Fig.~\ref{fig:Implementation_Spectral_Examples} \textbf{A}, и требует более детального подхода. After visual inspection of separate trial spectrums on four основных human brain frequency bandwidths, можно сделать несколько основных выводов:
+Initially, let us examine the time-averaged spectra for each trial, excluding contaminated blocks such as the initial 30 s. rest and the 300 s. rest periods, to obtain the most representative spectral characteristics. To capture the generalized activity while neglecting the time component, spectra were calculated using the Fast Fourier Transform (FFT). In contrast to wavelets, FFT provides perfect frequency resolution \cite{Imp_1}, making it an obvious choice for preliminary analysis. Using the Welch method \cite{Imp_7}, we extracted frequencies ranging from 2 Hz. to 40 Hz. with a frequency resolution of 0.1 Hz. The trial-averaged spectrum reveals a general pattern typical of EEG-based experiments, as depicted in Figure~\ref{fig:Implementation_Spectral_Examples} \textbf{A}, necessitating a more detailed analysis. After visually inspecting the spectra of individual trials across the four main human brain frequency bandwidths, several key conclusions can be drawn:
+
+
+\begin{enumerate}
+    % про Delta 
+    % \item Delta activity наблюдается у всех испытуемых в диапозоне от 1Hz до 4hz снесходящий всегда в пике на 2Hz, самый большой по power, но не смотря на это скорее описывает фоновую активность и в некоторой степени загрязнение сигнала, поскольку данная частота проявляется при глубокой релаксации~\cite{Imp_9}. Локализован в prefrontal cortex и височных областях что четко видно на Fig.~\ref{fig:Implementation_Spectral_Examples} \textbf{B}.
+    \item Delta activity is observed in all subjects within the frequency range of 1 Hz. to 4 Hz., consistently peaking at 2 Hz., and exhibits the highest power among the frequency bands. However, it likely reflects background activity and, to some extent, signal contamination or artifacts, as this frequency is typically associated with deep relaxation~\cite{Imp_9}. It is localized in the prefrontal cortex and temporal areas, as clearly illustrated in Fig.~\ref{fig:Implementation_Spectral_Examples} \textbf{B}.
+  
+    % про Tetta (... перепроверь перепиши это)
+    % \item Tetta от 4Hz до 7Hz, слабо выражен хотя и упоминается в литературе (Лобные, центрально-височные	Тета (5–7)	220–300	Сильная активность при частичном воображении, связана с извлечением памяти "EEG dynamics reflects the partial and holistic effects in mental imagery generation") ...
+    \item Theta activity, ranging from 4\,Hz to 7\,Hz, is weakly expressed, although the literature reports its presence in frontal and central-temporal regions, with strong activity during partial imagination and association with memory retrieval~\cite{Imp_10}.
+
+    % про Alpha
+    % \item Alpha почти у всех испытуемых отчетливо регистрируется в диапозоне от 7Hz до 13Hz. Однако проявления последнего очень индивидуальны и сильно варируются от одного испытуемого к другому. Так ритм может фиксироваться как в узком диапозоне, с четкой high energy dencity, и отчетливо выражен (пример S12 T1 Fig.~\ref{fig:Implementation_Spectral_Examples} \textbf{C}) так и очень растянут по ширине диапозона и по power (пример S8 T1 Fig.~\ref{fig:Implementation_Spectral_Examples} \textbf{D}). Более того часто встречается вариация с 2-мя не гормоническими пиками в альфа диапозоне разной степени выраженности (пример S1 T1 Fig.~\ref{fig:Implementation_Spectral_Examples} \textbf{F}), что относительно частое явление, около 44\% subjects в похожих исследованиях \cite{Imp_4}. Локализация в occipital cortex, если быть точнее right occipital cortex. Предположительно, альфа bandwidth can incorporate целевой сигнал что сходится с общей картиной встречающейся в литературе, где описывается богатая повышенная альфа активность в аналогичных облатсях в задачах связанных с представлением визуальных стимулов \cite{Imp_2}, в частности с воображением геометрических объектов и символов текста \cite{Imp_3}. Так же, сакцентировав внимание на S6 T1 (Fig.~\ref{fig:Implementation_Spectral_Examples} \textbf{E}), можно заметить частотную рассинхронизацию альфа ритма в виде трех пиков на частотах 8Hz, 10Hz, и 13Hz, локализованных в правой височной, правой затылочной, и левой затылочной участках коры. Это наталкивает на мысль о возможном выбросе S6, что будет проверенно далее.
+    \item Alpha activity is clearly registered in almost all subjects within the 7 Hz. to 13 Hz. range. However, its manifestation is highly individual and varies significantly between subjects. The rhythm can be confined to a narrow frequency range with high energy density and is distinctly expressed (e.g., \textbf{S12 T1}, Fig.~\ref{fig:Implementation_Spectral_Examples} \textbf{C}), or it can be broad in both frequency range and power (e.g., \textbf{S8 T1}, Fig.~\ref{fig:Implementation_Spectral_Examples} \textbf{D}). Furthermore, a variation with two non-harmonic peaks in the alpha range of varying intensities is frequently observed (e.g., \textbf{S1 T1}, Fig.~\ref{fig:Implementation_Spectral_Examples} \textbf{F}), a phenomenon noted in approximately 44\% of subjects in similar studies \cite{Imp_4}. Alpha rhythm is localized in the occipital cortex, specifically in the right occipital cortex. Presumably, the alpha bandwidth may encompass the target signal, which is consistent with the general pattern described in the literature, where abundant elevated alpha activity is reported in analogous regions during tasks involving the imagination of visual stimuli~\cite{Imp_2}, particularly in imagining geometric objects and text symbols~\cite{Imp_3}. Additionally, upon examining \textbf{S6 T1} (Fig.~\ref{fig:Implementation_Spectral_Examples} \textbf{E}), one can observe frequency desynchronization of the alpha rhythm, manifested as three peaks at 8 Hz., 10 Hz., and 13Hz., localized in the right temporal, right occipital, and left occipital cortical areas, respectively. This suggests that \textbf{S6} may be an outlier, which will be further investigated.
+  
+  
+    % про Beta
+    % \item Beta явно выражен только у некоторых испытуемых (пример S12 T1 (17Hz) Fig.~\ref{fig:Implementation_Spectral_Examples} \textbf{C}). Относительно других bandwidths самый низкоэнергетичный. Иногда очень сильно растянут по своему диапозону 13hz до 30hz (пример S6 T1 Fig.~\ref{fig:Implementation_Spectral_Examples} \textbf{E}). В среднем локализован в prefrontal cortex немного распространяясь на left dorsolateral and left ventromedial области.
+    \item Beta activity is clearly expressed only in certain subjects (e.g., \textbf{S12 T1} at 17Hz., Fig.~\ref{fig:Implementation_Spectral_Examples} \textbf{C}). Compared to other bandwidths, it exhibits the lowest energy. In some cases, it is very broad across its frequency range from 13 Hz. to 30 Hz. (e.g., \textbf{S6 T1}, Fig.~\ref{fig:Implementation_Spectral_Examples} \textbf{E}). On average, it localizes in the prefrontal cortex, with slight extensions into the left dorsolateral and left ventromedial areas.
+\end{enumerate}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figs/Fig3_Results.png}
+\caption{Averaged FFT spectrum across all trials (\textbf{A}) and localization of the four core human brain frequency bands (\textbf{B}): Delta (1-4 Hz.), Theta (4-7 Hz.), Alpha (7-13 Hz.), and Beta (13-30 Hz.). Detailed FFT spectra for \textbf{S12 T1} - (\textbf{C}), \textbf{S8 T1} - (\textbf{D}), \textbf{S6 T1} - (\textbf{E}), and \textbf{S1 T1} - (\textbf{F}).}
+\label{fig:Implementation_Spectral_Examples}
+\end{figure}
+
+
+
+% NTF
+% Чтобы сгрупперовать observations и обосновать их более строго non-negative tensor factorization (NTF) was performed on the FFT spectrums. The rank или иначе кол-во латентных компонент было выбрано как 13 имея explained variance~\ref{eq:Explained_Variance} более 99\% ensuring high data representability. The NTF results in 3 factors (matrices) describing: выраженность латентных компонент у испытуемых, вклад EEG channels в компоненты, и вклад частот в компоненты. Для лучшего понимания назовем эти матрицы $A$, $B$, and $C$ respectively. Оказалось, что большинство компонент не содержат ценной информации относительно целевого сигнала и выражают особенности конкретных trials, а не general dependancies (как пример такой компоненты компонента 1 illustrated in Fig.~\ref{fig:Implementation_NTF_PCA} \textbf{A}), по этому будут выборочно рассмотренны только самые удачные компоненты.
+To systematically group the observations and provide a robust theoretical justification, non-negative tensor factorization (NTF) was applied to the fast Fourier transform (FFT) spectra. The rank, corresponding to the number of latent components, was selected as 13, yielding an explained variance~\ref{eq:Explained_Variance} greater than 99\%, which ensures a high degree of data representativeness. The NTF decomposition produces three factor matrices: one capturing the expression of latent components across subjects, another representing the contribution of EEG channels to these components, and the third indicating the contribution of frequency bands to the components. For clarity, these matrices are denoted as $A$ , $B$ , and $C$ , respectively. Analysis revealed that the majority of components lack substantial target signal information, instead reflecting trial-specific characteristics rather than broader, generalizable patterns (e.g., component 1, as shown in Fig.~\ref{fig:Implementation_NTF_PCA} \textbf{A}). Consequently, only the most informative components will be selectively analyzed in detail.
+
+\begin{equation}
+    \label{eq:Explained_Variance}
+    \text{Explained Variance} = 1 - \frac{\sigma^2_{y - \hat{y}}}{\sigma^2_y}
+\end{equation}
+
+% In the above equations \( \sigma^2_y \) is the variance of the true values, and \( \sigma^2_{y - \hat{y}} \) is the variance of the residuals between predicted and true values.
+In the equation above, \( \sigma^2_y \) denotes the variance of the observed (true) values, while \( \sigma^2_{y - \hat{y}} \) represents the variance of the residuals, calculated as the difference between the predicted and true values.
+
+% 13 компонента alpha
+% Так стоит отметить компоненту 13 (Fig.~\ref{fig:Implementation_NTF_PCA} \textbf{A}) которая отражает только alpha bandwdth в частотном диапозон 6-13hz and peak at 10Hz (matrix $С$) и подтверждает предыдущие insights. Рассмотрев соответствующую компоненту в матрице $B$, четко видна, локализация в right occipital cortex. Так же, стоит отметить аномально высокий вклад этой компоненты в S6, что говорит о доминации alpha rythms the brain activity of this subject, suspended as outlired records. Раннее у S6 ... У нее сдвг ?... Отсутствует у S10 T2.
+Component 13 specifically captures the alpha bandwidth within the frequency range of 6-13 Hz., with a peak at 10 Hz., as indicated by matrix $C$. This component corroborates previous insights regarding alpha activity. Examination of the corresponding component in matrix $B$ reveals a distinct localization in the right occipital cortex. Additionally, this component demonstrates an unusually high contribution in \textbf{S6} (matrix $A$), indicating a predominance of alpha rhythms in this subject’s brain activity, potentially marking it as an outlier in the recorded data. This component is also notably absent in \textbf{S10 T2}.
+
+% 5 компонента Beta-Gamma
+% Компонента 5 (Fig.~\ref{fig:Implementation_NTF_PCA} \textbf{A}) seems to extract all the high frequency activity имея пологий bell shaped waveform between 15hz and 35hz peaked at 27.5Hz also completely excluding alpha bandwidth (matrix $B$). Присутствует в основном в височных (немного в теменных) долях dominantly on the right side, и слабо выражен в left dorsolateral (matrix $C$), дополняя previous observations from visual spectrums inspection. В литературе крайне редко описывается данный феномен, веротно отражает процессы, связанные с кросс-модальной интеграцией визуальных стимулов \cite{Imp_5} или more general распознавании объектов и памяти. В данном же эксперименте наблюдается сложная структура высокочатотного сигнала что предположительно говорит о наличии целевого сигнала в данном диапозоне. Забегая вперед, этот state подтвердится влиянием на качество классификации in Section~\ref{sec:Modeling}. Однако компонента в какой-то мере может отражать и высокочастотный шум. Больше всего компонента выражена у S19 T1, S15 T1, and S6. Отсутствует у S12 T1, S10 T1, S5 T2.
+Component 5 isolates high-frequency activity, exhibiting a broad, bell-shaped waveform spanning 15-35 Hz. with a peak at 27.5 Hz., while entirely excluding the alpha bandwidth, as evidenced by matrix $C$. This component is primarily localized in the temporal lobes, with minor contributions from the parietal lobes, predominantly on the right side, and is weakly expressed in the left dorsolateral region, according to matrix $B$. These findings align with prior observations derived from visual spectral analysis. This phenomenon is infrequently documented in the literature and may reflect processes associated with cross-modal integration of visual stimuli \cite{Imp_5} or broader functions such as object recognition and memory. In current experiment, the intricate structure of the high-frequency signal suggests the presence of a target signal within this frequency range. This supposition will be substantiated by its influence on classification accuracy in Section~\ref{sec:Classification}. Nevertheless, the possibility that this component partially represents high-frequency noise cannot be excluded. The component is most prominently expressed in subjects \textbf{S19 T1}, \textbf{S15 T1}, and \textbf{S6}, and is absent in \textbf{S12 T1}, \textbf{S10 T1}, and \textbf{S5 T2}, illustrated in matrix $A$.
+
+% 11 компонента (Непонятная)
+% Component 11 по видимому отражает общие характеристики сигнала исключая alpha bandwidth, показано на матрице $C$. Локализация указывает на конкретный Oz электрод в затылочной коре $B$. Однако данная локализация похоже унаследовалась от одного конкретного испытуемого, поскольку очень четкая. Это предположение подтвердилось, по скольку при пересчете NTF для уже 14 компонент, оказалось что данная локализация принадлежит полностью \textbf{S12 T2} и больше отражает шум, а не целевой сигнал. Определить точно феноменоменологию данной компоненты крайне тяжело, но одно из предположений, что она tries to generalize common фоновую активность для всех испытуемых and may be useful for baseline.
+Component 11 appears to capture general signal characteristics, excluding the alpha bandwidth, as indicated by matrix $C$. Its localization points specifically to the Oz electrode in the occipital cortex, as shown in matrix $B$. However, this localization appears to be heavily influenced by a single subject, given its pronounced specificity. This hypothesis was confirmed upon recomputing the NTF with 14 components, which revealed that this localization is entirely attributable to \textbf{S12 T2} and predominantly reflects noise rather than the target signal. Precisely characterizing the phenomenology of this component is challenging, but one plausible interpretation is that it seeks to generalize common background activity across all subjects, potentially serving as a baseline for further analysis.
+
+% \begin{figure}[!ht]
+% \centering
+% \includegraphics[width=\linewidth]{figs/Fig2_Results.png}
+% \caption{Выборочные компоненты из NTF спектров триалов (\textbf{A}), где Matrix $A$ denotes выраженность латентных компонент у испытуемых, Matrix $B$ вклад EEG channels в компоненты, и Matrix $C$ вклад частот в компоненты. PCA reduced space labeled by KNN clusterization (\textbf{B}), true gender labels (\textbf{C}), and AC clusterization labels (predicted gender) (\textbf{D}).}
+% \label{fig:Implementation_NTF_PCA}
+% \end{figure}
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figs/Fig2_Results.png}
+\caption{Selected components from the NTF decomposition of trial spectra (\textbf{A}), where Matrix $A$ represents the expression of latent components across subjects, Matrix $B$ the contribution of EEG channels to the components, and Matrix $C$ the contribution of frequencies to the components. PCA-reduced space labeled by KNN clustering (\textbf{B}), true gender labels (\textbf{C}), and Agglomerative Clustering (AC) labels (predicted gender) (\textbf{D}).}
+\label{fig:Implementation_NTF_PCA}
+\end{figure}
+
+% Зачем кластеризации (Зачем разные?)? 
+% From NTF analysis становится ясно, что trials spectrums имеют сложные зависимости и уже на этом этапе могут быть кластеризованы по explicit частотным диапозонам и по implicit complex spectral dependencies as in NTF component 11. Чтобы доказать это предположение и найти possible anomalies были использованы two dimentionality redections techniques - Principal Component Analysis (PCA) и Uniform Manifold Approximation and Projection (UMAP) and six clusterization algorythms - K-Nearest Neighbors (KNN), Density-Based Spatial Clustering of Applications with Noise (DBSCAN), Hierarchical DBSCAN (HDBSCAN), Gaussian Mixture Model (GMM), Spectral Clustering (SC) и Agglomerative Clustering (AC). Так параметры кол-ва кластеров для KNN, GMM, SC, and AC оптимизировались по трем метрикам одновременно: silhouette, calinski, and davies scores (далее в тексте SCD optimized). Alternatively, DBSCAN epsilon value was optimized by Explained Variance. Notibly чтоб не упустить possible dependencies оптимизированные параметры кластеризаций использовались только как рекомендованные. Окресности вокруг них тоже рассматривались, но в результаты попали только лучшие конфигурации.
+The NTF analysis reveals that the trial spectra exhibit complex dependencies, which can be clustered based on explicit frequency bands as well as implicit, intricate spectral patterns, such as those captured by NTF component 11. To substantiate this observation and identify potential anomalies, we employed two dimensionality reduction techniques: Principal Component Analysis (PCA) and Uniform Manifold Approximation and Projection (UMAP), alongside six clustering algorithms: K-Nearest Neighbors (KNN), Density-Based Spatial Clustering of Applications with Noise (DBSCAN), Hierarchical DBSCAN (HDBSCAN), Gaussian Mixture Model (GMM), Spectral Clustering (SC), and Agglomerative Clustering (AC). In the context of this study, employing a diverse set of clustering and dimensionality reduction techniques is essential due to the multifaceted nature of EEG data. Different methods are sensitive to distinct data structures providing a comprehensive exploration of the dataset. For KNN, GMM, SC, and AC, the number of clusters was optimized using a combination of three metrics: Silhouette, Calinski-Harabasz, and Davies-Bouldin scores (referred to as SCD optimized). For DBSCAN, the epsilon parameter was optimized based on explained variance. Notably, to ensure that no potential dependencies were overlooked, the optimized clustering parameters were treated as recommendations, and nearby parameter values were also explored; however, only the best configurations were included in the final results.
+
+% PCA как подбирали параметры
+% The PCA reduced space was firstly inspected. Стоит отметить, что PCA очень чувствителен к масштабу данных, по этому перед dimentionality reduction each spectrum was vectorized by channels and normalized across trials. The channelwize normalizetion was omitted because in this case the channel relevance to each other may be lost. Finally, to choose the best number of PCA components, the explained variance \ref{eq:Explained_Variance} cumulative sum 95\% threshold was used resulting in 20 PCA components.
+Initially, the PCA-reduced space was examined. It is important to note that PCA is highly sensitive to the scale of the data. Therefore, prior to dimensionality reduction, each spectrum was vectorized by channels and normalized across trials. Normalization across channels was deliberately avoided to preserve the relative importance and relationships between channels. To determine the optimal number of PCA components, a cumulative explained variance~\ref{eq:Explained_Variance} threshold of 95\% was applied, resulting in the selection of 20 components.
+
+% PCA результаты
+% As a result, KNN, DBSCAN, and GMM with SCD optimized two clusters parameter достоверно mark S6 as an outlier cluster (Fig.~\ref{fig:Implementation_NTF_PCA} \textbf{B}). Так же, заметим что, если рассмотреть проекцию данного пространства на 3 измерения относительно gender (Fig.~\ref{fig:Implementation_NTF_PCA} \textbf{B}), кажется, что trial spectras могут быть достаточно четко разделимы по нему. Как оказалось, действительно, если указать только 2 кластера для AC, полученные предсказания с высокой точностью Table~\ref{table:Gender_Metrics_PCA_AC} описывают разбиение по gender (Fig.~\ref{fig:Implementation_NTF_PCA} \textbf{C}). HDBSCAN, GMM, and SC тоже демонстрировали разбиение по gender, но уже с меньшим качеством. Так же все clusterization labels были рассмотренны в three dimentional t-SNE space, но не дали результатов.
+The clustering results indicate that KNN, DBSCAN, and GMM, when configured with two SCD-optimized clusters, reliably identify \textbf{S6} as an outlier (Fig.~\ref{fig:Implementation_NTF_PCA} \textbf{B}). Furthermore, when projecting the data into a three-dimensional space and labeling by gender (Fig.~\ref{fig:Implementation_NTF_PCA} \textbf{C}), it appears that the trial spectra can be distinctly separated based on gender. This observation is confirmed by applying Agglomerative Clustering (AC) with two clusters, which yields predictions that accurately correspond to the gender labels, as detailed in Table~\ref{table:Gender_Metrics_PCA_AC} and illustrated in Fig.~\ref{fig:Implementation_NTF_PCA} \textbf{D}. Other methods, including HDBSCAN, GMM, and SC, also exhibited gender-based clustering, albeit with reduced accuracy. Additionally, all clustering labels were visualized in a three-dimensional t-SNE space, but this did not yield any significant insights.
+
+\begin{table}[!ht]
+\centering
+\caption{Gender Prediction via AC from PCA on Trial Spectrum}
+\label{table:Gender_Metrics_PCA_AC}
+\begin{tabular}{lcccc}
+\hline
+\textbf{Gender} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{Support} \\
+\hline
+Female (f) & 71\% & 80\% & 75\% & 15 \\
+Male (m)   & 79\% & 69\% & 73\% & 16 \\
+\hline
+& \multicolumn{3}{c}{Accuracy 74\%} & 31 \\
+\hline
+\end{tabular}
+\end{table}
+
+% UMAP Как подбирали параметры ... возможно добавить формулы для trustworthiness
+% In contrast to PCA, UMAP is more advanced, flexible, and non-linear technique capturing complex dependencies. Consequently, он требует более delicate paramiter fitting to create a representable low dimensional space. Для этого было решено maximizie trustworthiness score, showing насколько локальные структуры сохраняются в пониженной размерности. Однако соответствие исходному пространству не гарантирует качественной кластеризации. Так если использовать параметры с максимальным trustworthiness, пространство получается очень разряженное. Чтобы решить эту проблему, кол-во соседей UMAP было зафиксировано как 3, а другие параметры оптимизировались по trustworthiness, resulting in кол-во компонент 20, минимальная дистанция 0.4, и косинусная метрика. С данными параметрами пространство получается не разряженное и имеет trustworthiness 93\%.
+In contrast to PCA, UMAP is a more advanced, flexible, and nonlinear dimensionality reduction technique capable of capturing complex dependencies in the data. However, it requires careful parameter tuning to construct a representative low-dimensional space. To achieve this, we optimized the UMAP parameters to maximize the trustworthiness~\ref{eq:trustworthiness} score, which quantifies the extent to which local structures are preserved in the reduced dimensionality. While high trustworthiness ensures fidelity to the original data structure, it does not necessarily guarantee effective clustering. Specifically, parameters yielding maximum trustworthiness often produce overly sparse low-dimensional representations. To address this, the number of UMAP neighbors was fixed at 3, while other parameters were optimized based on trustworthiness, resulting in 20 components, a minimum distance of 0.4, and the cosine metric. These parameters yield a compact, non-sparse embedding with a trustworthiness score of 93\%.
+
+\begin{equation}
+\label{eq:trustworthiness}
+\text{Trustworthiness} = 1 - \frac{2}{n k (2n - 3k - 1)} \sum_{i=1}^n \sum_{j \in \mathcal{N}_i^k} (r(i,j) - k),
+\end{equation}
+In upper equation, $n$ is the number of data points, $k$ is the number of nearest neighbors, \( \mathcal{N}_i^k \) is the set of the $k$ nearest neighbors of point $i$ in the high-dimensional space, and \( r(i,j) \) is the rank of point $j$ in the low-dimensional space relative to point $i$.
+
+
+% UMAP результаты (Кластеры)
+% Clusterization over such space leads to two четких and clearly separable кластера (для удобства назовем их $C_1$ и $С_2$), которые стабильно определяют KNN, GMM, AC with number of clusters set to 2 (SCD optimized) and DBSCAN, HDBSCAN with epsilon 2 and min samples 6 (Explained variance optimized). Однако, при рассмотрении slight deviation of these parameters, оказалось, что при number of clusters set to 4 - KNN, GMM, AC, и частично DBSCAN паритетно разбивают каждый $C_1$ и $С_2$ на two sub-clusters ($C_{1,1}$, $C_{1,2}$, $C_{2,1}$, $C_{2,2}$ соответственно Fig.~\ref{fig:Implementation_UMAP} \textbf{...}). При увеличении number of clusters greater then 4 появляются мелкие кластеры всего по 2 триала, что считается overfitting. Так же, стоит отметить, что разбиение по gender не наблюдается в этом пространстве, в отличии от PCA, что отчетливо видно в Fig.~\ref{fig:Implementation_UMAP} \textbf{...}.
+Clustering in this UMAP-reduced space consistently yields two distinct and well-separated clusters (denoted as $C_1$ and $C_2$) when using K-Nearest Neighbors (KNN), Gaussian Mixture Model (GMM), and Agglomerative Clustering (AC) with the number of clusters set to 2 (SCD-optimized) as well as DBSCAN and HDBSCAN with an epsilon of 2 and a minimum sample size of 6 (optimized by explained variance). However, slight deviations from these parameters reveal that, when the number of clusters is increased to 4, KNN, GMM, AC, and partially DBSCAN further subdivide $C_1$ and $C_2$ into two sub-clusters each ($C_{1,1}$, $C_{1,2}$, $C_{2,1}$, and $C_{2,2}$, as shown in Fig.~\ref{fig:Implementation_UMAP} \textbf{A}). Increasing the number of clusters beyond 4 results in small clusters containing as few as two trials, indicating overfitting. Notably, unlike the PCA-based analysis, no clear gender-based separation is observed in the UMAP space, as illustrated in Fig.~\ref{fig:Implementation_UMAP} \textbf{B}.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figs/Fig4_Results.png}
+\caption{UMAP-reduced space representing trial FFT spectra, annotated with cluster labels for $C_{1,1}$, $C_{1,2}$, $C_{2,1}$, and $C_{2,2}$ (\textbf{A}). The same space labeled according to true gender (\textbf{B}). Normalized spectral differences between clusters, expressed in decibels (dB) using a log10 scale (\textbf{C}).}
+\label{fig:Implementation_UMAP}
+\end{figure}
+
+% UMAP результаты (Спектры кластеров) (...ПЕРЕДЕЛАЙ ЭТУ ХУЙНЮ...)
+% Для того, чтобы выявить критерии разделения кластеров, рассмотрим относительную оценку - разности спектров каждого кластера illustrated on Fig.~\ref{fig:Implementation_UMAP} \textbf{C}. Итак, проанализировав разность спектров крупных кластеров $C_1$ and $C_2$, четко видно, что UMAP mainly tries to separate data by alpha activity подтверждая его complex structure. Так в $C_2$ trials are separated by alpha bandwith strictly peaked at 9 Hz. and 2 peaks at 7.5 Hz. and 10 Hz. for $C_1$ correspondingly. Еще разделяет по высокочастотной активности где пологий пик от 20Hz. до 37Hz. принадлежит $C_1$, a два узких пика в low beta диапозоне 20 Hz. и low gamma 30 Hz. in $C_2$. Это означает что в $С_2$ находится более узко локализованнае, а значит и более отличимые, высокие чатоты, которые возможно несут в себе целевой сигнал. Cпускаясь на уровень ниже, $C_1$ разбивается на two more clusters схожим образом by alpha bandidth, где в $C_{1,2}$ попали trials with alpha peaked at 10 Hz. and the rest попали в $C_{1,1}$. Однако для $C_2$ разбиение на two sub-clusters сработало иначе разделяя trials by мощности high frequency. Так в $C_{2,1}$ оказалось гораздо больше высокочатотной активности в сравнении с $C_{2,2}$. В связи с этим, клстеру $...$ будет уделено детальное внимание в Section~\ref{sec:Classification}.
+To determine the criteria governing cluster separation within the UMAP-reduced space, it is evaluated the relative spectral differences between clusters, as depicted in Fig.~\ref{fig:Implementation_UMAP} \textbf{C}. A detailed analysis of differences between the primary clusters $C_1$ and $C_2$ reveals that UMAP predominantly segregates the data based on alpha activity, thereby highlighting its complex structure. Specifically, trials in cluster $C_2$ exhibit a sharply defined alpha bandwidth peak at 9 Hz., whereas trials in cluster $C_1$ are characterized by two distinct alpha peaks at 7.5 Hz. and 10 Hz. Furthermore, high-frequency activity provides additional differentiation between the clusters. Cluster $C_1$ displays a broad peak extending from 20 Hz. to 37 Hz., indicative of diffuse high-frequency power, while cluster $C_2$ features two narrow peaks in the low beta (20 Hz.) and low gamma (30 Hz.) ranges. This suggests that $C_2$ encompasses trials with more narrowly localized high-frequency components, which may potentially encode the target signal.
+
+Delving into a finer level, $C_1$ two sub-clusters, $C_{1,1}$ and $C_{1,2}$, are separates based on characteristics of the alpha bandwidth too. Trials in $C_{1,2}$ are distinguished by a prominent alpha peak at 10 Hz., while the remaining trials are allocated to $C_{1,1}$. In contrast, the subdivision of $C_2$ is determined by variations in high-frequency power. Notably, $C_{2,1}$ demonstrates substantially greater high-frequency activity compared to $C_{2,2}$. Given its pronounced high-frequency profile, cluster $C_{2}$ warrants closer examination, which will be taken into account in Section~\ref{sec:Classification}.
+
+
+
+
+
+% \subsection{Execution Characteristics}
+% \label{subsec:Execution_Characteristics}
+
+% % Анализ по всему эксперименту
+% Теперь будут рассмотренны только целевые экспериментальные execution sub-blocks (training corpa), где испытуемый представляет изображение. In contrast to Section~\ref{subsec:General_Characteristics} the current one  utilizes Morlet wavelet transform to estimate time and frequeny components together. Применение морлетов тут будет лучше всего, поскольку sub-blocks относительно короткие и предположительно могут содержать паттерны, локализованные в узком временном диапозоне. Таким для каждого execution sub-block были посчитанны морлет спектры с частоным разрешением ...Hz и временным разрешением ...ms, что оптимально по ... .
+
+% ... усредненный спектр ...
+
+% ... UMAP ...
+
+% \section{Feature Engineering}
+% \label{sec:Feature_Engineering}
+
+% \section{Modeling}
+% \label{sec:Modeling}
+
+\section{Classification}
+\label{sec:Classification}
+% Виды классификации (почему выбрали межсубъектную)
+% Данная секция сосредоточена первой из двух задач - классификации. Задача может быть разделена на три подаздачи: классификация межсубъектная, внутрисубъектная, и субъектнонезависимая. Межсубъектная классификация подразумевает формирование датасета на основе данных всех респондентов, с последующим разделением на train, test и, в случае использования нейронных сетей, validation. Внутрисубъектная подразумевает использование отдельных моделей для каждого респондента. Субъектнонезависимая предполагает деление использование данных всех респондентов кроме одного в обучение, в то время как оставшийся попадает в тестовую выборку. Для валидации можно использовать другие данные того же респондента, однако это противоречит идее полного разделения данных, так что правильнее отделить от тестовой выборки ещё одного респондента и использовать для валидации уже его данные. Подзадачи также могут смешиваться: к примеру, довольно распространённой является практика построения энкодеров EEG субъектнонезависимо, с последующим использованием получаемых признаков в для межсубъектных задач. В данной работе большее внимание уделялось межсубъектной подзадаче, поскольку она наименее требовательна к размеру датасета и gives primary understanding of data.
+This section addresses the first of two primary tasks: classification. The classification task can be subdivided into three categories: inter-subject, intra-subject, and subject-independent classification. Inter-subject classification involves constructing a dataset from the data of all participants, which is then split into training, testing, and, when applicable (e.g., for neural networks), validation sets. Intra-subject classification entails training separate models for each individual participant. Subject-independent classification, on the other hand, involves training on data from all participants except one, with the excluded participant's data used for testing. For validation, one could use additional data from the same participant. However, this approach conflicts with the principle of complete data separation. A more rigorous method is to exclude an additional participant from the test set and use their data for validation. These sub-tasks can also be combined. For instance, it is common to build EEG encoders in a subject-independent manner and then use the derived features for inter-subject tasks. In the current work, greater emphasis is placed on inter-subject classification due to its lower demands on dataset size and its ability to provide a foundational understanding of the data.
+
+% Методы получения эмбеддинга
+% В связи с current work constraints была протестирована лишь малая часть описанных в Section~\ref{sec:Lit_Review_Models} методов, однако даже их достаточно для получения первых baseline результатов. В ходе работы было протестировано два способа построения эмбеддингов, а именно neural-based с использованием CNN как энкодера, с выводом на Multi Layer Perceptron, а также non-neural-based построение ковариаций с переводом в Riemann tangent space. Последний использовалась его вариация из библиотеки pyRiemann - XDawnCovariances, подбирающий пространственные фильтры для подавления оставшегося шума и выделения полезной компоненты сигнала \cite{Imp_11}. Так же, стоит отметить, что в качестве estimator использовался lwf, Ledoit-Wolf shrunked covariance matrix~\cite{Imp_12}. Ключевым его преимуществом для нас являлось то, что в его реализации для пакета Scikit-learn, используемого pyRiemann присутствует регуляризация, что препятствовало появлению non-positive definite матрицы ковариации после применения пространственных фильтров.
+Due to the constraints of the current work, only a subset of the methods described in Section~\ref{sec:Lit_Review_Models} was tested. Nevertheless, these methods suffice to establish initial baseline results. Two approaches for constructing embeddings were evaluated: a neural-based method utilizing a Convolutional Neural Network (CNN) as an encoder followed by a Multi-Layer Perceptron (MLP), and a non-neural-based method involving the construction of covariance matrices projected into the Riemann tangent space. For the latter, we employed a variation from the pyRiemann library, specifically XDawnCovariances, which selects spatial filters to suppress residual noise and enhance the signal's informative components \cite{Imp_11}. Additionally, the Ledoit-Wolf shrunk covariance matrix (LWF) \cite{Imp_12} was used as the estimator. A key advantage of this approach, particularly in the Scikit-learn implementation used by pyRiemann, is the inclusion of regularization, which prevents the occurrence of non-positive definite covariance matrices after applying spatial filters.
+
+% Методы классификации
+% В качестве classification модели выбрали C-Support Vector Classification (SVC) и логистическая регрессия (LR) ... расскажи почему именно они хорошо подойдут для нашей задачи ... . Так параметры последних were optimized с помощью библиотеки optuna, однако как и в Section~\ref{sec:Spectral_Analysis} automatically не всегда приводил к требуемому результату, и частично требовались manual tuning. Кроме того, для SVC также тестировалось применение scaler, использовались Standart, Robust и Min-max.
+For the classification models, C-Support Vector Classification (SVC) and Logistic Regression (LR) are selected. SVC is well-suited for this task due to its ability to handle nonlinear decision boundaries through kernel functions, while Logistic Regression offers interpretability and efficiency, making it a strong baseline for comparison. The parameters of these models were optimized using the Optuna library. However, as observed in Section~\ref{sec:Spectral_Analysis}, automated optimization did not always yield optimal results, necessitating partial manual tuning. Additionally, for SVC, it is tested the application of different scalers, including Standard, Robust, and Min-Max scalers, to assess their impact on model performance.
+
+
+\subsection{Pattern Type Classification}
+\label{subsec:Pattern_Type_Classification}
+% Описание эксперимента
+% Для prove of concept, была реализована бинарная классификация random and geometric task complete set (то есть определение того, является ли представленный by subject паттерн геометрическим или случайным). Так, использовались только raw предобработанные по Section~\ref{sec:Preprocessing} семплы EEG без spectral features, разделяя на train и test выборки cо стратиффикацией. Стоит отметить, что random task type samples are imbalanced и составляют только приблизительно 33\% всей выборки. В связи с этим на тренировочной выборке использовался ...тут распиши полное название... (SMOTE) oversampling, enlarging and balancing the training set. The model used is an XDawnCovariance с последующим классификатором as LR. Параметры для моделей были выбраны maximizing качество классификации, так для XDawnCovariance колличество фильтров was set to 80 ... чтоб не упираться в лимит слишком простой модели ... ensuring извлечь сложные зависимости. Для LR ... тут распиши именно текстом C=1, class weight='balanced' ... .
+As a proof of concept, a binary classification task was implemented to differentiate between random and geometric patterns based on the complete set of subjects. Specifically, the aim was to ascertain whether the pattern imagined by the subject was geometric or random. The classification uses raw EEG samples, preprocessed as outlined in Section~\ref{sec:Preprocessing}, without the incorporation of spectral features. The dataset was partitioned into training and testing subsets using stratified sampling to preserve the class distribution. It is noteworthy that samples corresponding to the random task type were underrepresented, comprising approximately 33\% of the entire dataset. To mitigate this class imbalance, the Synthetic Minority Over-sampling Technique (SMOTE)~\cite{Imp_13} was employed on the training set, effectively enlarging and balancing the random image class. The classification pipeline consisted of the XDawnCovariance method, followed by a LR classifier. Parameters for both components were optimized to maximize classification performance. For XDawnCovariance, the number of filters was set to 80 to capture complex dependencies within the data, thereby avoiding the limitations of an overly simplistic model. For the LR classifier, the regularization parameter $C$ was assigned to 1, and the class weights were configured as balanced to compensate for the initial data imbalance.
+
+% Результат 
+% Лучшего результата удалось добиться при train test split 10\%, где F1 score составил 0.78 для детекции random task type samples, что более чем в two times больше random guessing 33\%. Однако более реалистичные показатели can be observed with the train test split 30\%, где F1 score составил 0.76 что по прежнему относительно высокий показатель. Полные performance метрики в зависимости от different train test split are illustrated on Fig.~\ref{fig:Implementation_Task_Type_Classif_and_Geom_Classif} \textbf{A}.
+The optimal performance was achieved with a train-test split ratio of 10\%, yielding an F1 score of 0.78 for the detection of random task type samples. This outcome exceeds the random guessing baseline of 33\% by more than twice. However, a realistic split of train size 30\% still produced a robust F1 score of 0.76, reflecting consistently high classification quality. Comprehensive performance metrics across various train-test split ratios are illustrated in Fig.~\ref{fig:Implementation_Task_Type_Classif_and_Geom_Classif} \textbf{A}.
+
+
+\subsection{Geometric Pattern Classification}
+\label{subsec:Geometric_Pattern_Classification}
+% subintro + EEGNet results
+% Следующим шагом стала мультиклассовая классификация между 13 имеющимися классами геометрических паттернов. Предобученные neural-based encoders типа EEGNet~\cite{LR_34} показали относительно низкую точность как с fine tuning подходом, так и с complete training from scratch, thrasholding accuracy at 11\%, когда random guess is 7.6\% at average. 
+The subsequent step involved multi-class classification across the 13 distinct geometric pattern classes. Pre-trained neural-based encoders, such as EEGNetV4~\cite{LR_34}, exhibited suboptimal performance, achieving an accuracy threshold of approximately 11\% with both fine-tuning or complete retraining from scratch. This result marginally exceeds the random guessing baseline of 7.7\%.
+
+
+% Описание эксперимента
+% Alternatively попробовали сovariance approarch. Таким образом, тестировались комбинации двух различных способа ковариации и двух classification моделей. Для непосредственно EEG samples использовался либо XDawnCovariance как в Section~\ref{subsec:Pattern_Type_Classification} but with different parameters, либо classical covarianca. Для classification model использовали либо LR с impericaly optimized parameters (C=3, classweight='balanced', max iter = 300), либо SVC с полученными прогоном optuna на 6 эпох параметрами (rbf as kernel, regularization strength 10, and scalable kernel coefficient).
+As an alternative, a covariance-based approach was explored. This involved testing combinations of two distinct covariance estimation methods and two classification models. For the EEG samples, either XDawnCovariance (as utilized in Section~\ref{subsec:Pattern_Type_Classification} but with adjusted parameters) or standard covariance matrix estimation was applied. The classification models employed were LR with empirically optimized parameters (C regularization was set to 3, balanced class weight, maximum iterations to 300) and SVC with parameters derived from a 6-epoch optimization using Optuna (RBF kernel, regularization strength 10, and scalable kernel coefficient).
+
+% Introduction to multi-class classification and EEGNet results
+
+% Результаты (по метрикам)
+% Обучив модели на five различных случайных разбиениях на тестовую и тренировочную выборки и усреднив результаты по этим разбиениям и всем классам, показаны в Table~\ref{table:Covar_LR_SVC_Res}. Видно что влияние модели на результат существенно сильнее чем метода ковариации, логистическая регрессия значительно обходит SVC во всех случаях. Это, впрочем, может объясняться большей чувствительности SVC к подбору параметров или вовсе недостаточным временем подбора гиперпараметров via optuna, поэтому для будущих исследований подготовлены классы, позволяющие удобно имплементировать систему с использованием других моделей и запустить подбор гиперпараметров. 
+The models were trained and evaluated across five random splits of the dataset into training and test subsets, with performance metrics averaged over these splits and across all classes, as reported in Table~\ref{table:Covar_LR_SVC_Res}. The results indicate that the choice of classification model exerts a more pronounced influence on performance than the covariance embedding method. Specifically, LR consistently outperforms SVC across all configurations. This performance gap may stem from SVC's heightened sensitivity to hyperparameter tuning or insufficient optimization time within the Optuna framework. To address this in future work, a set of modular classes has been developed to facilitate the integration of alternative models and enhance hyperparameter optimization workflows.
+
+% Кроме того, в зависимости от деления на кластеры посредством UMAP на этапе спекатрального анализа Fig.~\ref{fig:Implementation_UMAP} результаты также существенно изменялись Table~\ref{table:Clusters_Res}: 
+% Как и предполагалось, ${C_2}$ с более выраженным высокочастотным сигналом показал наилучшие результаты. Возможной причиной более плохой производительности модели для ${C_1}$ могла бы быть меньшая численность выборки (182 сэмпла из 434 в целом по геометрическим паттернам), однако ухудшение результатов по сравнению с ${C_2}$ для объединения кластера позволяет предположить что целевой сигнал находится именно в высокочастотном диапозоне.
+Additionally, classification accuracy varied notably depending on cluster assignments derived from UMAP insights during the spectral analysis (Fig.~\ref{fig:Implementation_UMAP} \textbf{A}), as detailed in Table~\ref{table:Clusters_Res}. As expected, cluster $C_2$, distinguished by prominent high-frequency signals, delivered the highest accuracy. While the smaller sample size of cluster $C_1$ (182 out of 434 total geometric pattern samples) might partially account for its lower performance, the aggregated results from both clusters suggest that the target signal predominantly resides in the high-frequency domain.
+
+\begin{table}[!ht]
+\centering
+\caption{Average Accuracy of Different Covariance and Classifier Models}
+\label{table:Covar_LR_SVC_Res}
+\begin{tabular}{lcccc}
+\hline
+\textbf{ } & \textbf{LR} & \textbf{SVC}\\
+\hline
+XDawn Covariance & 26.8\% & 18.4\%\\
+Covariance   & 27.5\% & 20.1\%\\
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{Average Accuracy of Different Clusters}
+\label{table:Clusters_Res}
+\begin{tabular}{lcccc}
+\hline
+\textbf{ } & \textbf{Cluster 1} & \textbf{Cluster 2} & \textbf{Both}\\
+\hline
+Accuracy & 20.8\% & 26.8\% & 23.2\%\\
+\end{tabular}
+\end{table}
+
+% Результат (по семмантике)
+% Если обратиться к матрицам спутанности классов (Fig.~\ref{fig:fig:Implementation_Task_Type_Classif_and_Geom_Classif} \textbf{B}) можно увидеть что некоторые классы (особенно 6) обнаруживаются лучше чем остальные всеми моделями. Кроме того, обнаруживаются ярко выраженные "типичные" ошибки, в частности, спутанность 2 и 5 классов в первой модели. Характерно что эти зависимости не являются постоянными и могут отличаться от модели к модели и даже от случайного состояния деления на выборки (Fig.~\ref{fig:fig:Implementation_Task_Type_Classif_and_Geom_Classif} \textbf{C}). Являются ли они случайными и почему возникают является темой для отдельного исследования.
+An examination of the confusion matrices (Fig.~\ref{fig:Implementation_Task_Type_Classif_and_Geom_Classif} \textbf{B}) reveals that certain classes, notably class 6, are detected with greater accuracy across all models. Moreover, consistent misclassification patterns emerge, such as the frequent confusion between classes 2 and 5 in the first model. Interestingly, these error patterns are not static; they vary across models and even across different random data splits (Fig.~\ref{fig:Implementation_Task_Type_Classif_and_Geom_Classif} \textbf{C}). Whether these inconsistencies are coincidental or reflective of underlying signal properties warrants further exploration.
+
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figs/Fig5_Results.png}
+\caption{Precision, Recall, and F1 scores as a function of test size for binary pattern type classification (\textbf{A}). Confusion matrices for multi-class classification of 13 geometric patterns using combinations of Simple Covariance, XDawnCovariance embedders, and LR, SVC classifiers (\textbf{B}). Example of a confusion matrix with a poorly selected random state (\textbf{C}).}
+\label{fig:Implementation_Task_Type_Classif_and_Geom_Classif}
+\end{figure}
+
+%  Почему выбрали XDawn
+% В итоге было принято решение использовать логистическую регрессию в качестве классификатора исходя из точности классификации, а также XDawnCovariance в качестве ковариации. На последнем решении остановимся чуть подробнее: дело в том, что различие в точности между вариантами ковариации было не столь значительным чтобы однозначно отдать предпочтение обычной ковариации, в то время как матрица ошибок для XDawn ковариации чаще показывало явную путаницу между конкретными классами, что также интересно было бы исследовать.
+Ultimately, LR was adopted as the preferred classifier due to its superior accuracy, with XDawnCovariance selected for covariance estimation. Non obviously, but while the accuracy difference between the two covariance methods was not decisive enough to unequivocally favor standard covariance, the confusion matrices for XDawnCovariance frequently exhibited distinct misclassification patterns between specific classes.
+
+% Улучшение модели (проблема с рандомом)
+% Поскольку подход XDawn+LR дал promising results, было решено улучшать модель. Так, чтоб дополнительно упростить работу классификатору aditional morlet wavelet based covariance features as a power and phase matrixes where added. Morlet wavelets where firstly calculated with 0.2Hz. frequency and 50ms. temporal resolutions and then passes via classical covariance. Как и в предыдущем эксперименте, будут рассмотрены и сравнены модели как обученные на всем сете данных, и только на кластере $C_2$. To exclude false positive result after adding wavelet features, было проведено five experiments: EEG, EEG+Power+Phase, EEG+Power, EEG+Phase, Power+Phase. Было также замечено наличие существенной дисперсии и в финальных результатах тестирования в зависимости от разделения на тестовую и тренировочную выборку. Потому, как еще одно улучшение, для более точной оценки влияния train test split and random state на поведение модели, было построенно соответствующее пространство в зависимости от average F1 score, as a more roboust metric Fig.~\ref{fig:Implementation_Advanced_Geom_Classif} \textbf{C}, \textbf{D}.
+Given the encouraging outcomes of the XDawn+LR approach, further efforts were undertaken to enhance the model. To facilitate classifier bottleneck, additional features were introduced, specifically covariance matrices derived from Morlet wavelets, encompassing both power and phase information. These features were computed using Morlet wavelets with a frequency resolution of 0.2 Hz. and a temporal resolution of 50 ms., followed by processing through classical covariance estimation. Consistent with the previous experiment, models were trained and evaluated using two distinct datasets: the complete training set and a subset comprising only trials from cluster $C_2$ as have done before. To safeguard against potential false positives resulting from the inclusion of wavelet-based features, five experimental configurations were systematically assessed: EEG only, EEG+Power+Phase, EEG+Power, EEG+Phase, and Power+Phase. A notable observation was the considerable variability in the final test results, which appeared to depend on the specific train-test split and random state. To address this and provide a more precise evaluation of the influence of these factors on model behavior, a dependency space was constructed, utilizing the average F1 score as a robust performance metric (Fig.~\ref{fig:Implementation_Advanced_Geom_Classif} \textbf{C}, \textbf{D}).
+
+% Результат (Улучшеная модель) Похоже нашли стабильный кластер
+% Для точной оценки моделей будет рассмотрен усредненный по random state F1 score для каждого solution. Видно, что additional morlet wavelet features дают значительный прирост для полного training set Fig.~\ref{fig:Implementation_Advanced_Geom_Classif} \textbf{A}, а при speciffically selected $C_2$ trials почти эквивалентны EEG only baseline Fig.~\ref{fig:Implementation_Advanced_Geom_Classif} \textbf{B}. ... predomimnantly using power information. Это еще раз подтверждает, что в данный кластер вероятно фомаирует относительно стабильную выборку c ярко выраженным целевым сигналом.
+To ensure a rigorous assessment of the models, the F1 score, averaged across multiple random states, was adopted as the primary evaluation metric for each configuration. The incorporation of additional Morlet wavelet-based features yielded a substantial performance improvement when training on the complete dataset (Fig.~\ref{fig:Implementation_Advanced_Geom_Classif} \textbf{A}). Specifically with power-related information predominantly driving the results. However, when the training was restricted to $C_2$ only, the performance was nearly equivalent to that of the EEG-only baseline (Fig.~\ref{fig:Implementation_Advanced_Geom_Classif} \textbf{B}). This finding lends further support to the hypothesis that cluster $C_2$ represents a relatively stable subset, distinguished by a pronounced presence of the target signal.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figs/Fig6_Results.png}
+\caption{Averaged F1 scores across random states, expressed as a function of test set size, for various input data configurations (EEG and Morlet wavelet features) using the XDawn+LR solution, trained on the complete dataset (\textbf{A}) and exclusively on trials from cluster $C_2$ (\textbf{B}). Dependency spaces depicting the relationship between average F1 score, test size, and random state for different dataset types (complete or $C_2$-based) using two selected feature configurations for XDawn+LR: EEG+Power (\textbf{C}) and EEG+Phase (\textbf{D}).}
+\label{fig:Implementation_Advanced_Geom_Classif}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% Результат (Улучшеная модель) Детально
+% Так для complete training set best solutions Оказались те, которые используют EEG and Power together (EEG+Power and EEG+Power+Phase), reaching 0.265 F1 at peak (test size 25\%), что на 0.043 better then EEG baseline. Так же, стоит отметить, что EEG+Phase at average тоже дает прирост, но не такой как при наличии Power. Switching to training on the $C_2$ set only рассмотрим целевые для нас test size 15\% and 20\%. Можно заметить, что EEG+power+Phase and EEG+Power solutions так же domenates here, in F1 score. Однако на test size greater then 40\% лучше всего себя показывает EEG+Phase solution. Так можно заключить, что при бОльшем наборе тренировочных данных, добавление covariance features of phase and power of морлет wavelet, в среднем улучшает классификацию на 0.01, но для малых объемов обучающей выборки для такого же прироста лучше использовать только phase as an addition. Однако стоит отметить, что кокретно для сетов, с предположительно целевым сигналом, прирост может быть несопоставимо мал, учитывая сложность Morlet computation. Так при усредненнии F1 score over test size, наблюдается минимальный прирост в качестве Table~\ref{table:Avg_F1_Results_Multiclass} для данного сета. Хуже всех справился Power+Phase подход и показал несравнимо низкий с другими F1 score. 
+Considering the complete training set, the most effective solution were those integrating EEG and Power features. Thus, EEG+Power and EEG+Power+Phase achieve a peak F1 score of 0.265 at a test size of 25\%, an improvement of 0.043 over the EEG-only baseline. It is also noteworthy that the EEG+Phase configuration provided a moderate performance increase on average (Table~\ref{table:Avg_F1_Results_Multiclass}), although it was less pronounced than that observed with power-inclusive configurations. Shifting focus to the $C_2$-only training set, particularly at target test sizes of 15\% and 20\%, the EEG+Power+Phase and EEG+Power configurations outperformed others in terms of F1 score too. However, for test sizes exceeding 40\%, the EEG+Phase configuration emerged as the superior performer. These results suggest that, with larger training datasets, the inclusion of covariance features derived from both the phase and power of Morlet wavelets enhances F1 performance by approximately 0.005 on average. In contrast, for smaller training sets, augmenting the model with phase features alone yields a comparable improvement. It should be emphasized, however, that for datasets presumed to contain the hight target signal ratio (such as cluster $C_2$) the performance gain may be disproportionately small relative to the computational overhead introduced by Morlet wavelet computations. Indeed, when averaging the F1 score across test sizes (Table~\ref{table:Avg_F1_Results_Multiclass}), only marginal improvements were observed for this subset. Finally, Power+Phase configuration performed the least effectively, exhibiting significantly lower scores compared to the other approaches.
+
+\begin{table}[!ht]
+\centering
+\caption{Average F1 Score and Standard Deviation for Different Feature Sets}
+\label{table:Avg_F1_Results_Multiclass}
+\begin{tabular}{|l|cc|cc|}
+\hline
+\textbf{Feature Set} & \multicolumn{2}{c|}{$C_2$ Only} & \multicolumn{2}{c|}{All Training Set} \\
+\cline{2-5}
+ & \textbf{Mean F1} & \textbf{Std} & \textbf{Mean F1} & \textbf{Std} \\
+\hline
+EEG                  & 23.6\% & 5.1\% & 21.2\% & 3.3\% \\
+EEG + Power + Phase  & 23.6\% & 5.0\% & \underline{24.9\%} & 4.4\% \\
+EEG + Power          & 23.5\% & 5.1\% & \underline{24.9\%} & 4.5\% \\
+EEG + Phase          & \underline{23.7\%} & 5.0\% & 21.4\% & 3.3\% \\
+Power + Phase        & 17.6\% & 3.9\% & 19.2\% & 4.0\% \\
+\hline
+\end{tabular}
+\end{table}
+
+% Результат (Анализ пространства)
+% Рассмотрев пространства, обнаружили, что плоскости для EEG+Power+Phase and EEG+Power имеют более стабильные и менее чувствительные к типу выборки (только $C_2$ или полный сет) плоскости (пример для EEG+power Fig.~\ref{fig:Implementation_Advanced_Geom_Classif} \textbf{C}), что возможно объясняет такой прирост в F1 последних на full train set. In contrast, для EEG, EEG+Phase, Phase+Power более чувствительны к типу выборки и их плоскости значительно отличаются between типами выборки (пример EEG+Phase Fig.~\ref{fig:Implementation_Advanced_Geom_Classif} \textbf{D}). Если в целом, можно отметить достаточно большое unstability of solution, based on the random state of sampling, как в обоих слкчаях выборки. Данная находка предположительно говорит о наличие выбросов в выборке, так как именно из-за их наличия в тестовой выборке показатели becomes unstable. Эти результаты могут помочь в дальнейшем more advanced anomaly detection, однако небудут рассмотренны детально в данной работе из-за ограничений данной работы.
+Analysis of the dependency spaces revealed that the feature spaces corresponding to EEG+Power+Phase and EEG+Power configurations exhibit greater stability and reduced sensitivity to the dataset type (i.e., complete set versus $C_2$-only), as illustrated by the EEG+Power example Fig.~\ref{fig:Implementation_Advanced_Geom_Classif} \textbf{C}. This stability may underlie the observed F1 score improvements when training on the full dataset. In contrast, EEG, EEG+Phase, and Power+Phase configurations demonstrated greater sensitivity to the dataset type, with their dependency spaces differing substantially between the complete and $C_2$-only datasets (e.g., EEG+Phase in Fig.~\ref{fig:Implementation_Advanced_Geom_Classif} \textbf{D}). Overall, a considerable degree of solution instability was observed, contingent upon the random state used for sampling, across both dataset types. This observation likely indicates the presence of outliers within the dataset, as their inclusion in the test set can destabilize performance metrics. These insights could inform the development of more advanced anomaly detection techniques in future research; however, such explorations fall beyond the scope of this study and will not be addressed in detail here.
+
+
+
+
+\section{Reconstruction}
+\label{sec:Reconstruction}
+
+Before adopting the simpler pixel-wise decoder described in Section~\ref{sec:Classification}, we experimented with three end-to-end image-level reconstruction architectures.  Each model attempts to predict the full $6\times6$ stimulus from a single, pre-processed EEG epoch:
+
+\begin{itemize}
+    \item \textbf{Multi-label linear SVM}\,–\,a fast, strongly regularised baseline; each of the 36 pixels is treated as an independent binary label.
+    \item \textbf{GDN-GAN} \cite{Imp_14}\,–\,a conditional GAN with a graph convolutional encoder and a deconvolutional image generator.
+    \item \textbf{GWIT} \cite{Imp_15}\,–\,a lightweight diffusion model trained with “Guess-What-I-Think’’ (GWIT) conditioning.
+\end{itemize}
+
+Although none of these approaches reached production quality, they shed light on data imbalance, sampling noise and architectural fit to the task.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figs/Fig7_Results.png}
+\caption{Mean image over the entire dataset (\textbf{A}). (\textbf{B}) five representative test samples (top) and reconstructions produced by the GWIT model (bottom). Same test samples with reconstructions from the GDN-GAN (\textbf{C}).
+}
+\label{fig:Implementation_Reconstruction}
+\end{figure}
+
+The mean stimulus (Fig.~\ref{fig:Implementation_Reconstruction}.A) is darker on the outer ring and slightly brighter in the center, revealing a positional bias: central pixels are “on’’ more often than edge pixels. Any model that is not explicitly regularized against this bias tends to predict mid-gray or bright values near the center, even for genuinely dark targets.
+
+GWIT captures global luminance and the coarse horizontal/vertical gradient fairly well, but fails to recreate high-frequency structure (Fig.~\ref{fig:Implementation_Reconstruction}.B). Most edges are smoothed out and extreme pixel values (pure black/white) are systematically pulled toward the mid-range, suggesting that the diffusion prior acts as an overly strong denoiser when fed with noisy EEG features.
+
+The GAN learns sharper local structure than GWIT in some cases (e.g.\ the checkerboard pattern), yet suffers from mode-collapse-like artifacts: distinct test inputs sometimes converge to nearly identical circular or “blob’’ patterns (Fig.~\ref{fig:Implementation_Reconstruction}.C). Visual inspection confirms what the FID already hinted at—only a subset of the training manifold is being used, likely because the discriminator overfits the small dataset.
+
+Despite its simplicity, the linear SVM attains pixel-level accuracy similar to the two deep models ($\approx$60 \% balanced accuracy) but with far lower variance across runs (not shown in the figure). Its main limitation is the inability to model pixel dependencies, producing noisy, salt-and-pepper outputs that are hard to interpret as images.
+
+Key take-away: 
+All three methods struggle because the task demands pixel-perfect precision under severe label imbalance (<10 \% “on’’ pixels). A simpler per-pixel decoder with class-weighting and temporal voting outperforms the image-level models while remaining interpretable and much cheaper to train.
+
+
+
+
+
+
+
+
+
+
+
+
+
+% ...
+% the recognition effect of black-and-white photos is lower than that of color, When the resolution is 72, the classification effect is optimal. [9]
+
+% дизайн почти как у нас. ВСЕ ОТНОСИТЕЛЬНО ДИЗАЙНА! [11]
+
+% Еще можно будет сравнить активацию участков мозга по частотным составляющим, будем надеятся, что получится также-как у них. [14]
+
+% Про арбузы не забудь :)
+% ...

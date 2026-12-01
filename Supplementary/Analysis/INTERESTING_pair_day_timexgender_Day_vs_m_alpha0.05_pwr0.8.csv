@@ -1,0 +1,2 @@
+channel,band,n_Day,n_m,mean_Day,mean_m,delta_Day_minus_m,t_stat,p_value,hedges_g,power,sig_alpha_0.05,sig_alpha_0.01,sig_and_power,clustered
+28,Beta,525,588,0.10115221966590196,0.04421034739131014,0.05694187227459182,-3.15316861960258,0.0016150848503425053,0.9072435612406616,0.8571340145957935,True,True,True,True

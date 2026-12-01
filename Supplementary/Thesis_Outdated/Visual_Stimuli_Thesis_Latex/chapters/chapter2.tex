@@ -1,0 +1,216 @@
+\chapter{Literature Review}
+% * What is the relevant prior work?
+% * How are these sources relevant to your research question?
+% * Where can I find it? (citations are important)
+% * Has anyone attempted your approach previously?
+% Where is that work reported?
+% * Why should it be done differently?
+% * What is the outline of your way?
+% * Which research methods do you need to mention?
+% * How can you classify these methods?
+% * How can you evaluate these methods?
+% Which research metrics will you need to mention?
+% How can you classify these metrics?
+\label{chap:lr}
+\chaptermark{Second Chapter Heading}
+% % 1. Preamble (provides orientation for your readers)
+% Оценить динамику мозга возможно многими способами, из не инвазивных (сравни и перечисли приемущества и недостатки EEG FMRI MEG со ссылками на статьи. Опиши, почему мы выбираем EEG для нашей задачи и упомяни, что это оборудование уже имеется и как таковых работ в которых делали то что мы хотим нет. Дополнительно опиши почему были рассматренны стати не только с EEG а и другие похожие эксперементы (с предьявленными визуальными стимулами с декодированием других модальносте (аудио, видео) c FMRI и MEG.)). Соотношение работ анализирующих EEG, FMRI, MEG составило 58\%, 35\%, 8\% correspondingly (Figure~\ref{fig:Literature_Review} \textbf{A}).
+The dynamics of brain activity can be assessed through various non-invasive neuroimaging techniques, notably Electroencephalography (EEG), Functional Magnetic Resonance Imaging (fMRI), and Magnetoencephalography (MEG). Each method presents distinct advantages and limitations that influence their applicability to specific research objectives. For example, EEG is renowned for its high temporal resolution, capturing neural events on a millisecond scale, yet it is constrained by poor spatial resolution due to signal dispersion across the scalp. Conversely, fMRI excels in spatial resolution, pinpointing activity within millimeters, but its temporal resolution is hampered by the slower hemodynamic response. MEG offers a compelling balance of both temporal and spatial precision, though its availability is limited by high costs and infrastructure demands.
+
+For the purposes of this study, EEG was selected as the primary modality due to its exceptional temporal resolution, which is critical for capturing the rapid neural dynamics associated with the imagination of visual stimuli. Additionally, the availability of EEG equipment within our research facility enhances its practicality. A thorough review of the literature revealed an absence of studies specifically targeting the reconstruction of visual stimuli from EEG signals during imaginative processes, emphasizing the innovative nature of our research endeavor.
+
+To contextualize our approach, we extended our analysis beyond EEG to include studies utilizing fMRI and MEG, particularly those decoding visual stimuli alongside other sensory modalities such as audio and video. This broader investigation was essential to elucidate the diverse methodologies and challenges inherent in decoding brain signals across different techniques and sensory domains. The distribution of studies reviewed reflects this scope: 58\% focused on EEG, 35\% on fMRI, and 8\% on MEG, as depicted in Fig.~\ref{fig:Literature_Review} \textbf{A}.
+
+% Было замечено, что для Imagening visual stimula EEG experements нет как такового единного протокола проведения эксперемента. Более того, мы не нашли открытых датасетов где чистота эксперемента и тип предъявленных визуальных стимулов устраивал бы нашим критериям. По этому мы решили разработать свой собственный, с надеждой на универсальность и reusability by other researchers.
+Our examination highlighted a notable gap in the standardization of experimental protocols for EEG-based studies on imagining visual stimuli. Furthermore, publicly accessible datasets failed to meet our stringent criteria regarding experimental purity and the characteristics of presented visual stimuli. In response, we resolved to design an original experimental protocol, striving for a versatile and reusable framework that could serve the wider research community.
+
+% % * Which research methods do you need to mention?
+% % * How can you classify these methods?
+% В связи с этим, данный обзор направлен на исследование с разных сторон область реконструкции и классификации сущностей разных модальностей из сигналов мозга, и методов которые возможно применимы к visual imagening reconstruction problem. Для достижения этой цели мы разделили литературный обзор на two sequential stages (classification scheme). In first stage we will сузить our research scope by exploring differences between Imagening and предъявления реальных стимулов (Section~\ref{sec:Stimula_and_Imagening}), image classification and reconstruction (Sections~\ref{sec:Image_Classification} and ~\ref{sec:Image_Reconstruction}). Secondly we will explore more practical aspects as existing experimental setups, datasets, and models (Sections~\ref{sec:Experiments_and_Datasets} and ~\ref{sec:Lit_Review_Models})
+Accordingly, this literature review seeks to thoroughly investigate the reconstruction and classification of entities across multiple modalities from brain signals, with a specific focus on methodologies pertinent to reconstructing imagined visual stimuli. To this end, the review is organized into two sequential stages. The first stage narrows the research scope by exploring the distinctions between imagining visual stimuli and perceiving real ones (Section~\ref{sec:Stimula_and_Imagening}), alongside the differences between image classification and reconstruction tasks (Sections~\ref{sec:Image_Classification} and ~\ref{sec:Image_Reconstruction}). The second stage addresses practical considerations, including existing datasets, experimental setups, and modeling approaches (Sections~\ref{sec:Experiments_and_Datasets} and ~\ref{sec:Lit_Review_Models}).
+
+\begin{figure}[hbt]
+\centering
+\includegraphics[width=\linewidth]{figs/Fig_Lit_Review.png}
+\caption{Statistical overview of the literature, showing the proportions of selected studies by brain signal modality and problem domain (\textbf{A}), the characteristics of reviewed datasets including task‐type classification (\textbf{B1}), stimulus color proportion (\textbf{B2}), and participant gender distribution by subject quantity(\textbf{B3}), and the relative proportions of reviewed computational models organized according to a three‐level classification scheme (\textbf{C}).}
+\label{fig:Literature_Review}
+\end{figure}
+
+
+
+% 2. Body (classifies and evaluates previous solutions and methods)
+\section{Stimula and Imagening}
+\label{sec:Stimula_and_Imagening}
+% % Понятие "представления" и отличия от стимуляции
+% One of the core aspects of current research is the images imagination mechanism. Перед тем как начать стоит объяснить, что мы подразумеваем под процессом представления картинки и чем это отличается от viewing. (опиши тут подробно и конкретно в чем отличия, что работают разные участки мозга, что представление параллельно задействует сети отвечающие за запоминание, от этого это более сложный процесс).
+One of the core aspects of this research is the mechanism of visual image imagination. Before proceeding, it is necessary to clarify what is meant by the process of imagining an image and how it differs from viewing. Imagining involves the mental creation or recollection of a visual image without external sensory input, engaging cognitive processes distinct from those in perception. While viewing activates primarily the visual cortex, imagination involves a wider network, including areas responsible for memory, attention, and executive functions, making it a more intricate process due to its reliance on internal representations.
+
+% % Почему мы выбрали представление + применение
+% Было выбранно именно представление, потому что на эту тему гораздо меньше работ. Более того, предполагается что представление - более общий процесс по сравненю со зранием и может давать более глубокие выводы относительно мыслительных процессов. Многие абстрактные понятия у человека не находят визуальных ассоциаций, но могут быть отображены в визуальной модальности, как пример математика (подробно опиши эту связь и распиши пример). Как самое очевидное применение, реконструкция визуальных паттернов, добавит еще одну модальность общения с параллизованными пациентами с brain computer interface, потому что на сегодняшний день, большая часть исследований сосредоточенна на реконструкции речи через текст \cite{LR_4} и звук \cite{LR_21, LR_22, LR_23}. Вполне вероятно, что визуальная модальность, может даже ускорить общение в этих случаях.
+The focus on imagination was chosen due to the limited research in this area. Imagination is regarded as a more general cognitive process than viewing, potentially yielding deeper insights into thought mechanisms. Many abstract concepts, such as mathematical ones, lack direct visual associations but can be visualized symbolically or metaphorically. For example, a mathematician might mentally depict complex equations or geometric forms when pondering abstract theorems, showcasing the mind’s ability to render non-visual ideas visually. A key application lies in reconstructing imagined visual patterns to enhance communication for paralyzed patients via brain-computer interfaces (BCIs). Current studies predominantly explore speech reconstruction through text \cite{LR_4} or sound \cite{LR_21, LR_22, LR_23}, yet the visual modality could provide a complementary, possibly faster, communication channel in such cases.
+
+
+
+
+\section{Image Classification}
+\label{sec:Image_Classification}
+% % Про используемые модели классификации (EEG)
+% In context of current research classification problem assumes that it needs to classify принадлежность brain activity к тому или иному классу (концепту) изображений, приедъявленных в виде видимого стимула или представление последнего. Statistically, this problem at most is solved in EEG modality, illustrated in Figure~\ref{fig:Literature_Review} \textbf{A}  Данная проблема уже была решена как conventional solvers (via signal filtering, SVM, linear regression, logistic regression) \cite{LR_3, LR_7} так и Neural Network-based aproaches \cite{LR_5, LR_10, LR_12, LR_13}. В ходе аналиа было замечена тенденция на большее использование последних именно в задаче классификации EEG with visual stimulation. Тем не менее, сторонние ислледователи подчеркивают, что в большинстве задачь general EEG classification привалирует метод SVM (which is used in 27\% of studies) \cite{LR_17} и deep learning methods have not yet shown convincing improvement over conventionsl methods \cite{LR_18}. Однако стоит отметить отсутствие обзорных работ конкретно для задачи классификации EEG with visual stimulation or imagening, что возможно объясняет review contradiction. Тем не менее Alexander et al. \cite{LR_16} reviews the most popular Neural classifier architecture across all EEG classification studies as Convolutional-based, что сходится с выводом нашего независимого анализа в контексте визуальных стимулов.
+In the context of this research, the classification problem involves determining the association between brain activity and specific classes (or concepts) of images, whether presented as visible stimuli or imagined. Statistically, this problem is most frequently addressed using EEG modalities, as illustrated in Fig.~\ref{fig:Literature_Review} \textbf{A}. This challenge has been tackled using conventional methods such as signal filtering, Support Vector Machines (SVM), linear regression, and logistic regression \cite{LR_3, LR_7}, as well as novelty ones Neural Network-based approaches \cite{LR_5, LR_10, LR_12, LR_13}. Our analysis revealed a trend towards the increased use of neural networks specifically for EEG classification with visual stimulation. However, other researchers emphasize that in general EEG classification tasks, SVM remains the predominant method (used in 27\% of studies) \cite{LR_17}, and deep learning methods have not yet demonstrated a convincing improvement over conventional approaches \cite{LR_18}. Notably, there is a lack of review studies specifically focused on EEG classification with visual stimulation or imagination, which may explain the discrepancy in findings. Nevertheless, Alexander et al. \cite{LR_16} identify Convolutional Neural Networks (CNNs) as the most popular neural classifier architecture across all EEG classification studies, aligning with our independent analysis in the context of visual stimuli.
+
+% % Чем полезно для нас
+% % * How can you evaluate these methods?
+% Стоит отметить, что многие подходы классификации могут быть полезны для интерпертации и понимания данных, в частности frequency-spatial analysis of a brain activity during particular visual stimula \cite{LR_14} or its imagening. Поскольку такие метрики метрики оценки качества классификации как precission, recall, accuracy, and f1-score предельно ясны, это может дать valueble statistical insights about the inner structure of the reconstructure problem. Более того, небольшие модификации могут быть внесены в модель классификации для ее последующего использования в задаче реконструкции \cite{LR_5}.
+Classification approaches can be valuable for interpreting and understanding data, particularly through frequency-spatial analysis of brain activity during specific visual stimuli \cite{LR_14} or their imagination. Since classification metrics such as precision, recall, accuracy, and F1-score are straightforward, they can provide valuable statistical insights into the underlying structure of the reconstruction problem. Moreover, minor modifications to classification models can adapt them for use in reconstruction tasks \cite{LR_5}.
+
+
+
+
+\section{Image Reconstruction}
+\label{sec:Image_Reconstruction}
+% % Почему сложнее классификации
+% Данная проблема изучена гораздо меньше в сравнении с Image Classification because of interpretation difficulty, отсутствием достоверных метрик оценки точности реконструированного изображения, и lack of experiments с большой выборкой. В силу большей зависимости от spatial resolution in reconstruction it is mostly used FMRI modality (Figure~\ref{fig:Literature_Review} \textbf{B}), making realization via EEG modality chalanging and valueble.
+The problem of image reconstruction from brain signals has been studied significantly less than image classification due to several challenges, including the difficulty of interpretation, the absence of reliable metrics for evaluating the accuracy of reconstructed images, and the scarcity of experiments with large sample sizes. Given the greater dependence on spatial resolution for reconstruction tasks, the fMRI modality is predominantly used (as illustrated in Fig.~\ref{fig:Literature_Review} \textbf{B}), making the realization of image reconstruction via EEG both challenging and valuable.
+
+% % Почему больше с FMRI
+% % * Has anyone attempted your approach previously?
+% Мы обнаружили, что в вопросе реконструкции изображений по активности EEG нет работ опирающихся на локальные encoders, абсолютное большинство работет по принципу semmantic encoding \cite{LR_5, LR_6, LR_10, LR_12, LR_13, LR_14, LR_15} (Section~\ref{sec:Semantical_Encoding_and_Decoding}). Однако с данными FMRI раннее уже строились модели как на semmantic encoders \cite{LR_4}, таки и на local encoders \cite{LR_2, LR_8}. Это еще раз подчеркивает возможность сделать реконструкцию изображений интерпретируемой в контексте данного исследования. По видимому precise non semmantic-based реконструкция требует большее пространственное разрешение. Тем не менее, данная работа черпала большое вдохновение от данных методов FMRI, из-за high simmilarity of research scopes. По этой причине в нашей работе мы постараемся адоптировать некоторые методы реконструкции изображений по FMRI signal для EEG.
+Our review revealed that, in the context of reconstructing images from EEG activity, there are no studies that rely on local encoders; the vast majority of work follows the principle of semantic encoding \cite{LR_5, LR_6, LR_10, LR_12, LR_13, LR_14, LR_15} (see Section~\ref{sec:Semantical_Encoding_and_Decoding}). However, with fMRI data, models have been developed using both semantic encoders \cite{LR_4} and local encoders \cite{LR_2, LR_8}. This underscores the potential for making image reconstruction interpretable within the scope of this research. It appears that precise, non-semantic-based reconstruction requires higher spatial resolution. Nevertheless, this work draws significant inspiration from fMRI methods due to the high similarity in research objectives. For this reason, it is aimed to adapt certain image reconstruction techniques from fMRI signals for use with EEG in current study.
+
+
+
+
+
+\section{Semantical Encoding and Decoding}
+\label{sec:Semantical_Encoding_and_Decoding}
+% % Объяснение semmantic-based or local-based encoding-decoding
+% В ходе исследования мы столкнулись с достаточно fuzzy формулировкой semmantic-based encoding-decoding моделей. To make it clear we will derive only two key classes of the models based on their inner latent representation of an image concept:
+In the course of our research, we encountered somewhat ambiguous and fuzzy definitions of semantic-based encoding-decoding models. To clarify, we categorize these models into two primary classes based on their internal latent representation of an image concept:
+
+% \begin{enumerate}
+%   \item Semmantic-Based architecture always include extraction so called semmantics of signal (embeddings). The extracted semmantics of the signal may varay depending on the alignment modality and context. Большинство изученных работ в нашей области применяют метод contrastive learning \cite{LR_5, LR_12, LR_13}, своего рода transfer learning, где EEG or FMRI encoder перенимает латентное представление семмантику от энкодера другой модальности (в нашем случае изображение). Данный метод сильно зависит от латентного представления энкодера с которым происходит alignment эмбеддингов. Это свойство является одновремнно основным приемуществом и недостатком. С одной стороны, имея энкодер подходящий по модальности и тематике можно получить разные эмбеддинги одного и того-же сигнала, с другой стороны, невозможно гарантировать качество и всееобъемлимость эмбеддингов со стороны энкодера с которым происходит alignment. Например если alignment encoder будет обучен только на картинках строго определенных классов, то построение осмысленного эмбединга объекта не принадлежащего ни одному из этих классов будет затруднительно или вовсе невозможно \cite{LR_32}. Из этого следует большая сложность интерпретации данного метода и сложность в создании новых концептов, отличных от обучающей выборки alignment энкодера. Как лучший представитель данного типа моделей можно привети работу Honghao Fu et al \cite{LR_15}, where EEG embeddings are alligned with text embeddings.
+  
+%   \item Local-Based architectures are more general and does not relies on semmentics incorporated in the image. Such upproach rather relies on overall geometrical structure of an image, which are more common image features. Здесь за кажды image region or even pixel отчечает отдельная isolated модель. Такой подход делает возможным точно, нативно, и интерпретриуемо реконструировать абстрактный концепт которому нету соответствующего представления. Из основных минусов данного подхода только вычислительная сложность и малое колличество state-of-art моделей, абсолютное большинство которых utilizes FMRI signal as an input.
+% \end{enumerate}
+\begin{enumerate}
+  \item Semantic-Based architectures consistently involve the extraction of so-called semantics of a signal (embeddings). The nature of these extracted semantics varies depending on the alignment modality and context. Most studies in our field employ contrastive learning methods \cite{LR_5, LR_12, LR_13}, a form of transfer learning where an EEG or fMRI encoder adopts the latent semantic representation from an encoder of another modality (in our case, images). This approach heavily relies on the latent representation of the alignment encoder. This dependency is both its primary advantage and drawback. On one hand, with an encoder tailored to the modality and context, diverse embeddings can be derived from the same signal. On the other hand, ensuring the quality and comprehensiveness of these embeddings is challenging, as they depend on the alignment encoder’s training data. For instance, if the alignment encoder is trained solely on images from specific classes, constructing meaningful embeddings for objects outside these classes becomes difficult or impossible \cite{LR_32}. This results in significant interpretability challenges and difficulties in generating novel concepts distinct from the alignment encoder’s training data. A notable example of this approach is the work by Honghao Fu et al. \cite{LR_15}, where EEG embeddings are aligned with text embeddings.
+  
+  \item Local-Based architectures are more general and do not rely on semantics embedded within the image. Instead, they focus on the overall geometrical structure of an image, leveraging common image features. In this approach, each image region or even pixel is handled by a separate, isolated model. This enables precise, native, and interpretable reconstruction of abstract concepts that lack corresponding representations. The primary drawbacks of this approach are its computational complexity and the limited number of state-of-the-art models, most of which utilize fMRI signals as input.
+\end{enumerate}
+
+% % почему мы выбираем local-based модели
+% % * Why should it be done differently?
+% % * What is the outline of your way?
+% В данном исследовани мы отдаем предпочтение local-based архитектуре по ряду причин. Мы хотим перейти от частного к общему, чтоб разработанная нами система была универсальной с точки зрения semmantics and was do not depend on the external image based datasets or embeddings. Существует огромная часть imagening concepts are тяжело описуемы и зачастую в целом не могут быть выражены через другие output модальности (слова, звук, текс)[], решая данную проблему, мы хотим добиться реконструирукции через изображения. Дополнительно, мы хотели бы сделать весь процесс прозрачным и научно обоснованным for the backtracking, thus using only well interpretable approaches.
+In this study, local-based architectures are prioritized for several reasons. Aiming to develop a universal system that moves from specific to general, independent of external image-based datasets or embeddings. Many imagined concepts are difficult to describe and often cannot be expressed through other output modalities (e.g., words, sounds, or text). By addressing this challenge, we seek to achieve reconstruction through images. Additionally, to ensure the entire process is transparent and scientifically robust to facilitate backtracking, thus employing only highly interpretable approaches.
+
+
+
+
+
+
+
+
+\section{Experiments and Datasets}
+\label{sec:Experiments_and_Datasets}
+% % Общие статистики по датасетам + обоснование собирать свой датасет 1) мало с Imagination, 2) Мало с Artifficial patterns, 3) мало с grayscale
+% % * Why should it be done differently?
+% Как упоминалось раннее, классификации или реконструкции imagening and real visual stimula can be done via such modalities as FMRI, EEG, MEG, пропорция последних среди проанализированных датасетов идентична пропорции проанилизированных работ (Figure~\ref{fig:Literature_Review} \textbf{A}), поскольку почти каждая работа ссылалась на свой датасет. По этой причине, мы классифицировали датасеты mainly by two related parameters: task type and stimulation material. Стоит отметить, что большинство проанализированных датасетов (87.5\% от всей выборки) составили image stimuation (viewing) task, and only couple (12.5\% от всей выборки) datasets on the imagination task \cite{LR_1, LR_14}. Однако, оба последних датасета не удавлетворяют критериям нашей гипотезы, поскольку как стимул там использовались natural images, а не artifficial simple patterns, что нагладно видно на Figure~\ref{fig:Literature_Review} \textbf{B1}. Если говорить в целом, абсолютное большинство датасетов использовали natural images as a stimulation material (81.2\% от всей выборки), гораздо меньше требуемые нам artifficial patterns (12.5\% от всей выборки), и меньше всего natural textures (6.2\% от всей выборки). Дополнительно стоит отметить что в большинстве экспериментов показываются colored images (73.3\% от всей выборки) and only nearly quoter are grayscaled (26.7\% от всей выборки) (Figure~\ref{fig:Literature_Review} \textbf{B2}). Возможно это из-за большрго колличества экспериментов с natural images, что подтверждается лучшим восприятием человеком цветных натуральных изображений чем grayscaled \cite{LR_9}. Суммаризируя, явно видно, что в области реконструкции и классификации изображений по активности мозга, очень мало датасетов with imagination task or artifficial patterns or grayscaled stimulus, а если все 3 одновременно то вообще не существует, что еще раз подчеркивает нужду проводить собственный эксперимент и укникальность нашей работы. 
+As previously noted, classification or reconstruction of imagined and real visual stimuli can be conducted using modalities such as fMRI, EEG, and MEG, with their proportion across analyzed datasets mirroring that of the reviewed studies (Fig.~\ref{fig:Literature_Review} \textbf{A}), as most studies relied on proprietary datasets. Consequently, we classified datasets primarily by two related parameters: task type and stimulation material. Notably, the vast majority of analyzed datasets (87.5\% of the total sample) involved image stimulation (viewing) tasks, with only a few (12.5\% of the total sample) addressing imagination tasks \cite{LR_1, LR_14}. However, these imagination datasets did not meet the criteria for main hypothesis, as ones utilized natural images rather than artificial simple patterns, as clearly depicted in Fig.~\ref{fig:Literature_Review} \textbf{B1}. Overall, the majority of datasets employed natural images as stimulation material (81.2\% of the total sample), followed by artificial patterns (12.5\% of the total sample), and an even smaller fraction using natural textures (6.2\% of the total sample). Additionally, most experiments presented colored images (73.3\% of the total sample), with only approximately one-quarter using grayscale images (26.7\% of the total sample) (Fig.~\ref{fig:Literature_Review} \textbf{B2}). This predominance of colored natural images may be attributed to their superior perception by humans compared to grayscale images \cite{LR_9}. In summary, there is a clear scarcity of datasets involving imagination tasks, artificial patterns, or grayscale stimuli, and none combine all three criteria, underscoring the need for current conducted experiment and overall research uniqueness.
+
+% % Статистика по испытуемымы + (слабо) почему свой эксперимент 
+% % * Why should it be done differently?
+% Из проанализированных профильных исследованияй в области классификации или реконструкции изображений были сделанны итересные выводы о колличестве испытуемых и их биологическом поле. Опираясь на изученные датасеты, cреднее количество испытуемых составило six people, что достаточно мало относительно других EEG problems experiments где выбирают 20–30 испытуемых \cite{LR_33}. Более того, если рассмотреть детально распределения колличества субъектов относительно пола (Figure~\ref{fig:Literature_Review} \textbf{B3}), окажется, что в контексте нашей проблемы мужчины гораздо чаще учавствуют в данных экспериментах, что возможно bias for the reviwed experiments. Данный и многие другие аспекты (включая отсутствие единного протокола экспериментов с imagine task) стали камнем предкновения в написание собственного протокола и постановке собственного эксперимента, о чем подробнее расписанно в Chapter~\ref{chap:met}.
+Analysis of the reviewed studies on image classification or reconstruction revealed intriguing insights regarding the number and biological sex of participants. Based on the examined datasets, the average number of subjects is six, which is notably lower than in other EEG-related experiments, where 20–30 participants are typically involved \cite{LR_33}. Furthermore, a detailed examination of the distribution of subjects by sex (Fig.~\ref{fig:Literature_Review} \textbf{B3}) indicates that males participated more frequently in these experiments, potentially introducing bias in the reviewed studies. This and other factors, including the lack of a standardized protocol for imagination task experiments, were significant barriers, prompting the development of our own experimental protocol, as detailed in Chapter~\ref{chap:met}.
+
+% % Хорошие примеры датасетов
+% Из наиболее часто упоминаемых датасетов, хотелось бы отметить THINGS-EEG на 50 \cite{LR_30} и ten \cite{LR_31} subjects соответственно. Он состоит из EEG activity stimulated by 1854 colored object concepts, и в добавок ко всему единственный в своем проде сбольшим колличеством женщин как испытуемых. Как наиболее схожий в наших научных интересах, стоит упомянуть FMRI dataset \cite{LR_2} c максимально близкими к нашим стимулам от которых мы во многом черпали вдохновение. Подробный список проанализированных нами датасетов указан в Table~\ref{table:Datasets}, но в силу крайней обширности всего существующего материала и out of scope search, многие FMRI не были добавленны в нашу сравнительную таблицу, но были подробно описаны в недавнем обзоре \cite{LR_24}.
+Among the most frequently cited datasets, the THINGS-EEG dataset, involving 50 \cite{LR_30} and 10 \cite{LR_31} subjects, respectively, stands out. This datasets comprises EEG activity stimulated by 1854 colored object concepts and is unique for its substantial inclusion of female participants. As the dataset most closely aligned with our research interests, we also highlight an fMRI dataset \cite{LR_2}, which employs stimuli closely resembling ours and served as a significant source of inspiration. A comprehensive list of analyzed datasets is provided by a request. However, due to the extensive scope of existing material and the focus of search, many fMRI datasets were excluded from comparison but are thoroughly described in a recent review \cite{LR_24}.
+
+
+
+
+
+
+
+\section{Models}
+\label{sec:Lit_Review_Models}
+% % Общая статистика по моделям
+% Классифицировать все модели по единномк стандарту оказалось достаточно затруднительно, по этому в данной работе, модели были разделены by three parameters relying on core concept - the global idea behind the model structure semmatic or local-based, task type - classification, reconstruction or both, and finally model type - technical implementation of the one. Unfortunately for us, only 15\% всей выборки observed models are local-based, looks like it is quite challenging to make ones. As an interesting observation, all explored local-based models are based on a simple statistical models not using neural networks, signalizing high interpretability. In contrast, 70\% от всей выборки составили модели основанные на нейронных сетях и все пренадлежащие semmantic-based core concept almost halfly sharing the problem domain for 40\% classification and 45\% reconstruction от всей выборки.  All the proportions may be found in Figure~\ref{fig:Literature_Review} \textbf{C}.
+Classifying all models according to a unified standard proved challenging. Therefore, in this work, models were categorized based on three parameters: the core concept (semantic or local-based), task type (classification, reconstruction, or both), and model type (technical implementation). Only 15\% of the observed models were local-based, indicating the difficulty in developing such architectures. Notably, all explored local-based models rely on simple statistical approaches rather than neural networks, suggesting high interpretability. In contrast, 70\% of the models were neural network-based, all adhering to a semantic-based core concept, with approximately 40\% addressing classification and 45\% focusing on reconstruction tasks, as depicted in Fig.~\ref{fig:Literature_Review} \textbf{C}.
+
+
+% % Тенденции в lodcal-based моделях
+% Speaking about local-based models, one can note a tendency to use three key concepts as an FMRI encoders: linear weighted sum of local encoders for each voxel, \cite{LR_2}, custom motion model \cite{LR_8}, and wavelet filter based encoder \cite{LR_25}. Рассматривая подробнее каждый из этих подходов, linear weighted sum making it easy to localize the impact on the output of each particular brain region, local motion reacts as some kind of FMRI temporal upscaler computing each voxel local directional motion energy, overcoming the problem of slow FMRI decoding of fast visual information, and wavelet solution utilizes Gabor wavelet pyramid. As a decoder one can note an interesting solution porposed by Shinji Nishimoto et al \cite{LR_8}, where the image was reconstructed using Bayesian approach by simply averaging of most probable pictures from a fixed set, showing fairly simple solution may work well too.
+In local-based models, three key concepts dominate fMRI encoder designs: linear weighted sums of local encoders for each voxel \cite{LR_2}, custom motion models \cite{LR_8}, and wavelet filter-based encoders \cite{LR_25}. The linear weighted sum approach facilitates localization of the impact of specific brain regions on the output. The local motion model acts as a temporal upscaler, computing directional motion energy per voxel to address the slow decoding of fast visual information in fMRI. The wavelet-based solution employs a Gabor wavelet pyramid. A notable decoding approach, proposed by Shinji Nishimoto et al. \cite{LR_8}, reconstructs images using a Bayesian method by averaging the most probable images from a fixed set, demonstrating that simple solutions can also be effective.
+
+% % Тенденции в semmantic-based моделях
+% To sum-up the general tendency in semmantic-based Neural models the architecture mostly comprises of brain signal encoder, mostly tuned via contrastive learning alligning brain signal embeddings with different modality network embeddings (mostly with CLIP model \cite{LR_12, LR_13, LR_15, LR_29}) and decoder that reconstructs image using Diffusion \cite{LR_5, LR_15, LR_29} or GAN based networks \cite{LR_14, LR_19}. Detaily speaking about encoders, the most explored architectures relies on spatial and temporal convolutions \cite{LR_5, LR_12, LR_13, LR_20}, attention \cite{LR_5, LR_10, LR_12, LR_13} and в самых свежих работах на graph attention and graph convolutions \cite{LR_12, LR_13}. Из наиболее удачных решений, можно отметить Dream-Diffusion \cite{LR_29} comprized of EEG encoder and Pre-traind Stable diffusion for generation. Moreover, было замеченно достаточно частое использование таких convolutionsl EEG энкодеров как EEGNetV4 \cite{LR_34}, ShallowNet \cite{LR_35}, and Conformer \cite{LR_36}. Так же встречались более упрощенные решения на базе Variational auto encoder \cite{LR_6, LR_19}, VGG19 \cite{LR_20}, and even fully connected \cite{LR_26} architecturs, not showing so improving results. Also, important to note several solutions uses such conventional classification methods as PCA, LDA, KNN, SVM \cite{LR_3, LR_9}, and covariance tensor analysis \cite{LR_1}.
+Regarding semantic-based neural models, the architecture typically consists of a brain signal encoder, often tuned via contrastive learning to align brain signal embeddings with those from different modality (commonly using the CLIP model \cite{LR_12, LR_13, LR_15, LR_29}), paired with a decoder that reconstructs images using Diffusion \cite{LR_5, LR_15, LR_29} or GAN-based networks \cite{LR_14, LR_19}. Encoder architectures predominantly rely on spatial and temporal convolutions \cite{LR_5, LR_12, LR_13, LR_20}, attention mechanisms \cite{LR_5, LR_10, LR_12, LR_13}, and, in recent works, graph attention and graph convolutions \cite{LR_12, LR_13}. A standout solution is Dream-Diffusion \cite{LR_29}, which combines an EEG encoder with pre-trained Stable Diffusion for generation. Frequently used convolutional EEG encoders include EEGNetV4 \cite{LR_34}, ShallowNet \cite{LR_35}, and Conformer \cite{LR_36}. Simpler architectures, such as Variational Autoencoders \cite{LR_6, LR_19}, VGG19 \cite{LR_20}, and fully connected networks \cite{LR_26}, were also observed, though with less promising results. Additionally, some solutions incorporate conventional classification methods, such as PCA, LDA, KNN, SVM \cite{LR_3, LR_9}, and covariance tensor analysis \cite{LR_1}.
+
+
+
+
+% 3. Conclusion (sounds bad) (summarizes and justifies the choice of the current research method)
+\section{Conclusion}
+\label{sec:Lit_Review_Conclusion}
+% * What is the relevant prior work?
+% * How are these sources relevant to your research question?
+% * What is the state of knowledge on the topic?
+In summary, prior work on reconstructing visual images from human brain activity has predominantly utilized EEG for classification tasks and fMRI for reconstruction efforts, with MEG being less common. These sources are relevant to our research question as they highlight the strengths and limitations of various neuroimaging modalities and modeling approaches, particularly in the context of visual stimuli processing. The current state of knowledge reveals a preference for semantic-based models, which rely on embeddings aligned with external modalities, and a scarcity of datasets tailored to imagination tasks involving artificial patterns or grayscale stimuli. EEG-based classification has advanced with neural network approaches, yet reconstruction via EEG remains underexplored due to challenges in spatial resolution and interpretability.
+
+This study justifies the adoption of EEG for image reconstruction using local-based models, diverging from the prevalent semantic-based paradigm. Local-based models are chosen for their interpretability and independence from external embeddings, enabling the reconstruction of abstract visual concepts not easily captured by other modalities. The accessibility of EEG equipment and the absence of suitable datasets further necessitate this approach, prompting the development of a custom experimental protocol and dataset. By adapting fMRI reconstruction techniques to EEG, this research aims to enhance the understanding of visual imagination and support applications in brain-computer interfaces, particularly for non-verbal communication, thus addressing critical gaps in the field.
+
+
+% Лучшие примеры для нас
+% ...
+
+
+% With the widespread of computing systems, information processing, and net working, the practice of replacing paper documentation to electronic documentation has become more and more common. Electronic documentation within the workplace has several advantages over the traditional one, such as being easy to share, copy and edit the document. However, these advantages also present a problem. A malefactor, having access to the system, can easily copy and leak the document, without leaving any trace. Such actions are virtually undetectable in most systems, so, the malefactor goes unpunished. In this thesis, we propose one solution to the problem: digital watermarking. 
+
+% Every electronic document within the protected system is marked with an invisible digital watermark, containing information about the user, accessing this particular document. Therefore, in case the protected company discovers the leaked document, they will be able to identify the machine of the malicious person and time when the document was leaked. This will allow inflicting punishment on the malefactor, recovering the costs of the leak, and potentially preventing future ones. 
+
+% \begin{longtable}{c|c}
+% \caption[This is the title I want to appear in the List of Tables}{Simulation Parameters} \label{table:secsimulation_params} \\
+% \hline
+% A & B  \\
+% \hline
+% \endfirsthead
+% \multicolumn{2}{@{}l}{} \\
+% \hline
+% A & B \\
+% \hline
+% \endhead
+% \hline
+%  \textbf{Parameter} & \textbf{Value}\\
+%  \hline
+%  Number of vehicles & $|\mathcal{V}|$\\
+%  \hline
+%  Number of RSUs & $|\mathcal{U}|$\\
+%  \hline
+%  RSU coverage radius & 150 m\\
+%  \hline
+%  V2V communication radius & 30 m\\
+%  \hline
+%  Smart vehicle antenna height & 1.5 m\\
+%  \hline
+%  RSU antenna height & 25 m\\
+%  \hline
+%  Smart vehicle maximum speed & $v_{max}$ m/s\\
+%  \hline
+%  Smart vehicle minimum speed & $v_{min}$ m/s\\
+%  \hline
+%  Common smart vehicle cache capacities & $[50, 100, 150, 200, 250]$ mb\\
+%  \hline
+%  Common RSU cache capacities & $[5000,1000,1500,2000,2500]$ mb\\
+%  \hline
+%  Common backhaul rates & $[75, 100, 150]$ mb/s\\
+%  \hline
+% \end{longtable}
+
+
+% This description implies several essential properties of the task at hand:
+% \begin{enumerate}
+%     \item Watermark must contain all necessary information, but still, be placeable and recognizable even on smaller images. The produced watermark must be compact but have the possibility to store enough information. 
+%     \item To prevent easy tampering, the watermark must be invisible to the naked eye (and, preferably, to basic image parsing tools). If malefactor does not know about the existence of watermark, they might not even try to remove it and disable it. 
+% \end{enumerate}

@@ -1,0 +1,2 @@
+channel,band,n_day_time=Day & age=23-29,n_day_time=Evening & age=23-29,mean_day_time=Day & age=23-29,mean_day_time=Evening & age=23-29,delta_day_time=Day & age=23-29_minus_day_time=Evening & age=23-29,t_stat,p_value,hedges_g,power,sig_alpha_0.05,sig_alpha_0.01,sig_and_power,clustered
+23,Delta,84,84,0.1701813820926916,0.07979811386515692,0.09038326822753467,-19.81600862348719,2.1662381685787638e-87,1.3854154301993178,0.9856434242775318,True,True,True,True

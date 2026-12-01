@@ -1,0 +1,2 @@
+channel,band,n_day_time=Day & gender=m,n_day_time=Day & gender=f,mean_day_time=Day & gender=m,mean_day_time=Day & gender=f,delta_day_time=Day & gender=m_minus_day_time=Day & gender=f,t_stat,p_value,hedges_g,power,sig_alpha_0.05,sig_alpha_0.01,sig_and_power,clustered
+28,Beta,189,336,0.0418151372343932,0.13452932853362562,-0.09271419129923242,4.387851631356706,1.1447582214115293e-05,-1.2692827570135263,0.8066937023513064,True,True,True,True

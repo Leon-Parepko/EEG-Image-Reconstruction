@@ -1,0 +1,273 @@
+\section{Hypothesis testing and insights}
+\label{chap:hypothesis_testing}
+
+% гипотез в дипломе не было, пока пустая (уже не пустая)
+
+% тут скорее всего другие будут гипотезы тоже, поэтому я не пойму как вообще начать тут что-то???
+
+% сначала проверяю, что фазы pattern и exec действительно различаются в сигнале,
+% после этого уже перехожу к более узкой исследовательской гипотезе о латерализации
+
+??? TODO SUBINTRO ???
+This section presents complementary hypothesis-driven analyses. First, the \textit{Exec vs Pattern} analysis serves as a technical validation step by testing whether the two experimental phases differ, supporting the validity of the \textit{pattern} and \textit{exec} labels. The second analysis tests a more specific research hypothesis: whether the phase difference is also reflected in interhemispheric asymmetry and gaze lateralization.
+
+
+
+
+% первая гипотеза: technical validation фаз pattern и exec через сравнение средней log-power
+\subsection{Exec vs Pattern Spectral Validation}
+\label{sec:exec_vs_pattern_validation}
+
+% Hypothesis formulation
+% H0/H1 для technical validation: проверка, различается ли средняя log-power между pattern и exec
+% It tests whether the \textit{pattern} and \textit{exec} phases differ in mean log-power across the analyzed EEG frequency bands.
+The intuition is that encoding and retrieval represent different modes of visual processing. During the \textit{pattern} phase, the participant processes and encodes an externally presented visual stimulus, whereas during the \textit{exec} phase, the visual representation has to be internally maintained and reconstructed from memory. Previous EEG studies have shown that externally driven perception and internally generated visual representations rely on partly overlapping but temporally and functionally distinct neural processes \cite{HT_1, HT_2}. In particular, neural information processing during memory reconstruction has been shown to differ from that observed during initial visual encoding \cite{HT_7}. Therefore, we expected the two experimental phases to differ in their spectral EEG characteristics, with alpha-band activity being of particular interest because posterior alpha oscillations have been implicated in both visual perception and internally generated visual representations \cite{HT_2}.
+
+Based on this expectation, we tested whether mean log-power differed between the \textit{pattern} and \textit{exec} phases across the analyzed EEG frequency bands. Under the null hypothesis, the two phases were expected to show no systematic difference in mean log-power, whereas the alternative hypothesis predicted a phase-related difference in at least one frequency band.
+
+% Method
+For each EEG channel and each frequency band (same 4 bands as defined in ~\ref{sec:Spectral_Analysis}), spectral power was averaged over time and integrated within the corresponding band. To reduce scale-related effects and improve statistical stability, band-power values were log-transformed before statistical testing. For each subject, log-power values were averaged separately for the \textit{pattern} and \textit{exec} phases. A paired t-test was then performed independently for each electrode and each frequency band. To control for multiple comparisons, false discovery rate (Benjamini–Hochberg FDR) correction was applied separately within each frequency band. Effect size was reported using Cohen's \(d_z\).
+
+% Наиболее выраженные различия между фазами были обнаружены в альфа-диапазоне. После FDR-коррекции значимыми оказались 54 из 63 электродов. В большинстве значимых альфа-каналов средняя разность pattern − exec была отрицательной, что соответствует большей лог-мощности альфа-ритма в фазе exec по сравнению с фазой pattern.
+% Менее распространённые эффекты наблюдались также в бета- и гамма-диапазонах: после FDR-коррекции значимыми оказались 9 и 11 электродов соответственно. В тета-диапазоне значимых различий после коррекции выявлено не было.
+
+% Results (confirmatory)
+% Про эффект глобально, в разрезе кол-ва электродов
+The strongest phase-related effect was observed in the alpha band. After FDR correction, 54 out of 63 electrodes showed significant differences in alpha log-power. In most of the significant alpha channels, the mean difference \textit{pattern}~--~\textit{exec} was negative, indicating higher alpha log-power during the \textit{exec} phase compared with the \textit{pattern} phase. Less widespread effects were also observed in the beta and gamma bands, where 9 and 11 electrodes, respectively, remained significant after FDR correction. No significant electrodes were found in the theta band.
+
+% Наиболее выраженные альфа-эффекты наблюдались в затылочно-теменных и смежных электродах. Например, для PO3 получено t(30) = -6.72, p_fdr = 0.000012, dz = -1.21; для Oz — t(30) = -6.27, p_fdr = 0.000013, dz = -1.13; для Pz — t(30) = -6.18, p_fdr = 0.000013, dz = -1.11; для P4 — t(30) = -6.11, p_fdr = 0.000013, dz = -1.10. Отрицательные t-значения указывают на то, что лог-мощность в фазе pattern была ниже, чем в фазе exec.
+
+% Про эффект детально, локализация
+The strongest alpha-band effects were observed over occipito-parietal and adjacent scalp regions, particularly at electrodes shown in Table~\ref{tab:top_alpha_electrodes}. Negative t-values indicate that log-power was lower in the \textit{pattern} phase than in the \textit{exec} phase. The full channel-wise statistical table is provided in Supplementary Table~\ref{tab:sup_channel_stats}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/Fig1_Hypothesis.png}
+\caption{Spectral comparison of the \textit{pattern} and \textit{exec} phases. (A) Topographical maps of channel-wise paired t-test statistics for log-power in the theta, alpha, beta, and gamma bands; black circles mark electrodes significant after FDR correction. (B) Topographical maps of the mean log-power difference, \textit{pattern}~$-$~\textit{exec}; blue areas indicate greater log-power during \textit{exec}, and red areas indicate greater log-power during \textit{pattern}. (C) Summary of channel-wise paired t-tests, with FDR correction applied separately within each frequency band. (D) Examples of the strongest alpha-band effects, with t-statistics, FDR-corrected p-values, Cohen's $d_z$, and effect direction.}
+\label{fig:exec_pattern_combined}
+\end{figure}
+
+% Results (exploratory)
+% Дополнительная валидация по айтрекингу: фазы различаются не только в ЭЭГ, но и в глазодвигательном поведении
+Eye-tracking measures provided additional support for the separation between the two phases. The \textit{pattern} phase was associated with higher saccade rate, $t(30)=4.65$, $p<0.001$, $d_z=0.84$, and higher blink rate, $t(30)=3.82$, $p<0.001$, $d_z=0.69$, compared with the \textit{exec} phase. These measures were not treated as direct evidence of neural lateralization in this hypothesis, but they provide complementary evidence that the \textit{pattern} and \textit{exec} phases differ in oculomotor behavior.
+
+
+
+%\subsubsection{Conclusion}
+%\label{subsec:alpha_conclusion}
+
+% Гипотеза Alpha exec vs pattern подтверждается для альфа-диапазона. Фаза exec характеризовалась более высокой лог-мощностью альфа-ритма по сравнению с фазой pattern в большинстве электродов. Эффект имел распространённый топографический характер и был наиболее выражен именно в альфа-диапазоне.
+% Дополнительные, менее распространённые различия наблюдались в бета- и гамма-диапазонах, тогда как в тета-диапазоне значимых эффектов выявлено не было. Следовательно, основное сужение гипотезы можно сформулировать так: различие между exec и pattern наиболее устойчиво проявляется как повышение лог-мощности альфа-ритма в фазе exec по сравнению с pattern, распространённое по большинству электродов в рамках анализируемой эпохи.
+
+% Conclusion
+Overall, the \textit{Exec vs Pattern} analysis validates the separation between the two experimental phases. The most substantial difference was observed in the alpha band: the \textit{exec} phase showed higher alpha log-power than the \textit{pattern} phase across most electrodes, with the strongest effects in occipito-parietal and adjacent regions. Additional but less widespread differences were present in beta and gamma bands, while theta did not show significant phase-related effects.
+
+This result provides the basis for the next analysis, which asks whether the phase difference also contains a lateralized component.
+
+
+
+
+\subsection{Lateralization of Neural Activity during Encoding and Retrieval of Visual Patterns}
+\label{sec:lateralization}
+
+%\subsubsection{Hypothesis formulation}
+%\label{subsec:lateralization_hypothesis_formulation}
+
+% H0: Не существует статистически значимых различий в нейронной активности (по данным ЭЭГ) и латерализации взора (по данным айтрекера) между левым и правым полушариями во время фаз кодирования и извлечения визуальных паттернов.
+% H1: Существуют статистически значимые различия в нейронной активности и латерализации взора между полушариями в зависимости от фазы задачи.
+
+% Motivation
+The two phases impose different demands on visual processing: the \textit{pattern} phase is dominated by the encoding of an externally presented stimulus, whereas the \textit{exec} phase requires maintaining and retrieving its internal representation. Previous EEG studies shows that visual attention and visual working memory are often associated with lateralized posterior alpha-band activity. In particular, when attention is oriented toward one side of visual space, alpha power over posterior areas can differ between the left and right hemispheres, forming a measurable lateralization pattern \cite{HT_5, HT_6}. Similar lateralized posterior alpha effects have also been reported in visual working memory tasks, where they are interpreted as markers of the current priority of remembered visual representations \cite{HT_3}. Based on these findings, this transition could also be accompanied by a change in the interhemispheric balance of posterior alpha power.
+
+% Hypothesis formulation
+To test this, we examined whether the transition from \textit{pattern} to \textit{exec} was accompanied by changes in interhemispheric EEG asymmetry and gaze lateralization. Under the null hypothesis, no phase-dependent difference in left--right asymmetry was expected, whereas the alternative hypothesis predicted a change in the interhemispheric balance between the two phases.
+
+% ...
+As described in Section~\ref{sec:exec_vs_pattern_validation}, the \textit{pattern} and \textit{exec} phases differed in overall spectral log-power. However, this difference does not necessarily imply lateralization. For a symmetric electrode pair \((L, R)\), phase-related changes can be separated into two components: a global power component, reflecting the overall level of log-power across the pair, and an asymmetry component, reflecting the difference between the right and left electrodes. This distinction is important because spatially symmetric changes in power can affect overall log-power without changing the left--right balance. For example, if alpha power increases equally in both hemispheres, the global power level changes, but the asymmetry index remains approximately unchanged. Therefore, the lateralization analysis tests a different aspect of the signal and cannot be reduced to the global \textit{exec vs pattern} effect.
+
+%\subsubsection{Method}
+%\label{subsec:lateralization_method}
+
+% Для проверки гипотезы латерализации использовался логарифмический индекс асимметрии: AI = log(R) − log(L), где R и L — интегральная мощность сигнала в правом и левом электроде соответственно. Положительные значения AI соответствуют большей лог-мощности справа, отрицательные — большей лог-мощности слева. Такой показатель эквивалентен log(R/L) (не знаю писать про это или нет, поэтому из основной статьи убрать)
+
+% Method (про основную метрику)
+To quantify interhemispheric asymmetry, a logarithmic asymmetry index (Equation~\ref{eq:log_ai}) was used \cite{HT_4}.
+
+\begin{equation}
+\label{eq:log_ai}
+AI = \log(R) - \log(L)
+\end{equation}
+
+Here $R$ and $L$ are the integrated signal powers in the right and left electrodes of a symmetric pair, respectively. Positive $AI$ values correspond to greater log-power on the right, while negative values correspond to greater log-power on the left. 
+
+% Основной confirmatory-анализ проводился в теменно-затылочной ROI. Индекс асимметрии рассчитывался по всем заранее выбранным симметричным парам электродов одновременно: P1/P2, P3/P4, P5/P6, P7/P8, PO3/PO4, PO7/PO8 и O1/O2. Для каждого испытуемого значения AI сначала вычислялись для каждой пары электродов, после чего усреднялись, формируя единый показатель асимметрии ROI.
+% Дополнительно был проведён exploratory-анализ по всем доступным симметричным парам электродов с FDR-коррекцией для оценки пространственной специфичности эффекта. Для айтрекинга анализировались индекс латерализации положения взора EOG_x LI, индекс направленности саккад Saccade LI, частота саккад и частота морганий.
+
+% Method (про все остальное)
+The main confirmatory analysis was conducted in the occipito-parietal ROI. The one is selected base on previous findings and according to its role in visual processing and visuospatial operations \cite{HT_3}. Consequently, the asymmetry index was calculated for all preselected symmetric electrode pairs simultaneously: P1/P2, P3/P4, P5/P6, P7/P8, PO3/PO4, PO7/PO8, and O1/O2. For each subject, $AI$ values were first calculated for each electrode pair and then averaged to form a single ROI asymmetry measure. Additionally, an exploratory analysis was performed across all available symmetric electrode pairs with FDR correction to assess the spatial specificity of the effect. For eye-tracking, the gaze-position lateralization index EOG\_x LI, the saccade direction index Saccade LI, saccade rate, and blink rate were analyzed.
+
+%\subsubsection{EEG Results}
+%\label{subsec:lateralization_eeg_results}
+
+% В альфа-диапазоне обнаружено статистически значимое различие индекса асимметрии между фазами кодирования и извлечения: t(30) = -3.24, p = 0.0029, dz = -0.58. Снижение значений AI в фазе кодирования относительно фазы извлечения указывает на смещение межполушарного баланса лог-мощности в сторону левого полушария в альфа-диапазоне. Это не следует напрямую интерпретировать как усиление нейронной активности, поскольку смысл изменения мощности зависит от рассматриваемого ритма.
+
+% В бета-диапазоне также было обнаружено статистически значимое различие: t(30) = -2.38, p = 0.024, dz = -0.43. В тета- и гамма-диапазонах межфазные различия индекса асимметрии не достигали статистической значимости: p > 0.35.
+
+% Results (confirmatory analysis)
+In the ROI-level analysis, the alpha-band asymmetry index of electrode pairs differed significantly between the encoding and retrieval phases: \(t(30)=-3.24\), \(p=0.0029\), \(d_z=-0.58\). Lower $AI$ values during the encoding phase indicate a shift of the interhemispheric log-power balance toward the left hemisphere relative to the retrieval phase. This should not be interpreted as a direct increase in neural activity, because the meaning of power changes depends on the frequency band. In the beta band, the ROI-level asymmetry difference was also significant, \(t(30)=-2.38\), \(p=0.024\), \(d_z=-0.43\), whereas theta and gamma effects did not reach significance, \(p>0.35\).
+
+
+% При расширенном анализе всех симметричных пар электродов после FDR-коррекции статистически значимым остался только эффект для пары P3/P4 в альфа-диапазоне: t(30) = -3.52, p = 0.0014, dz = -0.63, p_fdr = 0.0359. Остальные пары демонстрировали только тенденции к различиям. Это может указывать на локализованный характер эффекта, а не на глобальные межполушарные различия по всей коре.
+
+% Results (exploratory analysis)
+In the extended analysis of all symmetric electrode pairs, after FDR correction only the effect for the P3/P4 pair in the alpha band remained statistically significant: $t(30)=-3.52$, $p=0.0014$, $d_z=-0.63$, $p_{\mathrm{FDR}}=0.0359$. The remaining pairs showed only uncorrected tendencies and are reported in Supplementary Table~\ref{tab:sup_pair_stats}. This may indicate a localized character of the effect rather than global interhemispheric differences across the cortex.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/Fig2_Hypothesis.png}
+\caption{Spatial distribution of phase-related spectral differences and results of the lateralization analysis. (A) Topographical maps of the mean channel-wise log-power difference, \textit{pattern}~$-$~\textit{exec}, averaged across paired subjects in the theta, alpha, beta, and gamma bands. Black circles mark the electrodes included in the occipito-parietal ROI: P1/P2, P3/P4, P5/P6, P7/P8, PO3/PO4, PO7/PO8, and O1/O2. These markers indicate ROI membership, not statistical significance. Blue areas indicate greater log-power during \textit{exec}, whereas red areas indicate greater log-power during \textit{pattern}. (B) Results of the confirmatory ROI analysis of the logarithmic asymmetry index, $AI=\log(R)-\log(L)$. (C) The significant pair-wise result after FDR correction in the exploratory lateralization analysis. The maps represent channel-wise log-power differences; the tables report differences in interhemispheric asymmetry.}
+\label{fig:roi_lateralization_combined}
+\end{figure}
+
+%\subsubsection{Eye-Tracking Results}
+%\label{subsec:lateralization_eye_tracking_results}
+
+% По данным айтрекинга статистически значимое различие между фазами было обнаружено для индекса направленности саккад: t(30) = 5.09, p < 0.001, dz = 0.91. Это указывает на фазозависимое изменение латерализации зрительного внимания.
+
+% Индекс латерализации положения взора EOG_x LI продемонстрировал тенденцию к межфазным различиям: t(30) = 1.77, p = 0.087, dz = 0.32, однако эффект не достиг статистической значимости. Дополнительно были выявлены различия в общей глазодвигательной активности: в фазе кодирования наблюдались более высокая частота саккад, t(30) = 4.65, p < 0.001, dz = 0.84, и частота морганий, t(30) = 3.82, p < 0.001, dz = 0.69. 
+
+% Results (Eye)
+Eye-tracking results provided complementary evidence of phase-dependent differences in visual behavior. The saccade direction index differed significantly between phases, \(t(30)=5.09\), \(p<0.001\), \(d_z=0.91\), indicating a phase-related change in the lateralization of visual attention. The gaze-position lateralization index EOG\_x LI showed only a trend, \(t(30)=1.77\), \(p=0.087\), \(d_z=0.32\), and did not reach statistical significance. In addition, general oculomotor activity differed between phases: saccade rate was higher during encoding, \(t(30)=4.65\), \(p<0.001\), \(d_z=0.84\), and blink rate was also higher, \(t(30)=3.82\), \(p<0.001\), \(d_z=0.69\) (Table~\ref{tab:eye_tracking_results}).
+
+\begin{table}[!ht]
+\centering
+\caption{Results of the analysis of eye-tracking measures.}
+\label{tab:eye_tracking_results}
+\begin{tabular}{lccccccc}
+\hline
+\textbf{measure} & \textbf{n} & \textbf{mean\_pattern} & \textbf{mean\_exec} & \textbf{mean\_diff} & \textbf{t} & \textbf{p} & \textbf{$d_z$} \\
+\hline
+Saccade LI   & 31 &  0.0107 & -0.1204 & 0.1310 & 5.09 & 0.000018 & 0.91 \\
+EOG\_x LI    & 31 & -0.0034 & -0.0466 & 0.0431 & 1.77 & 0.0866   & 0.32 \\
+Saccade rate & 31 &  1.7508 &  1.2709 & 0.4798 & 4.65 & 0.000063 & 0.84 \\
+Blink rate   & 31 &  0.4703 &  0.3445 & 0.1258 & 3.82 & 0.000626 & 0.69 \\
+\hline
+\end{tabular}
+\end{table}
+
+% Результаты частично поддерживают гипотезу латерализации. На уровне ЭЭГ наиболее устойчивое фазозависимое изменение межполушарной асимметрии было обнаружено в альфа-диапазоне теменно-затылочной ROI. При анализе отдельных симметричных пар после FDR-коррекции значимым остался только эффект для пары P3/P4, что указывает на локализованный характер латерализационного эффекта.
+
+% По данным айтрекинга значимое различие было обнаружено для индекса направленности саккад, тогда как EOG_x LI показал только тенденцию. Следовательно, процессы кодирования и извлечения визуальных паттернов сопровождаются изменениями межполушарной асимметрии и организации зрительного внимания, но эти эффекты выражены не глобально, а преимущественно в альфа-диапазоне и в отдельных показателях глазодвигательного поведения.
+
+% Conclusion
+Together, these results indicate that phase-dependent lateralization is present, but it is spatially and frequency specific. At the EEG level, the most robust phase-dependent change in interhemispheric asymmetry was found in the alpha band of the occipito-parietal ROI. In the analysis of individual symmetric pairs, after FDR correction only the P3/P4 effect remained significant, indicating a localized character of the lateralization effect. Moreover, the eye-tracking results complemented the EEG findings. A significant phase-related difference was observed in the saccade direction index, whereas EOG\_x LI showed only a tendency toward a difference. Taken together, the EEG and eye-tracking results suggest that encoding and retrieval of visual patterns are accompanied by changes in both interhemispheric balance and the organization of visual attention. However, these effects were not global: the EEG effect was most pronounced in the alpha band and localized to particular posterior electrode pairs, while the eye-tracking effect was evident only in selected oculomotor measures.
+
+
+
+\subsection{Daytime and Evening Differences in EEG Spectral Power}
+\label{sec:day_evening_spectral_power}
+
+% Motivation: physiological rationale and scope of inference.
+Spectral characteristics of waking EEG are influenced by both the circadian timing system and the homeostatic accumulation of sleep pressure. Under controlled conditions, these influences can exhibit distinct frequency dependencies: Aeschbach et al. reported circadian variation in theta and higher-alpha power, alongside broader changes associated with time awake \cite{HT_Aeschbach1999}. Consequently, recordings acquired at different clock times might exhibit different spectral profiles, but the direction and magnitude of such differences cannot be inferred from clock time alone. Chronotype, prior sleep, vigilance and the recording context may modify the observed contrast. In addition, a change in band-limited power need not represent a change in a specific oscillation, because the aperiodic spectral background also contributes to conventional band-power estimates \cite{HT_Donoghue2020}.
+
+% Expectation and hypothesis: an exploratory association, not a circadian test.
+Against this background, we investigated whether EEG recordings collected during the day and evening differed in their spectral log-power. The null hypothesis was that the two time-defined groups had no systematic difference in their mean spectral log-power; the alternative hypothesis predicted a difference in at least one frequency band or scalp location. Because the available groups largely comprised different individuals, and neither individual circadian phase nor time since awakening was controlled, this comparison was exploratory rather than a confirmatory test of circadian modulation. No directional prediction was imposed on individual bands.
+
+% Method: sampling, unit of analysis and spectral measures.
+The available analysis included 63 EEG channels and 55 retained recordings from an initial set of 60. The daytime category comprised 25 recordings acquired from 10:00 to before 18:00 (14 participants), while the evening category comprised 30 recordings acquired from 18:00 to before midnight (15 participants). Repeated recordings within the same category were averaged at the participant level. One additional participant with recordings in both categories (ID 33) was excluded from the main comparison, yielding independent groups of $n_{\mathrm{Day}}=14$ and $n_{\mathrm{Evening}}=15$ rather than treating recordings as independent observations.
+
+Power spectra were estimated using both FFT and Morlet-wavelet representations. For each participant, spectral power was summarized on a $\log_{10}$ scale and aggregated across channels within delta, theta, alpha, beta, and gamma bands. The group contrast was defined as
+\begin{equation}
+\label{eq:day_evening_delta}
+\Delta_b = \overline{L}_{\mathrm{Day},b} - \overline{L}_{\mathrm{Evening},b},
+\end{equation}
+where $L$ denotes the band-specific log-power summary and $b$ the frequency band. Thus, positive $\Delta_b$ values correspond to higher mean log-power in the daytime group. Independent-group Welch tests were complemented by permutation tests, Mann--Whitney tests, bootstrap 95\% confidence intervals for mean differences and Hedges' $g$ for standardized effects. For exploratory channel-wise comparisons, the Benjamini--Hochberg false discovery rate (FDR) procedure was applied to the 63-electrode by five-band family (315 tests) for each spectral representation. FFT and Morlet values are not directly interchangeable in absolute magnitude because their spectral estimators and scaling differ.
+
+% Global results and figure.
+The average daytime and evening spectra were closely overlapping for both representations (Figure~\ref{fig:day_evening_spectra}). Both exhibited a 1/$f$-like decrease in power with frequency and a visible peak near 10~Hz. From approximately 17--20~Hz, the daytime mean tended to lie slightly above the evening mean. Nevertheless, no global between-group contrast reached statistical significance in any of the five bands under either spectral method, and every reported bootstrap 95\% confidence interval for the global mean difference included zero.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.84\linewidth]{figs/day_evening_spectra.png}
+    \caption{Mean EEG log-power spectra in the daytime and evening groups across the 63 channels, shown for (A) FFT and (B) Morlet-wavelet spectral representations. Curves are descriptive group means based on 14 daytime and 15 evening participants; their slight separation at higher frequencies does not indicate a statistically significant group difference. The two panels have different power scales and should not be compared by their absolute values.}
+    \label{fig:day_evening_spectra}
+\end{figure}
+
+The largest global standardized difference occurred in beta, with higher mean daytime log-power for both FFT ($\Delta=0.042$, Hedges' $g=0.32$, Welch $p=0.389$) and Morlet ($\Delta=0.042$, $g=0.32$, $p=0.385$). The corresponding FFT bootstrap 95\% interval for $\Delta$ was $[-0.049,\,0.131]$, spanning zero. Gamma showed a smaller difference in the same direction ($g=0.20$, $p=0.591$ for FFT; $g=0.17$, $p=0.642$ for Morlet). In contrast, alpha exhibited only a weak evening-greater-than-daytime tendency ($g=-0.07$, $p=0.842$ for FFT; $g=-0.04$, $p=0.916$ for Morlet), whereas theta effects were negligible. The similarity of the FFT and Morlet effect directions is useful as an estimator-sensitivity check, but both methods rely on the same recordings and therefore do not provide independent replication.
+
+% Spatial exploration and multiple-comparison correction.
+The exploratory topographical comparison identified only isolated nominal electrode-level differences. At O2, beta log-power was higher in the daytime group (FFT: $\Delta=0.176$, $g=0.85$, raw Welch $p=0.0288$; Morlet: $\Delta=0.171$, $g=0.81$, raw $p=0.0344$). At O1, gamma log-power showed a similar direction (FFT: $\Delta=0.277$, $g=0.85$, raw $p=0.0271$; Morlet: $\Delta=0.274$, $g=0.84$, raw $p=0.0291$). Crucially, neither effect survived FDR correction (O2 beta: $p_{\mathrm{FDR}}=0.860$ for FFT and $0.839$ for Morlet; O1 gamma: $p_{\mathrm{FDR}}=0.969$ and $0.949$, respectively). In fact, \emph{no channel--band comparison survived FDR correction in either method}. The observed posterior beta/gamma pattern therefore remains descriptive, not evidence for a reliable localized group difference.
+
+% Interpretation, limitations and transition.
+Taken together, the findings do not support a reliable association between the daytime grouping and EEG spectral log-power in this sample. The weak high-frequency differences are compatible with multiple explanations, including subject-specific spectral variation, vigilance or recording conditions. They also require caution because scalp beta and gamma power can be contaminated by muscle activity, which may alter both its spectral and spatial distribution \cite{HT_Goncharova2003}. The small alpha contrast should also be interpreted cautiously because eye state and individual alpha-peak frequency were not explicitly modeled in the present analysis. As the present analysis did not separate periodic peaks from the aperiodic component, it cannot determine whether any descriptive broad-band shift reflects a particular rhythm \cite{HT_Donoghue2020}.
+
+Most importantly, the comparison is between participants, not a repeated-measures day-to-evening contrast within participants. Thus, a nonsignificant difference should not be taken as evidence of spectral equivalence, and even a significant one would not in itself establish a circadian mechanism. The results instead establish a descriptive baseline for the available time-defined groups and motivate future within-participant recordings with matched tasks and eye state, documented sleep history, and more precise circadian-phase information.
+
+% TODO (verification before journal submission): The source report says that
+% linear 0--45 Hz frequency axes were substituted whenever original frequency
+% arrays were missing. Verify original FFT/Morlet frequency vectors and band
+% assignments using the notebooks; the current numerical results cannot be
+% fully validated from the report alone.
+% TODO: Confirm initial recording exclusions, EEG artifact cleaning, reference,
+% segment durations, exact log-transform/averaging order, and whether each
+% test's FDR values refer to the whole 315-test family or a band-specific family.
+% TODO: Merge bibliography keys into the manuscript's existing .bib file and
+% check for duplicate keys before including this subsection.
+
+
+\subsection{Cross-session Subject-Specific Spectral Reproducibility}
+\label{sec:cross_session_subject_specific_spectral_reproducibility}
+
+% Motivation
+
+% Hypothesis
+%Based on this expectation,...
+We expected each participant’s EEG spectral template from the first session to resemble their own template from the second session more closely, on average, than the second-session templates of other participants. We tested this prediction by comparing within-subject and between-subject correlations across sessions.
+
+% Method
+The analysis included 25 participants with valid EEG data in both recording sessions. Each FFT record contained 63 channels and 381 frequency bins. The Morlet representation retained the temporal dimension and contained 63 channels, 195 frequency bins, and 411 time points. The original frequency vectors were unavailable, so frequency bins were assigned uniformly spaced values over the intended 2--40~Hz range.
+
+For each participant and session, we formed one spectral template by averaging log-transformed power across the available records. For each power value $P$, the transformation was $\log_{10}(\max(P,0)+10^{-12})$. Each FFT template included 21 records. Each Morlet template included 20 records after exclusion of records with incompatible dimensions.
+
+For each representation, we flattened the templates and computed the Pearson correlation between every session-1 template and every session-2 template. In the resulting $25\times25$ matrix, each diagonal entry compares two sessions from the same participant, and each off-diagonal entry compares different participants (Fig.~\ref{fig:cross_session_repro}, panels A and B). We defined the individual reproducibility advantage as
+\begin{equation}
+    \Delta_i = r_{\mathrm{intra},i} - r_{\mathrm{inter},i},
+    \label{eq:subject_similarity_delta}
+\end{equation}
+where $r_{\mathrm{intra},i}$ is the correlation between participant $i$'s two templates and $r_{\mathrm{inter},i}$ is the mean correlation of their session-1 template with the other 24 session-2 templates. A positive $\Delta_i$ means that the participant's own second session was more similar than the average of those 24 comparisons.
+
+The primary test used the mean advantage, $\bar{\Delta}$, across participants. For each representation, we randomly permuted the session-2 participant labels 5,000 times and recomputed $\bar{\Delta}$ after each permutation. We also calculated a 95\% percentile bootstrap confidence interval (CI) by resampling the 25 participant differences 10,000 times. A one-sided paired $t$-test and a one-sided Wilcoxon signed-rank test provided complementary checks. We report Cohen's $d_z$ for the paired differences.
+
+% Full-spectrum results
+Across the full spectrum, within-subject correlations exceeded between-subject correlations by an average of $0.199$ for FFT (95\% CI $[0.157, 0.239]$) and $0.174$ for Morlet (95\% CI $[0.134, 0.213]$). The permutation test supported this advantage for both representations ($p_{\mathrm{perm}}=0.0002$ for each). Supplementary Table~\ref{tab:sup_cross_session_global} reports the component correlations, paired tests, and effect sizes.
+
+% Individual reproducibility and cross-session matching
+In each representation, 23 of the 25 participants had $\Delta_i>0$. Participants 3 and 4 had $\Delta_i<0$ in both. The individual advantages from FFT and Morlet were strongly correlated across participants ($r=0.981$, Fig.~\ref{fig:cross_session_repro}C). The two representations were derived from overlapping recordings of the same participants, so this correlation measures agreement between representations on this dataset.
+
+Rank-1 identification required the participant's own template to have the highest correlation among all 25 candidates. Accuracy reached 72\% for FFT and 60\% for Morlet in each session direction, compared with a chance level of 4\%.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.84\linewidth]{figs/Fig3_Hypothesis.png}
+    \caption{Cross-session reproducibility of multichannel EEG spectral templates in 25 participants. (A) FFT and (B) Morlet similarity matrices. Each cell gives the Pearson correlation between a session-1 template (row) and a session-2 template (column). Red outlines mark same-participant pairs on the diagonal. Each matrix has its own color scale. (C) Each point represents one participant's within-minus-between advantage ($\Delta_i$) for FFT (horizontal axis) and Morlet (vertical axis). The dashed line marks equality. Participants 3 and 4 had a negative advantage in both representations.}
+    \label{fig:cross_session_repro}
+\end{figure}
+
+% Frequency-band results
+The mean within-subject advantage was largest in alpha (8--13~Hz) for both representations and second largest in beta (Fig.~\ref{fig:cross_session_bands}). This ordering is descriptive. Supplementary Table~\ref{tab:sup_cross_session_bands} gives the within- and between-subject correlations underlying each bar.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.84\linewidth]{figs/Fig4_Hypothesis.png}
+    \caption{Mean within-subject advantage ($\bar{\Delta}$) by frequency band for FFT and Morlet in 25 participants. Each bar gives the mean of the participant-level differences defined in Equation~\ref{eq:subject_similarity_delta}. The delta band is labeled 1--4~Hz in the plot. The reconstructed axis starts at 2~Hz, so only frequencies from 2 to below 4~Hz contribute to that band.}
+    \label{fig:cross_session_bands}
+\end{figure}
+
+For Morlet, within-subject similarity was higher in beta than in alpha. Alpha showed a larger advantage because similarity between different participants was particularly low in that band. This pattern is consistent with previous evidence for temporal stability of individual alpha characteristics \cite{SIM_Grandy2013,SIM_Popov2023}. Here, similarity was calculated from the full log-power spectrum or a selected band. The analysis did not separate oscillatory peaks from the aperiodic component, which may also carry subject-specific information \cite{SIM_Demuru2020}.
+
+% Limitations
+Head anatomy and reproducible features of electrode placement, referencing, impedance, or residual artifacts may contribute to cross-session similarity alongside neural activity. The difference in rank-1 accuracy between FFT and Morlet also has more than one possible explanation. The two templates used different numbers of records, and the Morlet correlation matched corresponding time points as well as channels and frequencies. Variation in the timing of spectral features across sessions could therefore affect Morlet similarity. These analyses do not isolate the contribution of timing or record selection to the accuracy difference.
+
+% Conclusion
+The results support the hypothesis that a participant's EEG spectral template is, on average, more similar to their own template from another session than to those of other participants. Stable individual differences in spectral shape thus provide a reference for interpreting task-related changes in this dataset.
+

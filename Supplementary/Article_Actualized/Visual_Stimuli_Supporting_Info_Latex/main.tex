@@ -1,0 +1,171 @@
+\documentclass{article}
+
+% Language setting
+% Replace `english' with e.g. `spanish' to change the document language
+\usepackage[english]{babel}
+
+% Set page size and margins
+% Replace `letterpaper' with `a4paper' for UK/EU standard size
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Useful packages
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{pdflscape}
+
+\title{Your Paper}
+\author{You}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Your abstract.
+\end{abstract}
+
+\section{Reproducibility Claim}
+\label{sec:Reproducibility_Claim}
+%В целях предоставления возможностей воспроизведения проведённых экспериментов авторы стараются предоставляют максимально подробное описание процесса проведения экспериментов и используемого сетапа, включая как оборудование, так и софт. Этому посвящена секция Section~\ref{sec:Technical_Setup_Architecture}. В основном там описывается процесс точного повторения эксперимента (с поправкой на ваши условия), однако обращаем внимание что на случай отсутствия доступа к айтрекеру можно выбрать режим работы "Test", который не предполагает его наличия и не отличается ни в каких других аспектах применения. По ссылке представлен также код касающийся обработки данных на всех этапах описанных в статье.
+
+\section{Data Structure}
+\label{sec:Data_Structure}
+%The collected dataset contains 16 subjects каждый из которых кроме subject 14 были записаны по two trials resulting in 31 total trials. Далее в тексте при упоминании конкретных испытуемых будут использованы сокращения S and T for instance first trial of subject one will be reduced to S1 T1. Subjects where separated equally by eight male and eight female. The mean age is 21 years and a standard deviation of 4 years.
+%The collected dataset comprises recordings from 16 subjects. With the exception of Subject 14, each participant completed 2 separate trials, resulting in a total of 31 trials. Throughout this text, specific subjects and trials will be referenced using the abbreviations \textbf{S} (Subject) and \textbf{T} (Trial); for instance, the first trial of Subject one is denoted as \textbf{S1 T1}. The subject pool was balanced by gender, consisting of 8 male and 8 female participants. The mean age of the participants was 21 years, with a standard deviation of 4 years.
+
+The sample consists of 34 participants, 17 males and 17 females, with age at 20.59$\sigma$4.74 years with minimal age at 18 years and maximal age at 41 years. Although the experimental design accommodates cross-lingual participants, only native Russian speakers were included in the experimental group to enhance the robustness of the experiment. 
+
+%25 респондентов имеют по две полноценных сессии без ошибок записи и сбоев графика, что даёт 25*42=1050 триалов, из которых 700 относятся к геометрическим стимулам, а 350 - к случайным. Для остальных респондентов вторая сессия может отсутствовать или же быть частично битой (причиной разрывов как позже выяснилось стал отходящий кабель между электроэнцефалографом и ноутбуком для получения данных ЭЭГ). 
+
+%Дальше распишу после того как станет понятно в каком формате предоставим датасет
+%было бы славно его уже собрать кстати
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figs/Fig2_Methedology.png}
+\caption{Illustration of the visual stimulation protocol and experimental setup used in current study. Complete set of geometric stimuli, categorized by visual semantic features where checkmarks indicate the presence of each feature in the corresponding stimulus (\textbf{A}). Examples of randomized stimuli generated with specific seeds (\textbf{B}). Graphical representation of the command block with three distinct states (\textbf{C}). Example of a fixation dot presented during imagining (\textbf{D}). A Gaussian noise image shown during rest periods (\textbf{E}). Schematic depiction of the experimental setup, including the participant's distance from the display (500 mm) and FOV angle of stimulus presentation (approximately 6.8°); stimulus size is approximately 60×60 mm (\textbf{F}). Example of the green ghosting stimulus used to evaluate visual afterimage effects, along with a color scale illustrating the exact HEX codes (\textbf{G}). EEG electrode placement montage 10-20 applied during the experiment, with color-coded brain regions corresponding to cortical lobes (frontal, parietal, occipital, and temporal) (\textbf{H}).}
+\label{fig:Methedology_Stimuli_and_Setup}
+\end{figure}
+
+\section{Technical Setup Architecture}
+\label{sec:Technical_Setup_Architecture}
+\subsection{Electroencephalography}
+EEG recordings were performed using the BrainVision actiCHamp system with 64 channels at a sampling rate of 1000 Hz, employing the standard 10-20 electrode placement system (Fig.~\ref{fig:Methedology_Stimuli_and_Setup} \textbf{H}). The impedance was controlled in the optimal range. The choice of 64 electrodes was made to ensure comprehensive coverage, as the specific brain regions and their localization contributing to the target information for model training are not yet fully understood. Although~\cite{LR_9} suggests that increasing the number of electrodes beyond nine does not significantly improve classification accuracy, the higher electrode count was selected as a precautionary measure to capture potential spatial variations in neural activity relevant to visual imagery tasks. The average minimum and maximum impedance values were in range between 20 and 40 kOmh., that considered as sufficient level for active electrode system~\cite{Met_11}. Hardware connected to battery-powered laptop with BrainVision Recorder software with enabled Remote Data Access (RDA) protocol. Then, raw EEG data are buffered to enable near-lossless recording of samples, ensuring high data fidelity throughout the experiment.
+
+\subsection{Eyetracking}
+The Eyelink 1000 Plus eye tracker was utilized to monitor the fixation point of the participant's right eye. To ensure system stability, tracking was restricted to the right eye only, with simultaneous detection of both pupils intentionally omitted. Chosen sampling rate was equal to 1000 Hz. However, usually sampling rate equal to 200 Hz is enough too. A calibration procedure was performed prior to the initiation of the experiment to ensure precise tracking accuracy. Throughout the experimental session, periodic verifications were conducted to confirm the consistent and successful capture of the pupil. The collection of eye-tracking data served two primary purposes: firstly, to enable the removal of ocular movement artifacts from the EEG signal, and secondly, to validate that the participant maintained consistent focus on the monitor throughout the duration of the experiment.
+
+\subsection{Connection}
+%Для соединения всей системы в единое целое использовался роутер и ethernet-кабели. Ни на одном из этапов кроме непосредственного получения от оборудования сырой сигнал не передавался в чистом виде, исключительно в виде буферизованных во избежание потерь блоков (EEG) или вовсе отдельного файла в конце сессии (eyetracker). Выбор ip-адресов участвующих в связке устройств продиктован тем, что согласно спецификации оборудования EyeLink тот ПК, к которому подключается сам айтрекер (Host PC) должен был иметь ip 100.1.1.1 и маску подсети 255.255.255.0, а Display PC (используется для показа стимулов, узловое устройство в нашей системе) должен был иметь ip 100.1.1.2. Далее, для согласованности с имеющимися устройствами, ноутбук для работы с EEG данными получил ip 100.1.1.3.
+
+%Основным узлом системы является собственный софт, запущенный на Display PC и доступный в репозитории *ссылка*. Данный софт состоит из двух основных блоков, связанных черех CLI. Один из этих блоков предназначен для генерации файлов с описанием экспериментов. Второй оследовательно выполняет следующие шаги:
+%1. Запускает интерфейс выбора файла с экспериментом (генерируется на 1 шаге)
+%2. Позволяет выбрать использовать или не использовать айтрекер. Если не использовать шаги 4 и 8-9 пропускаются
+%3. Рендерит все используемые в ходе эксперимента изображения для минимизации задержки
+%4. Предоставляет доступ к экрану калибровки айтрекера (видимой для респондента части, служебный интерфейс выводится на монитор от Host PC), позволяет откалибровать его и настроить 
+%5. После завершения шага 4 или при выборе режима без айтрекера - начинает принимать пакеты от EEG ноутбука, при этом сам EEG следует настраивать и сбивать у него импеданс предварительно. Запись происходит в файл datablocks.csv
+%6. Запускается последовательность эксперимента, длящаяся 26 минут при генерации этим же софтом. При ручном изменении .json файлов время демонстрации будет соответствующим, поэтому для тестирования рекомендуется использовать искусственно уменьшенные по длине блоки
+%7. После завершения последовательности эксперимента происходит остановка записи данных ЭЭГ
+%8. Отправляется .edf файл с Host PC
+%9. После завершения отправки файла вылетает ошибка со стороны API айтрекера. К сожалению, отловить её на данный момент не вышло. Связана ошибка с тем что якобы не удалось отловить файл из-за проблем с кодировкой названия - однако на самом деле файл сохраняется. В случае использования без айтрекера завершение происходит штатно.
+
+%Стоит также обратить внимание что для дальнейшей обработки данных айтрекинга необходимо использовать официальное ПО EyeLink для перевода из .edf формата в .asc. .edf здесь - не European Data Format а Eyelink Data Format и это абсолютно разные форматы.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figs/Fig1_Supporting.png}
+\caption{Illustration of the visual stimulation protocol and experimental setup used in current study. Complete set of geometric stimuli, categorized by visual semantic features where checkmarks indicate the presence of each feature in the corresponding stimulus (\textbf{A}). Examples of randomized stimuli generated with specific seeds (\textbf{B}). Graphical representation of the command block with three distinct states (\textbf{C}). Example of a fixation dot presented during imagining (\textbf{D}). A Gaussian noise image shown during rest periods (\textbf{E}). Schematic depiction of the experimental setup, including the participant's distance from the display (500 mm) and FOV angle of stimulus presentation (approximately 6.8°); stimulus size is approximately 60×60 mm (\textbf{F}). Example of the green ghosting stimulus used to evaluate visual afterimage effects, along with a color scale illustrating the exact HEX codes (\textbf{G}). EEG electrode placement montage 10-20 applied during the experiment, with color-coded brain regions corresponding to cortical lobes (frontal, parietal, occipital, and temporal) (\textbf{H}).}
+\label{fig:Supporting_Setup}
+\end{figure}
+
+
+
+\section{Stimulation Materials (explained)}
+\label{sec:Stimulation_Materials}
+
+From the general to the specific, it is now appropriate to examine each type of stimulation material individually:
+\begin{enumerate}
+    
+    \item \textbf{Patterns}
+
+    The experiment utilized simple square black and white geometrical or random patterns as stimuli. This choice was informed by fMRI-based studie \cite{LR_2}, which used 10x10 tile patterns. However, in current research the grid was downsampled to 6x6. This modification was motivated by the assumption that reconstruction tasks using EEG are substantially more challenging than those based on fMRI and are likely to suffer from a lack of spatial resolution \cite{Met_5}. Also the decision to use only simple geometrical shapes, excluding letters, was based on another assumption that letters are composed of basic geometrical elements and may be interpreted differently across individuals with varying levels of familiarity with the English language. Differences in interpretation can lead to variations in neural responses, particularly in the gamma frequency band, as observed in MEG \cite{Met_1}.
+
+    To capture a wide range of natural patterns, the geometrical patterns were selected to be semantically diverse, including line-like patterns, centrally symmetric shapes, cross-sections, and thick structures. Specifically, line-like patterns are known to trigger the visual cortex in a predictable manner through orientation-specific neurons~\cite{Met_2}, making it effective for eliciting robust visual cortex responses. In contrast, random patterns were generated by assigning each pixel in the 6x6 grid a black or white color based on a uniform distribution, ensuring maximal variability. A complete set of 13 geometrical and three random pattern examples is presented in Fig.~\ref{fig:Methedology_Stimuli_and_Setup} \textbf{A} and \textbf{B}.
+  
+  
+    \item \textbf{Fixation}
+
+    A fixation point was included in all blocks except for the rest and pattern blocks. The fixation point is essential for minimizing eye movements, which can introduce artifacts into EEG recordings. Eye movements, such as saccades and blinks, generate large electrical potentials that can obscure the neural signals of interest, particularly in frontal EEG channels. Maintaining a steady gaze is especially crucial during the imagination phase. The fixation point in this study is a white circle with a diameter of 10 mm, corresponding to a FOV of 1.14 degrees, as shown in Fig.~\ref{fig:Methedology_Stimuli_and_Setup} \textbf{D}. This design is consistent with many established methodologies in visual and EEG research, where fixation points are used to stabilize gaze and enhance the quality of EEG data \cite{Met_10}.
+
+    
+    \item \textbf{Commands}
+
+    The command blocks were designed to clearly indicate to the participant which pattern to imagine during the subsequent execution phase. To ensure universality and independence from numerical or linguistic concepts, a visual cue system was employed, inspired by~\cite{LR_1}. This system consists of a fixation point surrounded by three triangular-like figures. The illumination of one of these figures serves as the command to imagine the corresponding pattern. In this study, the command figures were modified slightly and sized at 80x80 mm, corresponding to 9.14 degrees FOV, as illustrated in Fig.~\ref{fig:Methedology_Stimuli_and_Setup} \textbf{C}. Unlike the overall experiment grayscale stimuli, the command figures were colored green (RGB (70, 163, 70)) to enhance participant attention and to distinctly separate the command stage from other phases, also producing Event-Related Potential P300 \cite{Met_6}.
+
+    However, during pilot testing, participants reported experiencing a ghosting effect after the command block, which interfered with their ability to imagine the patterns during the execution phase. The ghosting effect refers to the persistence of a visual stimulus after its removal, which can disrupt subsequent visual tasks~\cite{Met_7}. To mitigate this, three shades of green were tested for their impact on the duration of the ghosting effect. Four participants were shown a three-line pattern with a fixation point on a gray background (Fig.~\ref{fig:Methedology_Stimuli_and_Setup} \textbf{G}) for 10 sec., after which they reported when the ghosting dissipated. The results, presented in Table~\ref{table:Ghosting_Dration}, indicated that less saturated shades of green resulted in shorter ghosting durations. Based on these findings, the green color RGB(70, 163, 70) was selected for the command figures due to its minimal ghosting effect.
+
+    \begin{table}[!ht]
+    \centering
+    \caption{Ghosting Duration Depending on Color}
+    \label{table:Ghosting_Dration}
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        Subject & RGB color & HEX color & Ghosting Time \\
+        \hline
+        & (0, 255, 0) & \#00FF00 & 12.0 \\
+        S\_1 & (20, 163, 20) & \#14A314 & 9.0 \\
+        & (70, 163, 70) & \#46A346 & \underline{8.7} \\
+        \hline
+        & (0, 255, 0) & \#00FF00 & 7.7 \\
+        S\_2 & (20, 163, 20) & \#14A314 & 7.1 \\
+        & (70, 163, 70) & \#46A346 & \underline{5.2} \\
+        \hline
+        & (0, 255, 0) & \#00FF00 & 8.5 \\
+        S\_3 & (20, 163, 20) & \#14A314 & 7.9 \\
+        & (70, 163, 70) & \#46A346 & \underline{6.8} \\
+        \hline
+        & (0, 255, 0) & \#00FF00 & 12.4 \\
+        S\_4 & (20, 163, 20) & \#14A314 & \underline{9.4} \\
+        & (70, 163, 70) & \#46A346 & 10 \\
+        \hline
+    \end{tabular}
+    \end{table}
+
+       \item \textbf{Rest}
+
+    During rest blocks, participants were presented with. This is a common practice in EEG experiments to provide a neutral visual stimulus that does not specifically activate the visual cortex, allowing the brain to return to a baseline state. Gaussian noise is particularly effective because it creates a uniform, non-stimulating visual field that prevents habituation and maintains a consistent level of neural activity without eliciting specific visual processing. Each rest block featured uniquely generated Gaussian noise, ensuring that the visual input was different each time to avoid adaptation. The noise was composed of black and white pixels sampled from a normal distribution, defined by the probability density function:
+    \begin{equation}
+        \label{eq:Normal_PDF}
+        f(x) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}
+    \end{equation}
+    where \( \mu \) is the mean (set to zero for equal probability of black and white pixels), and \( \sigma \) is the standard deviation, adjusted to control the noise intensity. The specific generation method, including the random seed used to ensure uniqueness, is detailed in Section~\ref{sec:Software}. An example of the rest stimulus is shown in Fig.~\ref{fig:Methedology_Stimuli_and_Setup} \textbf{E}.
+    
+\end{enumerate}
+
+\clearpage
+\section{Supplementary Statistical Tables}
+\label{sec:supplementary_statistical_tables}
+
+\input{tables/sup_channel_stats}
+
+\clearpage
+\section{Supplementary Statistical Tables}
+\label{sec:supplementary_statistical_tables}
+
+\input{tables/sup_channel_stats}
+
+\clearpage
+
+\input{tables/sup_pair_stats}
+
+\clearpage
+\input{tables/cross_session_tables}
+
+\clearpage
+\bibliographystyle{alpha}
+\bibliography{references}
+
+\end{document}

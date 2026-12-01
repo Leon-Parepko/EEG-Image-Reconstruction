@@ -1,0 +1,2 @@
+channel,band,n_age=18-22 & handiness=l,n_age=18-22 & handiness=r,mean_age=18-22 & handiness=l,mean_age=18-22 & handiness=r,delta_age=18-22 & handiness=l_minus_age=18-22 & handiness=r,t_stat,p_value,hedges_g,power,sig_alpha_0.05,sig_alpha_0.01,sig_and_power,clustered
+17,Beta,147,798,0.26169565322549165,0.07069481800854165,0.19100083521695,-2.5554726612126406,0.010604369094314696,0.6731886829866898,0.9917130328925314,True,False,True,True
